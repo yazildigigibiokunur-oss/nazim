@@ -3052,6 +3052,12 @@ window.addEventListener('hashchange',function(){ setTimeout(cipler,0); });
 #ap-serit .ap-evet{background:#C9A043;color:#1A1A1A}
 #ap-serit .ap-kapat{background:transparent;color:#F6EFD9;padding:8px 10px;font-size:18px}
 #ap-serit button:focus-visible{outline:3px solid #F6EFD9;outline-offset:2px}
+#ap-serit.ap-genis{align-items:flex-start;width:min(440px,calc(100vw - 24px))}
+#ap-serit .ap-ol{margin:8px 0 6px;padding-left:20px}
+#ap-serit .ap-ol li{margin:6px 0}
+#ap-serit small{display:block;opacity:.85;font-size:12.5px;line-height:1.35}
+#ap-serit .ap-ik{width:18px;height:18px;vertical-align:-3px;color:#C9A043}
+#ap-serit .ap-uc{display:inline-block;padding:0 5px;border-radius:6px;background:rgba(246,239,217,.18);font-weight:700;letter-spacing:1px}
 @media print{#ap-serit{display:none!important}}
 </style>
 <div id="ap-serit" role="status" aria-live="polite"><span id="ap-yazi"></span><button class="ap-evet" type="button" hidden></button><button class="ap-kapat" type="button" aria-label="Kapat">×</button></div>
@@ -3059,8 +3065,9 @@ window.addEventListener('hashchange',function(){ setTimeout(cipler,0); });
 (function(){
   var serit=document.getElementById('ap-serit'), yazi=document.getElementById('ap-yazi'),
       evet=serit.querySelector('.ap-evet'), kapat=serit.querySelector('.ap-kapat');
-  function goster(html, dugme, is){ yazi.innerHTML=html; evet.hidden=!dugme; if(dugme){ evet.textContent=dugme; evet.onclick=is; } serit.classList.add('acik'); }
-  function gizle(){ serit.classList.remove('acik'); }
+  var sirada=null;   // kurulum tarifi açıkken gelen mesaj, tarif kapanınca gösterilir
+  function goster(html, dugme, is){ if(serit.classList.contains('ap-genis')&&serit.classList.contains('acik')){ sirada=[html,dugme,is]; return; } yazi.innerHTML=html; evet.hidden=!dugme; if(dugme){ evet.textContent=dugme; evet.onclick=is; } serit.classList.add('acik'); }
+  function gizle(){ serit.classList.remove('acik','ap-genis'); if(sirada){ var x=sirada; sirada=null; setTimeout(function(){ goster(x[0],x[1],x[2]); },400); } }
   kapat.onclick=function(){ gizle(); try{ localStorage.setItem('ap-kurma-sor', String(Date.now())); }catch(e){} };
   var kurulu = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   var sorulmaz = false; try{ var z=+localStorage.getItem('ap-kurma-sor')||0; sorulmaz = Date.now()-z < 14*864e5; }catch(e){}
@@ -3076,8 +3083,30 @@ window.addEventListener('hashchange',function(){ setTimeout(cipler,0); });
   addEventListener('appinstalled', gizle);
   // Kurulum: iPhone / iPad (Safari'de kendiliğinden düğme yok, yol gösterilir)
   var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(ios && !kurulu && !sorulmaz) setTimeout(function(){
-    goster('Uygulama olarak kurmak için alttaki <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>\'ye dokun.', null);
+  var PAY='<svg class="ap-ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var UC='<span class="ap-uc" aria-hidden="true">•••</span>';
+  function iosAdimlar(){
+    var ua=navigator.userAgent, ipad=/iPad/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var surum=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
+    if(/CriOS|EdgiOS|FxiOS/.test(ua)) return [
+      'Adres çubuğunun sağındaki '+PAY+' <b>Paylaş</b> simgesine dokun.',
+      'Açılan listede <b>Ana Ekrana Ekle</b>\'yi seç (görünmüyorsa aşağı kaydır).',
+      'Sağ üstteki <b>Ekle</b>\'ye dokun.'];
+    var a=[];
+    if(surum>=26 && !ipad) a.push('Adres çubuğunun sağındaki '+UC+' <b>(daha fazla)</b> düğmesine, sonra '+PAY+' <b>Paylaş</b>\'a dokun.');
+    else a.push((ipad?'Sağ üstteki ':'Ekranın altındaki ')+PAY+' <b>Paylaş</b> simgesine dokun (kare içinden yukarı ok). Çubuklar gizliyse sayfayı biraz aşağı çek.');
+    a.push('Açılan listeyi yukarı kaydır, <b>Ana Ekrana Ekle</b>\'yi seç.');
+    a.push('<b>Ekle</b>\'ye dokun. Simge ana ekrana gelir; oradan açınca uygulama olarak açılır.');
+    return a;
+  }
+  function iosGoster(){
+    yazi.innerHTML='<b>iPhone / iPad\'e kurmak için:</b><ol class="ap-ol">'+iosAdimlar().map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'
+      +'<small>Bağlantıyı WhatsApp gibi bir uygulamanın içinde açtıysan bu düğmeler çıkmaz: önce <b>Safari\'de Aç</b>.</small>';
+    evet.hidden=true; serit.classList.add('acik','ap-genis');
+  }
+  if(ios && !kurulu && /[?&]kur(=|&|$)/.test(location.search)) setTimeout(iosGoster, 1200);   // .../nazim/?kur : yolu hemen göster
+  else if(ios && !kurulu && !sorulmaz) setTimeout(function(){
+    goster('Nazım\'ı iPhone\'a uygulama olarak kurabilirsin.', 'Nasıl?', iosGoster);
   }, 2500);
 
   // İnternetsiz çalışma ve güncelleme
@@ -3087,7 +3116,7 @@ window.addEventListener('hashchange',function(){ setTimeout(cipler,0); });
       setInterval(function(){ k.update().catch(function(){}); }, 6*3600e3);
     }).catch(function(){});
     navigator.serviceWorker.addEventListener('message', function(e){
-      if(e.data && e.data.tip==='hazir' && e.data.ilk) goster('Nazım artık internetsiz de açılır.', null);
+      if(e.data && e.data.tip==='hazir' && e.data.ilk && !serit.classList.contains('acik') && !sirada) goster('Nazım artık internetsiz de açılır.', null);
       if(e.data && e.data.tip==='hazir' && !e.data.ilk) goster('Nazımın yeni sürümü indirildi.', 'Yenile', function(){ if(!yeniledi){ yeniledi=true; location.reload(); } });
     });
   }
