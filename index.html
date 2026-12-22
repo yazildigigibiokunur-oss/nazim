@@ -1273,7 +1273,6 @@ html.pn-var{overflow:hidden}
       <a href="#kavramlar" data-v="kavramlar">Kavramlar</a>
       <a href="#zincir-soz" data-v="zincir">Zincir</a>
       <a href="#calismalar" data-v="calismalar">Çalışmalar</a>
-      <a href="#izahli" data-v="izahli" id="navIzahli" hidden>İzahlı Notlar</a>
       <a href="#dersler" data-v="dersler" id="navDersler" hidden>İzahlı Dersler</a>
     </nav>
     <button class="searchbtn" id="openSearch" type="button" aria-label="Ara"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lab">Ara</span><kbd>/</kbd></button>
@@ -2281,7 +2280,7 @@ function cnBaslat(){
     CN.db=db;
     return db.doc('notlar/dizin').get().then(function(s){
       if(s.exists){ CN.dizin=s.data(); CN.sahip=true; mtSahip(true); } else { CN.sahip=false; if(MT_SAHIP===null) mtSahip(false); }   /* 25.11.2026: Çalışma Notları sekmesi kaldırıldı */
-      db.doc('notlar/izah.dizin').get().then(function(x){ if(x.exists){ IZ.dizin=x.data(); $('#navIzahli').hidden=false; } izYenile(); }).catch(function(){ izYenile(); });
+      db.doc('notlar/izah.dizin').get().then(function(x){ if(x.exists){ IZ.dizin=x.data(); } izYenile(); }).catch(function(){ izYenile(); });
       dyYukle();
       db.doc('notlar/ses').get().then(function(x){ CN.ses=x.exists&&x.data().l||[]; if(CN.R&&curView==='notlar') cnCiz(CN.R,CN.K); }).catch(function(){ CN.ses=[]; });
       cnYenile();
@@ -2948,7 +2947,7 @@ function dyAna(){
   }
   var b=dyBul(DY.rid), r=b.R, F=r.f, kel2=dyKel(r), ok=F.filter(function(f){ return DY.ok[f.id]; }).length;
   var s1=Math.min.apply(null,F.map(function(f){ return f.s[0]||1e9; })), s2=Math.max.apply(null,F.map(function(f){ return f.s[1]||0; }));
-  var IN=dyIzahNot(r.id), bag=(IN.length?(IN.length>1?'<a href="#izahli-'+esc(IN[0])+'">İzahlı notlar · '+IN.length+' dosya ›</a>':'<a href="#izahli-'+esc(IN[0])+'">İzahlı not ›</a>'):'')+(typeof ITEM!=='undefined'&&ITEM[r.id]?'<a href="#'+esc(r.id)+'">Nazımda oku ›</a>':'');
+  var bag=(typeof ITEM!=='undefined'&&ITEM[r.id]?'<a href="#'+esc(r.id)+'">Nazımda oku ›</a>':'');
   var onc=k.r[b.ri-1], snr=k.r[b.ri+1];
   A.innerHTML='<div class="dr-bas"><span class="no">'+esc(dyNo(r))+'</span><small>'+esc(k.ad)+'</small><h2>'+esc(r.ad)+'</h2>'+
       '<div class="dr-cip"><span>'+(F.length>1?F.length+' metin · ':'')+dySayi(kel2)+' kelime · ~'+dyDk(kel2)+' okuma'+(s2?' · s. '+s1+'–'+s2:'')+'</span>'+bag+'</div></div>'+
@@ -3029,7 +3028,7 @@ function route(){
   else if(h==='onsoz'){ v='onsoz'; window.scrollTo(0,0); }
   else if(h==='calismalar'){ v='calismalar'; renderCal(); window.scrollTo(0,0); }
   else if((m=h.match(/^metin(?:-([a-z0-9]+)(?:-(\d+)(?:-(\d+))?)?)?$/))){ if(MT_SAHIP===false){ location.replace('#onsoz'); return; } v='metin'; renderMetin(m[1]||null, m[2]?+m[2]:null, m[3]?+m[3]:null); }
-  else if(/^notlar(?:-[a-z0-9]+)?$/.test(h)){ location.replace('#izahli'); return; }   /* Çalışma Notları sekmesi kaldırıldı (25.11.2026) */
+  else if(/^notlar(?:-[a-z0-9]+)?$/.test(h)||/^izahli(?:-[a-z0-9~]+)?$/.test(h)){ location.replace('#dersler'); return; }   /* Çalışma Notları (25.11.2026) ve İzahlı Notlar (22.12.2026) sekmeleri kaldırıldı; İzahlı Dersler'e gider */
   else if((m=h.match(/^dersler(?:-([a-z0-9-]+(?:~[a-f0-9]+(?:~\d+)?)?))?$/))){ v='dersler'; window.scrollTo(0,0); renderDersler(m[1]||null); }
   else if((m=h.match(/^izahli(?:-([a-z0-9]+)(?:~(\d+))?)?$/))){ v='izahli'; IZ.git=m[2]!=null?+m[2]:null; renderIzahli(m[1]||null); window.scrollTo(0,0); }
   else if(/^k\d+$/.test(h)){ v='kavram'; renderKpage(+h.slice(1)); window.scrollTo(0,0); }
