@@ -545,6 +545,102 @@ body.plain .cn-metin p,body.plain .cn-metin h3{color:inherit;font-style:normal}
 .cn-sf:hover{color:var(--gilt)}
 #v-notlar .ar{font-family:var(--arabic);font-size:1.12em;unicode-bidi:normal}
 /* ---- İzahlı Notlar (25.11.2026): youtube dersleri "metin ve izahı" Word'leri; fihrist + metin, izah yanda ya da altında ---- */
+/* DR-CSS-BAS */
+/* İzahlı Dersler (22.12.2026) */
+.drw{max-width:1240px;margin:0 auto;padding:18px 16px 64px}
+.dr-hero{position:relative;overflow:hidden;border-radius:18px;padding:26px 28px 20px;color:#F6EFD9;background:radial-gradient(120% 140% at 100% 0%,rgba(226,184,81,.30),transparent 55%),linear-gradient(135deg,#0E1A3D,#1E3E8C 62%,#2B4DA3);box-shadow:var(--shadow)}
+.dr-hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(246,239,217,.11) 1px,transparent 1.5px);background-size:18px 18px;-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000);mask-image:linear-gradient(100deg,transparent 30%,#000);pointer-events:none}
+.dr-hero>*{position:relative;z-index:1}
+.dr-hero .ozel{color:#E2B851}
+.dr-hero h2{font:600 clamp(36px,5.4vw,56px)/1.02 var(--display);margin:6px 0 6px;color:#F6EFD9}
+.dr-hero p{margin:0;max-width:64ch;color:rgba(246,239,217,.84);font-size:15.5px}
+.dr-say{display:flex;flex-wrap:wrap;gap:10px 38px;margin:18px 0 2px}
+.dr-say div{display:grid}
+.dr-say b{font:600 clamp(32px,4.4vw,48px)/1 var(--display);color:#E2B851;font-variant-numeric:lining-nums}
+.dr-say span{font-size:13px;color:rgba(246,239,217,.74)}
+.dr-arac{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.dr-ara{flex:1 1 280px;min-height:44px;border-radius:12px;border:1px solid rgba(246,239,217,.32);background:rgba(8,15,36,.45);color:#F6EFD9;padding:0 14px;font:16px var(--body)}
+.dr-ara::placeholder{color:rgba(246,239,217,.6)}
+.dr-ara:focus-visible{outline:2px solid #E2B851;outline-offset:2px}
+.dr-devam{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:#E2B851;color:#16130A;text-decoration:none;font:600 14px var(--body);max-width:100%}
+.dr-devam:hover{background:#F0C964}
+.dr-son{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.dr-son a{flex:none;scroll-snap-align:start;width:228px;padding:10px 12px;border-radius:12px;background:rgba(246,239,217,.08);border:1px solid rgba(246,239,217,.16);color:#F6EFD9;text-decoration:none;transition:background .2s,transform .2s}
+.dr-son a:hover{background:rgba(246,239,217,.16);transform:translateY(-2px)}
+.dr-son a small{display:block;font-size:12px;color:#E2B851}
+.dr-son a b{display:block;font:600 17px/1.2 var(--display);margin:3px 0 2px}
+.dr-son a span{font-size:12.5px;color:rgba(246,239,217,.74)}
+.dr-guncel{display:block;margin-top:6px;font-size:12px;color:rgba(246,239,217,.6)}
+.dr-tabs{display:flex;gap:6px;overflow-x:auto;padding:18px 0 12px;border-bottom:1px solid var(--line)}
+.dr-tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;font:500 14.5px var(--body);transition:border-color .2s}
+.dr-tabs button:hover{border-color:var(--c)}
+.dr-tabs button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.dr-tabs button small{color:var(--muted);font:500 12px var(--mono)}
+.dr-tabs button[aria-selected=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.dr-tabs button[aria-selected=true] small{color:inherit;opacity:.7}
+.dr-ic{display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;margin-top:16px}
+.dr-yan{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px}
+.dr-yan a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:3px 8px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.25}
+.dr-yan a:hover{background:var(--surface-2)}
+.dr-yan a[aria-current]{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--c)}
+.dr-yan a .n{font:500 12px var(--mono);color:var(--muted)}
+.dr-yan a .c{font:600 12px var(--mono);color:var(--c)}
+.dr-yan a .b{grid-column:2/4;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.dr-yan a .b i{display:block;height:100%;background:var(--c)}
+.dr-yan a.bos{color:var(--muted)}
+.dr-yan a.tum{font-weight:600;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;margin-bottom:4px}
+.dr-yan a.tum .n{color:var(--c)}
+.dr-ana{min-width:0}
+.dr-bas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 20px;align-items:end;padding:4px 0 16px;border-bottom:1px solid var(--line)}
+.dr-bas.sade{grid-template-columns:minmax(0,1fr)}
+.dr-bas .no{grid-row:1/4;font:600 clamp(70px,10vw,116px)/.82 var(--display);color:var(--c)}
+.dr-bas small{font-size:13px;color:var(--muted)}
+.dr-bas h2{font:600 clamp(32px,4.6vw,50px)/1.04 var(--display);margin:0;color:var(--ink);text-wrap:balance}
+.dr-cip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.dr-cip span{font-size:14px;color:var(--ink-2);margin-right:4px}
+.dr-cip a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13.5px;background:var(--surface)}
+.dr-cip a:hover{border-color:var(--c);color:var(--c)}
+.dr-ilerle{display:flex;align-items:center;gap:12px;margin:16px 0 2px;font-size:13px;color:var(--muted)}
+.dr-ilerle .b{flex:1;max-width:340px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.dr-ilerle .b i{display:block;height:100%;background:var(--c);transition:width .3s}
+.dr-yil{margin-top:24px}
+.dr-yil h3{display:flex;align-items:baseline;gap:12px;font:600 28px/1 var(--display);margin:0 0 10px;color:var(--c)}
+.dr-yil h3 small{font:13px var(--body);color:var(--muted)}
+.dr-liste{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.dr-yil .dr-liste{margin:0}
+.dr-liste li{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,opacity .2s}
+.dr-liste li:hover{border-color:var(--c)}
+.dr-liste a{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(60px,140px) auto;gap:12px;align-items:center;padding:9px 12px;color:var(--ink);text-decoration:none;min-width:0}
+.dr-liste .oy{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--c);color:var(--c);transition:background .2s,color .2s}
+.dr-liste a:hover .oy,.dr-liste a:focus-visible .oy{background:var(--c);color:var(--surface)}
+.dr-liste .ad{font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.dr-liste .ad small{display:block;color:var(--muted);font-size:12.5px}
+.dr-liste .sb{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.dr-liste .sb i{display:block;height:100%;background:var(--c);opacity:.75}
+.dr-liste .sr{font:500 12.5px/1.35 var(--mono);color:var(--ink-2);white-space:nowrap;text-align:right}
+.dr-liste button{all:unset;cursor:pointer;display:grid;place-items:center;color:var(--line);border-left:1px solid var(--line);border-radius:0 12px 12px 0}
+.dr-liste button:hover{color:var(--sage)}
+.dr-liste button:focus-visible{outline:2px solid var(--lapis);outline-offset:-3px}
+.dr-liste li.izl{opacity:.6}
+.dr-liste li.izl button{color:var(--sage)}
+.dr-liste li.son{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 28%,transparent)}
+.dr-mozaik{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px;margin-top:18px}
+.dr-mozaik a{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-height:124px;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--ink);background:var(--surface);background:color-mix(in srgb,var(--c) calc(var(--y) * 34%),var(--surface));border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.dr-mozaik a:hover{transform:translateY(-3px);border-color:var(--c)}
+.dr-mozaik a .no{position:absolute;top:-4px;right:10px;font:600 66px/1 var(--display);color:var(--c);opacity:.32}
+.dr-mozaik a b{font:600 19px/1.15 var(--display)}
+.dr-mozaik a span{font-size:12.5px;color:var(--ink-2)}
+.dr-mozaik a.bos{opacity:.5}
+.dr-gez{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.dr-gez a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14.5px}
+.dr-gez a:hover{border-color:var(--c);color:var(--c)}
+.dr-hero.kucuk{padding:16px 22px 16px}
+.dr-hero.kucuk h2{font-size:clamp(26px,3.4vw,34px);margin:2px 0 0}
+.dr-hero.kucuk p,.dr-hero.kucuk .dr-say,.dr-hero.kucuk .dr-son,.dr-hero.kucuk .dr-guncel{display:none}
+.dr-hero.kucuk .dr-arac{margin-top:10px}
+@media (max-width:900px){.dr-ic{grid-template-columns:minmax(0,1fr)}.dr-yan{position:static;max-height:280px}}
+@media (max-width:620px){.dr-hero{padding:20px 18px 16px}.dr-liste a{grid-template-columns:34px minmax(0,1fr) auto}.dr-liste .sb{display:none}.dr-say{gap:8px 24px}}
+/* DR-CSS-SON */
 .izw{max-width:1100px;margin:0 auto;padding-top:22px}
 @media (min-width:901px){.izw.oku{max-width:min(820px,calc(100vw - 460px));margin-left:max(16px,calc((100% - 1240px) / 2));margin-right:auto}}
 .iz-ust{display:grid;gap:10px;margin-bottom:18px}
@@ -1125,6 +1221,7 @@ html.pn-var{overflow:hidden}
       <a href="#zincir-soz" data-v="zincir">Zincir</a>
       <a href="#calismalar" data-v="calismalar">Çalışmalar</a>
       <a href="#izahli" data-v="izahli" id="navIzahli" hidden>İzahlı Notlar</a>
+      <a href="#dersler" data-v="dersler" id="navDersler" hidden>İzahlı Dersler</a>
     </nav>
     <button class="searchbtn" id="openSearch" type="button" aria-label="Ara"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lab">Ara</span><kbd>/</kbd></button>
     <button class="iconbtn lug" id="lugatBtn" type="button" aria-pressed="true" aria-label="Lügatı aç veya kapat" title="Lügat (L)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></button>
@@ -1222,6 +1319,7 @@ html.pn-var{overflow:hidden}
   <aside class="cnp" id="cnp" hidden aria-live="polite"></aside>
   <section class="view" id="v-izahli" aria-label="İzahlı notlar"><div class="izw" id="izw"></div></section>
   <aside class="cnp izp" id="izp" hidden aria-live="polite"></aside>
+  <section class="view" id="v-dersler" aria-label="İzahlı dersler"><div class="drw" id="drw"></div></section>
   <section class="view" id="v-calismalar" aria-label="Çalışmalar">
     <div class="kidx cx">
       <div class="cx-bas">
@@ -2131,6 +2229,7 @@ function cnBaslat(){
     return db.doc('notlar/dizin').get().then(function(s){
       if(s.exists){ CN.dizin=s.data(); CN.sahip=true; mtSahip(true); } else { CN.sahip=false; if(MT_SAHIP===null) mtSahip(false); }   /* 25.11.2026: Çalışma Notları sekmesi kaldırıldı */
       db.doc('notlar/izah.dizin').get().then(function(x){ if(x.exists){ IZ.dizin=x.data(); $('#navIzahli').hidden=false; } izYenile(); }).catch(function(){ izYenile(); });
+      drYukle();
       db.doc('notlar/ses').get().then(function(x){ CN.ses=x.exists&&x.data().l||[]; if(CN.R&&curView==='notlar') cnCiz(CN.R,CN.K); }).catch(function(){ CN.ses=[]; });
       cnYenile();
     });
@@ -2689,6 +2788,115 @@ function izPnDosya(k,r,x){
     x.s.map(function(s){ return {ad:s[1], girinti:s[2]===2, ac:function(){ location.hash='izahli-'+x.id+'~'+s[0]; }}; }))});
 }
 
+/* DR-JS-BAS */
+/* ---- İzahlı Dersler: ders kayıtlarının fihristi (yalnız sahibine; db 'notlar/ders.dizin', 'notlar/ders.izlendi') — 22.12.2026 ---- */
+var DR={dizin:null,izl:{},son:null,rid:null,kit:0,ara:'',yaz:null};
+var DR_RENK={S:'var(--lapis)',M:'var(--rose)',L:'var(--cini)','Ş':'var(--gilt)',LH:'#D9824A'};
+var DR_OY='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+var DR_TIK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function drRenk(k){ return DR_RENK[k]||'var(--sage)'; }
+function drSure(s){ if(!s) return ''; var h=Math.floor(s/3600), m=Math.round(s%3600/60); if(m===60){ h++; m=0; } return h? h+' sa'+(m?' '+m+' dk':'') : m+' dk'; }
+function drSayi(n){ return Number(n).toLocaleString('tr-TR'); }
+function drTarih(n){ if(!n) return ''; var s=String(n); return +s.slice(6,8)+'.'+s.slice(4,6)+'.'+s.slice(0,4); }
+function drEt(e){ return /^\d+$/.test(e)? (+e)+'. ders' : e; }
+function drKitaplar(){ return DR.dizin.k.map(function(k,i){ return {k:k,i:i,n:k.r.reduce(function(a,r){ return a+r.v.length; },0)}; }).filter(function(x){ return x.n>0; }); }
+function drBul(rid){ var K=DR.dizin.k; for(var i=0;i<K.length;i++) for(var j=0;j<K[i].r.length;j++) if(K[i].r[j].id===rid) return {K:K[i],R:K[i].r[j],ki:i,ri:j}; return null; }
+function drYukle(){
+  if(!CN.db) return;
+  CN.db.doc('notlar/ders.dizin').get().then(function(x){ if(x.exists){ DR.dizin=x.data(); var n=$('#navDersler'); if(n) n.hidden=false; } if(curView==='dersler') renderDersler(DR.rid); }).catch(function(){});
+  CN.db.doc('notlar/ders.izlendi').get().then(function(x){ if(x.exists){ var d=x.data(); (d.l||[]).forEach(function(v){ DR.izl[v]=1; }); DR.son=d.son||null; } if(curView==='dersler'&&DR.dizin) renderDersler(DR.rid); }).catch(function(){});
+}
+function drKaydet(){
+  clearTimeout(DR.yaz);
+  DR.yaz=setTimeout(function(){ if(CN.db) CN.db.doc('notlar/ders.izlendi').set({l:Object.keys(DR.izl),son:DR.son}).catch(function(){}); },700);
+}
+function renderDersler(rid){
+  var w=$('#drw'); if(!w) return;
+  if(!DR.dizin){ w.innerHTML='<div class="cn-bos">'+(CN.sahip===false?'Bu bölüm yalnız sayfanın sahibine açıktır.':'İzahlı dersler yükleniyor…')+'</div>'; return; }
+  var b=rid&&drBul(rid); DR.rid=b?rid:null; if(b) DR.kit=b.ki;
+  var KS=drKitaplar(); if(!KS.some(function(x){ return x.i===DR.kit; })) DR.kit=KS[0].i;
+  w.innerHTML=drUst()+'<div class="dr-tabs" role="tablist" aria-label="Kitaplar">'+KS.map(function(x){
+      return '<button type="button" role="tab" data-ki="'+x.i+'" aria-selected="'+(x.i===DR.kit)+'" style="--c:'+drRenk(x.k.k)+'"><i></i>'+esc(x.k.ad)+'<small>'+drSayi(x.n)+'</small></button>'; }).join('')+'</div>'+
+    '<div class="dr-ic"><nav class="dr-yan" id="drYan" aria-label="Risaleler"></nav><div class="dr-ana" id="drAna"></div></div>';
+  var a=$('#drAra'); a.value=DR.ara;
+  a.oninput=function(){ DR.ara=this.value.trim(); $('#drHero').classList.toggle('kucuk',!!(DR.rid||DR.ara)); drAna(); };
+  drYan(); drAna();
+}
+function drUst(){
+  var D=DR.dizin, rv=0, hep=[];
+  D.k.forEach(function(k){ k.r.forEach(function(r){ if(r.v.length) rv++; r.v.forEach(function(v){ hep.push({v:v,r:r,k:k}); }); }); });
+  hep.sort(function(a,b){ return b.v[4]-a.v[4]; });
+  var izl=Object.keys(DR.izl).length;
+  var devam='';
+  if(DR.son){ var sb=drBul(DR.son.r); if(sb) devam='<a class="dr-devam" href="#dersler-'+esc(sb.R.id)+'">'+DR_OY+'Kaldığın yer: '+esc(sb.R.ad)+' · '+esc(drEt(DR.son.e||''))+'</a>'; }
+  return '<header class="dr-hero'+(DR.rid||DR.ara?' kucuk':'')+'" id="drHero"><span class="ozel">Yalnız size görünür</span><h2>İzahlı Dersler</h2>'+
+    '<p>Risale-i Nur ders kayıtları, risale risale. Bir kitap seçin, soldan risaleye inin; ders kayıtları yıllarına göre dizilidir. Ders, tıklanınca YouTube’da açılır.</p>'+
+    '<div class="dr-say"><div><b>'+drSayi(D.n)+'</b><span>ders</span></div><div><b>'+drSayi(Math.round(D.s/3600))+'</b><span>saat</span></div><div><b>'+rv+'</b><span>risale ve bölüm</span></div><div><b>'+drSayi(izl)+'</b><span>izlendi işaretli</span></div></div>'+
+    '<div class="dr-arac"><input class="dr-ara" id="drAra" type="search" placeholder="Derslerde ara: risale, nükte, sahife, yıl…" aria-label="Derslerde ara">'+devam+'</div>'+
+    '<div class="dr-son" aria-label="Son eklenen dersler">'+hep.slice(0,12).map(function(x){
+      return '<a href="https://www.youtube.com/watch?v='+esc(x.v[0])+'" target="_blank" rel="noopener" data-yt="'+esc(x.v[0])+'" data-r="'+esc(x.r.id)+'" data-e="'+esc(x.v[1])+'"><small>'+esc(drTarih(x.v[4]))+' · '+esc(x.k.ad)+'</small><b>'+esc(x.r.ad)+'</b><span>'+esc(drEt(x.v[1]))+(x.v[3]?' · '+drSure(x.v[3]):'')+'</span></a>'; }).join('')+'</div>'+
+    '<small class="dr-guncel">Fihrist '+esc(D.t.split('-').reverse().join('.'))+' tarihinde güncellendi; yeni dersler geldikçe kendiliğinden yenilenir.</small></header>';
+}
+function drYan(){
+  var k=DR.dizin.k[DR.kit], c=drRenk(k.k), mx=Math.max.apply(null,k.r.map(function(r){ return r.v.length; }).concat([1]));
+  $('#drYan').innerHTML='<a href="#dersler" class="tum" style="--c:'+c+'"'+(DR.rid?'':' aria-current="page"')+'><span class="n">◆</span><span>'+esc(k.ad)+' · bütün risaleler</span><span class="c"></span></a>'+
+    k.r.map(function(r,i){ var n=r.v.length;
+      return '<a href="#dersler-'+esc(r.id)+'" style="--c:'+c+'"'+(n?'':' class="bos"')+(r.id===DR.rid?' aria-current="page"':'')+'><span class="n">'+(i+1)+'</span><span>'+esc(r.ad)+'</span><span class="c">'+(n||'')+'</span>'+(n?'<span class="b"><i style="width:'+Math.max(4,Math.round(100*n/mx))+'%"></i></span>':'')+'</a>'; }).join('');
+  var cur=$('#drYan [aria-current]'); if(cur&&cur.scrollIntoView&&DR.rid) cur.scrollIntoView({block:'nearest'});
+}
+function drSatir(v,mx,ust){
+  var e=drEt(v[1]);
+  return '<li class="'+(DR.izl[v[0]]?'izl':'')+(DR.son&&DR.son.v===v[0]?' son':'')+'"><a href="https://www.youtube.com/watch?v='+esc(v[0])+'" target="_blank" rel="noopener" data-yt="'+esc(v[0])+'" data-r="'+esc(ust.r)+'" data-e="'+esc(v[1])+'">'+
+    '<span class="oy">'+DR_OY+'</span><span class="ad">'+(ust.ad?'<small>'+esc(ust.ad)+'</small>':'')+esc(e)+'</span>'+
+    '<span class="sb">'+(v[3]?'<i style="width:'+Math.max(6,Math.round(100*v[3]/mx))+'%"></i>':'')+'</span><span class="sr">'+(v[3]?drSure(v[3]):'')+(v[4]?'<br>'+esc(drTarih(v[4])):'')+'</span></a>'+
+    '<button type="button" data-izl="'+esc(v[0])+'" aria-pressed="'+(DR.izl[v[0]]?'true':'false')+'" aria-label="İzledim olarak işaretle" title="İzledim">'+DR_TIK+'</button></li>';
+}
+function drAna(){
+  var A=$('#drAna'); if(!A) return;
+  var K=DR.dizin.k, q=DR.ara.toLocaleLowerCase('tr');
+  if(q){
+    var R=[], mx=1;
+    K.forEach(function(k){ k.r.forEach(function(r){ var t=(k.ad+' '+r.ad).toLocaleLowerCase('tr');
+      r.v.forEach(function(v){ var s=t+' '+drEt(v[1]).toLocaleLowerCase('tr')+' '+v[2]+' '+drTarih(v[4]);
+        if(q.split(/\s+/).every(function(p){ return s.indexOf(p)>=0; })){ R.push({v:v,r:r,k:k}); mx=Math.max(mx,v[3]); } }); }); });
+    A.innerHTML='<div class="dr-bas sade"><h2>“'+esc(DR.ara)+'”</h2><div class="dr-cip"><span>'+drSayi(R.length)+' ders bulundu'+(R.length>150?' · ilk 150 gösteriliyor':'')+'</span></div></div>'+
+      (R.length?'<ul class="dr-liste">'+R.slice(0,150).map(function(x){ return drSatir(x.v,mx,{r:x.r.id,ad:x.k.ad+' · '+x.r.ad}); }).join('')+'</ul>':'<p class="pn-not">Eşleşen ders yok. Kelimeyi kısaltıp deneyin.</p>');
+    return;
+  }
+  var k=K[DR.kit], c=drRenk(k.k);
+  A.style.setProperty('--c',c);
+  if(!DR.rid){
+    var mx=Math.max.apply(null,k.r.map(function(r){ return r.v.length; }).concat([1])), top=k.r.reduce(function(a,r){ return a+r.v.length; },0), sn=0;
+    k.r.forEach(function(r){ r.v.forEach(function(v){ sn+=v[3]; }); });
+    A.innerHTML='<div class="dr-bas sade"><h2>'+esc(k.ad)+'</h2><div class="dr-cip"><span>'+drSayi(top)+' ders · '+drSayi(Math.round(sn/3600))+' saat · '+k.r.filter(function(r){ return r.v.length; }).length+' / '+k.r.length+' risalede kayıt var</span></div></div>'+
+      '<div class="dr-mozaik">'+k.r.map(function(r,i){ var n=r.v.length, s=r.v.reduce(function(a,v){ return a+v[3]; },0);
+        return '<a href="#dersler-'+esc(r.id)+'"'+(n?'':' class="bos"')+' style="--y:'+(n?(0.25+0.75*n/mx).toFixed(2):0)+'"><span class="no">'+(i+1)+'</span><b>'+esc(r.ad)+'</b><span>'+(n?n+' ders · '+drSure(s):'kayıt yok')+'</span></a>'; }).join('')+'</div>';
+    return;
+  }
+  var b=drBul(DR.rid), r=b.R, V=r.v, mx2=Math.max.apply(null,V.map(function(v){ return v[3]; }).concat([1]));
+  var sn2=V.reduce(function(a,v){ return a+v[3]; },0), izl=V.filter(function(v){ return DR.izl[v[0]]; }).length;
+  var yil=[]; V.forEach(function(v){ var g=yil[yil.length-1]; if(!g||g.y!==v[2]) yil.push(g={y:v[2],v:[]}); g.v.push(v); });
+  var yy=V.map(function(v){ return v[2]; }).filter(Boolean), aralik=yy.length?(Math.min.apply(null,yy)===Math.max.apply(null,yy)?String(yy[0]):Math.min.apply(null,yy)+'–'+Math.max.apply(null,yy)):'';
+  var F=r.f||[], bag=(F.length>3?'<a href="#izahli-'+esc(F[0])+'">İzahlı notlar · '+F.length+' dosya ›</a>':F.map(function(f,i){ return '<a href="#izahli-'+esc(f)+'">İzahlı not'+(F.length>1?' '+(i+1):'')+' ›</a>'; }).join(''))+(typeof ITEM!=='undefined'&&ITEM[r.id]?'<a href="#'+esc(r.id)+'">Nazımda oku ›</a>':'');
+  var onc=k.r[b.ri-1], snr=k.r[b.ri+1];
+  A.innerHTML='<div class="dr-bas"><span class="no">'+(b.ri+1)+'</span><small>'+esc(k.ad)+'</small><h2>'+esc(r.ad)+'</h2>'+
+      '<div class="dr-cip"><span>'+(V.length?V.length+' ders · '+drSure(sn2)+(aralik?' · '+aralik:''):'Bu başlıkta henüz ders kaydı yok.')+'</span>'+bag+'</div></div>'+
+    (V.length?'<div class="dr-ilerle"><span>'+izl+' / '+V.length+' izlendi</span><span class="b"><i style="width:'+Math.round(100*izl/V.length)+'%"></i></span></div>':'')+
+    yil.map(function(g){ var s=g.v.reduce(function(a,v){ return a+v[3]; },0);
+      return '<section class="dr-yil"><h3>'+(g.y||'Tarihsiz')+'<small>'+g.v.length+' ders · '+drSure(s)+'</small></h3><ul class="dr-liste">'+g.v.map(function(v){ return drSatir(v,mx2,{r:r.id}); }).join('')+'</ul></section>'; }).join('')+
+    '<div class="dr-gez">'+(onc?'<a href="#dersler-'+esc(onc.id)+'">‹ '+esc(onc.ad)+'</a>':'<span></span>')+(snr?'<a href="#dersler-'+esc(snr.id)+'">'+esc(snr.ad)+' ›</a>':'')+'</div>';
+}
+document.addEventListener('click',function(e){
+  if(curView!=='dersler') return;
+  var t=e.target.closest&&e.target.closest('[data-ki],[data-izl],a[data-yt]'); if(!t) return;
+  if(t.dataset.ki!=null){ DR.kit=+t.dataset.ki; DR.ara=''; if(location.hash==='#dersler') renderDersler(null); else location.hash='dersler'; return; }
+  if(t.dataset.izl){ var v=t.dataset.izl, on=!DR.izl[v]; if(on) DR.izl[v]=1; else delete DR.izl[v];
+    t.setAttribute('aria-pressed',String(on)); var li=t.closest('li'); if(li) li.classList.toggle('izl',on); drKaydet();
+    var il=$('#drAna .dr-ilerle'); if(il&&DR.rid){ var V=drBul(DR.rid).R.v, n=V.filter(function(x){ return DR.izl[x[0]]; }).length; il.innerHTML='<span>'+n+' / '+V.length+' izlendi</span><span class="b"><i style="width:'+Math.round(100*n/V.length)+'%"></i></span>'; }
+    return; }
+  if(t.dataset.yt){ DR.son={v:t.dataset.yt,r:t.dataset.r,e:t.dataset.e}; drKaydet(); $$('#drAna .dr-liste li.son').forEach(function(x){ x.classList.remove('son'); }); var l=t.closest('li'); if(l) l.classList.add('son'); }
+});
+/* DR-JS-SON */
 function route(){
   if(!location.hash||location.hash==='#'){ location.replace('#'+(lastItem[curB]||BOOKS[curB].items[0].id)); return; }
   var h=location.hash.slice(1), m, v;
@@ -2705,6 +2913,7 @@ function route(){
   else if(h==='calismalar'){ v='calismalar'; renderCal(); window.scrollTo(0,0); }
   else if((m=h.match(/^metin(?:-([a-z0-9]+)(?:-(\d+)(?:-(\d+))?)?)?$/))){ if(MT_SAHIP===false){ location.replace('#onsoz'); return; } v='metin'; renderMetin(m[1]||null, m[2]?+m[2]:null, m[3]?+m[3]:null); }
   else if(/^notlar(?:-[a-z0-9]+)?$/.test(h)){ location.replace('#izahli'); return; }   /* Çalışma Notları sekmesi kaldırıldı (25.11.2026) */
+  else if((m=h.match(/^dersler(?:-([a-z0-9-]+))?$/))){ v='dersler'; renderDersler(m[1]||null); window.scrollTo(0,0); }
   else if((m=h.match(/^izahli(?:-([a-z0-9]+)(?:~(\d+))?)?$/))){ v='izahli'; IZ.git=m[2]!=null?+m[2]:null; renderIzahli(m[1]||null); window.scrollTo(0,0); }
   else if(/^k\d+$/.test(h)){ v='kavram'; renderKpage(+h.slice(1)); window.scrollTo(0,0); }
   else { v='daire'; window.scrollTo(0,0); }
