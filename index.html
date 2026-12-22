@@ -1288,7 +1288,7 @@ html.pn-var{overflow:hidden}
       <p class="onsoz-bes" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</p>
       <div class="eyebrow">Külliyat nazım denemesi</div>
       <h2>Önsöz</h2>
-      <p>Bu çalışma, kullanıcının Risale-i Nur'dan, dinlediği derslerden ve abilerinden istifadelerinden yapılmış bir derlemedir.</p>
+      <p>Bu çalışma, Risale-i Nur'dan, dinlediğimiz derslerden ve abilerimizden istifadelerimizden yapılmış bir derlemedir.</p>
       <p>Sözler, Mektubat, Lem'alar, Şualar ve Lâhikalar'ın nazmını takip etmeye çalışır: her parça bir öncekinin bıraktığı yerden nasıl başlıyor, bir sonrakine nasıl kapı açıyor. Kavramlar, sayfa atıfları, orijinal metin ve özel çalışmalar bu takibe yardımcı olsun diye eklenmiştir.</p>
       <p>Esas olan Risale-i Nur'un kendisidir. Burada toplananlar, onu daha dikkatli okumaya bir vesile olsun içindir. İzahlarda ve bağlantılarda hazırlayanın anlayışı vardır; doğrusu Üstad Bediüzzaman Hazretleri'nin eserlerindedir, hata ve kusurlar bize aittir. Risale-i Nur'dan yapılan iktibaslar Envar neşrine göre verilmiş, her birinin sayfası gösterilmiştir.</p>
       <p>Bu derlemeye dersiyle, sohbetiyle, sorusuyla, emeğiyle ve duasıyla katkısı olan bütün abilere ve kardeşlere teşekkür ederiz. Allah hepsinden razı olsun.</p>
@@ -1631,7 +1631,7 @@ function renderSide(it){
     '<div class="panel"><h4>Atıf yaptığı parçalar</h4>'+chipsOf(o)+'<h4 style="margin-top:14px">Buna atıf yapan parçalar</h4>'+chipsOf(ic)+'</div>'+
     '<div class="panel"><h4>Atıfların kitaplara dağılımı</h4><div class="books">'+ks.map(function(k){ var bi=KEYB[k]; return '<div class="row '+(bi!=null?bc(bi):'')+'"><span title="'+esc(BOOKNAME[k]||k)+'">'+esc(BOOKNAME[k]||k)+'</span><i style="width:'+(100*it.bk[k]/mx).toFixed(0)+'%;background:'+(bi!=null?'var(--bc)':'var(--sage)')+'"></i><em>'+it.bk[k]+'</em></div>'; }).join('')+'</div></div>'+
     '<div class="panel"><h4>Okuma</h4><div class="toggles"><label class="tog"><input type="checkbox" id="hl" '+(document.body.classList.contains('plain')?'':'checked')+'> İktibasları renklendir</label><label class="tog"><input type="checkbox" id="kvt" '+(document.body.classList.contains('nokv')?'':'checked')+'> Kavramları işaretle</label></div>'+
-    '<div class="legend" style="margin-top:10px"><div><span class="qm">"…"</span>Envar metninden iktibas</div><div><span class="qn">«…»</span>Kullanıcının notundan iktibas</div><div><span class="ql">‘…’</span>Bizim koyduğumuz etiket</div><div><span class="kv-demo">tevhid</span> Kavram (üzerine gelince katmanları açılır)</div></div>'+
+    '<div class="legend" style="margin-top:10px"><div><span class="qm">"…"</span>Envar metninden iktibas</div><div><span class="qn">«…»</span>Notlarımızdan iktibas</div><div><span class="ql">‘…’</span>Bizim koyduğumuz etiket</div><div><span class="kv-demo">tevhid</span> Kavram (üzerine gelince katmanları açılır)</div></div>'+
     '<div class="btnrow" style="margin-top:12px"><button type="button" class="btn" id="fsm" aria-label="Yazıyı küçült">A−</button><button type="button" class="btn" id="fsp" aria-label="Yazıyı büyüt">A+</button></div></div>';
   $('#readBtn').addEventListener('click',function(){ if(read.has(it.id)) read.delete(it.id); else read.add(it.id); saveRead(); renderSide(it); refreshRead(); });
   $('#hl').addEventListener('change',function(e){ document.body.classList.toggle('plain',!e.target.checked); store('sn-plain',!e.target.checked); });
