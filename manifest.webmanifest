@@ -1,0 +1,33 @@
+{
+ "name": "Külliyat Nazmı",
+ "short_name": "Nazım",
+ "lang": "tr",
+ "dir": "ltr",
+ "description": "Risale-i Nur külliyatının nazmı: Sözler, Mektubat, Lem'alar, Şualar ve Lâhikalar.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#EEF0EB",
+ "theme_color": "#1E3E8C",
+ "icons": [
+  {
+   "src": "simge/nazim-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "simge/nazim-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "simge/nazim-maskeli-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
