@@ -1,5 +1,5 @@
 // Külliyat Nazmı — internetsiz çalışma. Sürüm kur.py'den gelir; dosyalar değişince sürüm de değişir.
-const SURUM = "20261223-363b6e5a";
+const SURUM = "20261223-e4152b27";
 const KASA = "nazim-" + SURUM, YAZI = "nazim-yazi";
 const CEKIRDEK = ["./", "index.html", "manifest.webmanifest", "favicon.png", "simge/apple-180.png", "simge/nazim-192.png", "simge/nazim-512.png", "simge/nazim-maskeli-512.png", "d-cekirdek.json", "d-izmeal.json", "d-lah.json", "d-lem.json", "d-lex.json", "d-meal.json", "d-mek.json", "d-metin-bar.json", "d-metin-emi1.json", "d-metin-emi2.json", "d-metin-isa.json", "d-metin-kas.json", "d-metin-lem.json", "d-metin-mek.json", "d-metin-mes.json", "d-metin-muh.json", "d-metin-soz.json", "d-metin-sua.json", "d-metin-tar.json", "d-soz.json", "d-sua.json"];
 
