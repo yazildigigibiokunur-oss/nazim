@@ -1753,7 +1753,7 @@ function renderMetin(slug,a,b){
         (ps? ps.map(mtParagraf).join('') : '<p class="mt-not">Bu sayfanın metni kaynakta yok.</p>')+'</article>';
     }
     h+='<div class="mt-ara">'+ara.replace('<div class="mt-ara">','').replace(/<form id="mtGit">[\s\S]*?<\/form>/,'')+'</div>';
-    h+='<p class="mt-not">Envar neşrinin sayfa metni. Arapça ibareler kaynakta okunur yazıyla bulunmadığı için ⟨Arapça ibare⟩ diye işaretlidir.</p>';
+    h+='<p class="mt-not">Envar neşrinin sayfa metni.</p>';
     h+='</div></div>';
     kok.innerHTML=h;
     var ra=kok.querySelector('.mt-rail a[aria-current="true"]'), rl=kok.querySelector('.mt-rail'); if(ra&&rl) rl.scrollTop+=ra.getBoundingClientRect().top-rl.getBoundingClientRect().top-rl.clientHeight/2;
