@@ -221,12 +221,12 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>
 const hx=c=>parseInt(c.slice(1),16),hh=c=>'#'+c.toString(16).padStart(6,'0'),ikt=q=>`<p><span class="rq">“${esc(q[1])}”</span> <span class="src">${esc(q[0])}</span></p>`,D=DATA.dugum;
 const ILI=DATA.iliski?DATA.iliski.map(e=>({...e,tur:'iliski'})):[...DATA.kopru.map(e=>({...e,tur:'kopru'})),...DATA.icbag.map(e=>({...e,tur:'icbag'}))];
 ILI.forEach((e,i)=>e.no=i);
-const DER={destekli:['metinle destekli',0x7fe0a8],kismen:['metinde kısmen',0xf0c36b],okuman:['senin okuman',0xf59ab4]},NOT=DATA.notlar||[],KAT=DATA.kat||[];
+const DER={destekli:['metinle destekli',0x7fe0a8],kismen:['metinde kısmen',0xf0c36b],okuman:['bizim okumamız',0xf59ab4]},NOT=DATA.notlar||[],KAT=DATA.kat||[];
 const IDS=[...Object.keys(D),...ILI.map((_,i)=>'b'+i),...NOT.map((_,i)=>'n'+i),...KAT.map(k=>'kat_'+k[0]),...(DATA.melekut?['melekut_']:[])],IX=k=>IDS.indexOf(k);
 const bg=(k,a,b)=>`<button class="bg" data-g="${k}" type="button"><b>${esc(a)}</b> <span>${esc(b)}</span></button>`;
 const BAGLI=id=>ILI.filter(e=>e.a===id||e.b===id);
 const gov={
- d(id){const d=D[id],b=BAGLI(id),n=NOT.map((x,k)=>[x,k]).filter(([x])=>x.hedef.includes(id));return`<h3>Metinden</h3>${d.q.map(ikt).join('')}<h3>Okuma</h3><p class="nazar">${esc(d.n)}</p>`+(d.g?`<h3>Gıdası ve terbiyesi</h3><p class="nazar">${esc(d.g.m)}</p>${d.g.q.map(ikt).join('')}`:'')+(n.length?`<h3>Notların (${n.length})</h3>${n.map(([x,k])=>bg('n'+k,'Not '+x.no,'· '+DER[x.derece][0])).join('')}`:'')+(b.length?`<h3>${b[0].tur==='iliski'?'İlişkileri':'Bağları'} (${b.length})</h3>${b.map(e=>bg('b'+e.no,D[e.a===id?e.b:e.a].t,'· '+e.t+(e.tur==='kopru'?' · köprü':'')+(e.d==='tespit'?' · tespit':''))).join('')}`:'')},
+ d(id){const d=D[id],b=BAGLI(id),n=NOT.map((x,k)=>[x,k]).filter(([x])=>x.hedef.includes(id));return`<h3>Metinden</h3>${d.q.map(ikt).join('')}<h3>Okuma</h3><p class="nazar">${esc(d.n)}</p>`+(d.g?`<h3>Gıdası ve terbiyesi</h3><p class="nazar">${esc(d.g.m)}</p>${d.g.q.map(ikt).join('')}`:'')+(n.length?`<h3>Notlarımız (${n.length})</h3>${n.map(([x,k])=>bg('n'+k,'Not '+x.no,'· '+DER[x.derece][0])).join('')}`:'')+(b.length?`<h3>${b[0].tur==='iliski'?'İlişkileri':'Bağları'} (${b.length})</h3>${b.map(e=>bg('b'+e.no,D[e.a===id?e.b:e.a].t,'· '+e.t+(e.tur==='kopru'?' · köprü':'')+(e.d==='tespit'?' · tespit':''))).join('')}`:'')},
  b(i){const e=ILI[i];return`<p class="bt">${esc(e.t)}</p>${e.q.map(ikt).join('')}${e.n?`<h3>Okuma</h3><p class="nazar">${esc(e.n)}</p>`:''}${bg(e.a,D[e.a].t,'· kavrama git')}${bg(e.b,D[e.b].t,'· kavrama git')}`},
  n(i){const x=NOT[i];return`<p class="cip" style="color:${hh(DER[x.derece][1])}">${DER[x.derece][0]}</p><p class="notm">«${esc(x.metin)}»</p><p class="sol">${esc(x.r)} · not ${x.n}</p><h3>Metindeki dayanak</h3>${x.q.map(ikt).join('')}<h3>Okuma</h3><p class="nazar">${esc(x.a)}</p>${x.hedef.map(h=>bg(h,D[h].t,'· kavrama git')).join('')}`}};
 const ustY={d:id=>(D[id].capa?'çapa · ':D[id].taraf?(D[id].taraf==='insan'?'insanda · ':'kâinatta · '):'kavram · ')+D[id].alt,b:i=>{const e=ILI[i];return e.tur==='iliski'?'ilişki · '+(e.d==='tespit'?'derleyenin tespiti':'metinde açıkça'):(e.tur==='kopru'?'köprü · nümune ↔ asıl':'insanın içinde')+(e.d==='tespit'?' · derleyenin tespiti':'')}};
@@ -244,7 +244,7 @@ const og=IDS.map(k=>{
   kur(p,A){const g=new A.T.Group();g.scale.setScalar(s);p.add(g);const u=KM[ad](g,A,c)||(()=>{}),l=lbl(A,d.t,d.renk,AYAR.yazi||.46,800);l.position.set(0,-1.02*s-.14,.4);p.add(l);return u}}}
  if(/^b\d/.test(k)){const i=+k.slice(1),e=ILI[i],c=brenk(e);return{ad:e.t,ciplak:1,kutu:[.5,.5,.5],boy:[6.5,4.6],html:`<p class="k">${esc(ustY.b(i))}</p><h2>${esc(bas2.b(i))}</h2>${gov.b(i)}`,
   kur(p,A){const m=A.M(new A.T.SphereGeometry(.085,14,10),A.mt(c,.3,.1,{emissive:c,emissiveIntensity:.8}),p,0,0,0,false),l=lbl(A,e.t,e.d==='tespit'?'#a9ecc4':'#e8f2f4',.3,600);l.position.y=.28;p.add(l);return()=>{const v=ilgili(e)||UST()===k;l.visible=v;m.scale.setScalar(SEC===k?2.2:v?1.5:1)}}}}
- if(/^n\d/.test(k)){const i=+k.slice(1),x=NOT[i],c=DER[x.derece][1];return{ad:'Not '+x.no,ciplak:1,kutu:[.7,.7,.6],boy:[5.4,4],html:`<p class="k">senin notun · ${DER[x.derece][0]}</p><h2>${esc(bas2.n(i))}</h2>${gov.n(i)}`,
+ if(/^n\d/.test(k)){const i=+k.slice(1),x=NOT[i],c=DER[x.derece][1];return{ad:'Not '+x.no,ciplak:1,kutu:[.7,.7,.6],boy:[5.4,4],html:`<p class="k">notumuz · ${DER[x.derece][0]}</p><h2>${esc(bas2.n(i))}</h2>${gov.n(i)}`,
   kur(p,A){const m=A.M(new A.T.OctahedronGeometry(.2),A.mt(c,.2,.2,{emissive:c,emissiveIntensity:.7}),p),l=lbl(A,'Not '+x.no,hh(c),.3,800);l.position.y=.36;p.add(l);return t=>{m.rotation.y=t*.8+i;m.scale.setScalar(SEC===k?1.8:1);l.visible=!SEC||SEC===k||x.hedef.includes(SEC)}}}}
  if(k==='melekut_')return{ad:'Melekût',ciplak:1,kutu:[2.6,.5,.5],boy:[9,6],html:`<p class="k">her katın iç yüzü</p><h2>Melekût</h2>${ikt(DATA.melekut)}<p class="nazar">${esc(AYAR.melekut)}</p>${bg('kalb',D.kalb.t,'· git')}${bg('ruh',D.ruh.t,'· git')}`,kur(p,A){p.add(lbl(A,'melekût · her katın iç yüzü','#eaf4ff',.3,600))}};
  const kt=KAT.find(x=>'kat_'+x[0]===k),bur=Object.entries(D).filter(([,d])=>Math.abs(d.p[1]-kt[2])<2.6);
@@ -270,7 +270,7 @@ const sat=(k,t,a,g,r)=>`<details><summary><i style="--r:${r}"></i><span>${esc(t)
 const blok=(b,s)=>s?`<h3 class="lb">${b}</h3>${s}`:'',satD=L=>L.map(i=>sat(i,D[i].t,D[i].alt,gov.d(i),D[i].renk)).join(''),satB=L=>L.map(e=>sat('b'+e.no,bas2.b(e.no),e.t+(e.d==='tespit'?' · derleyenin tespiti':''),gov.b(e.no),hh(brenk(e)))).join('');
 $('liste').innerHTML=(KAT.length?blok('İnsanda',satD(Object.keys(D).filter(i=>D[i].taraf==='insan')))+blok('Kâinatta',satD(Object.keys(D).filter(i=>D[i].taraf!=='insan'))):blok('Kavramlar',satD(DATA.sira||Object.keys(D))))
  +blok('İlişkiler',satB(ILI.filter(e=>e.tur==='iliski')))+blok('Köprüler: nümune ve asıl',satB(ILI.filter(e=>e.tur==='kopru')))+blok('İnsanın içindeki bağlar',satB(ILI.filter(e=>e.tur==='icbag')))
- +blok('Notların',NOT.map((x,i)=>sat('n'+i,bas2.n(i),DER[x.derece][0],gov.n(i),hh(DER[x.derece][1]))).join(''));
+ +blok('Notlarımız',NOT.map((x,i)=>sat('n'+i,bas2.n(i),DER[x.derece][0],gov.n(i),hh(DER[x.derece][1]))).join(''));
 $('okuma').innerHTML=(DATA.hulasa?ikt(DATA.hulasa):'')+DATA.okuma.map(([b,m])=>`<h3>${esc(b)}</h3><p>${esc(m)}</p>`).join('');
 if(!X){$('sahne').style.height='auto';$('sahne').style.minHeight='0';$('c').remove();$('kart').remove();$('alt').remove();$('bas').style.position='static'}else UST=()=>IDS[X.ust()];
 window.__h={X,IDS,IX};
