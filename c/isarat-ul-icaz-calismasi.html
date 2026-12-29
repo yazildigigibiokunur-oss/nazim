@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="tr"><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+<!doctype html><html><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
 (function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
   var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
@@ -7,7 +6,7 @@
   else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
  },true);
  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
-})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>
+})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>İşârât-ül İ'caz Çalışması</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,16 +15,16 @@
 /* Düzen: solda içindekiler, ortada okuma sütunu (~68 harf), sağdan açılan ders sepeti; atıf penceresi Envar sayfasını gösterir */
 :root{
   --paper:#f2f4f3; --sheet:#fbfcfb; --ink:#1c2624; --ink2:#46524f; --muted:#6d7a77; --line:#d6dddb;
-  --accent:#1f5c57; --accent-soft:#e1ecea; --gold:#86661c; --note:#5a4a6c; --note-soft:#efeaf3;
+  --accent:#1f5c57; --accent-soft:#e1ecea; --risale:#B3261E; --gold:#86661c; --note:#5a4a6c; --note-soft:#efeaf3;
   --serif:"Spectral",Georgia,"Times New Roman",serif; --sc:"Spectral SC","Spectral",Georgia,serif; --sans:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;
   --shadow:0 10px 30px rgba(20,40,38,.14);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#111615; --sheet:#171d1c; --ink:#e2e8e6; --ink2:#b9c4c1; --muted:#8a9794; --line:#2b3533;
-  --accent:#74b6ad; --accent-soft:#1d2d2b; --gold:#d3b168; --note:#bba8d0; --note-soft:#221e29; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}}
+  --accent:#74b6ad; --accent-soft:#1d2d2b; --gold:#d3b168; --note:#bba8d0; --note-soft:#221e29; --risale:#F5DC8A; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#111615; --sheet:#171d1c; --ink:#e2e8e6; --ink2:#b9c4c1; --muted:#8a9794; --line:#2b3533;
-  --accent:#74b6ad; --accent-soft:#1d2d2b; --gold:#d3b168; --note:#bba8d0; --note-soft:#221e29; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
+  --accent:#74b6ad; --accent-soft:#1d2d2b; --gold:#d3b168; --note:#bba8d0; --note-soft:#221e29; --risale:#F5DC8A; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;margin:0}
@@ -52,7 +51,7 @@ main{min-width:0;max-width:760px}
 .blk h3{font-size:21px;font-weight:600;margin:28px 0 4px;text-wrap:balance}
 .blk h4{font-size:18px;font-weight:600;color:var(--ink2);margin:18px 0 2px}
 .blk p{margin:0}
-.q{font-style:italic}
+.q{font-style:italic;color:var(--risale)}
 .q::first-letter{font-style:normal}
 .nt{background:var(--note-soft);color:var(--ink);border-radius:6px;padding:10px 14px;font-size:16.5px}
 .nt::before{content:"«";color:var(--note)}.nt::after{content:"»";color:var(--note)}
@@ -121,7 +120,8 @@ th{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .rk .knot{font-family:var(--serif);font-size:16px;line-height:1.6;margin:10px 0 0}
 .rk .rkg{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .rk .q,.rk .oz{margin:8px 0 0;font-size:16.5px}
-.rk .oz{color:var(--ink2)}
+.rk .oz{color:var(--risale);font-style:italic}
+.ar{font-style:normal}
 .rk .usul{margin:8px 0 0;font-size:16.5px}
 .rk .usul b{font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-right:6px}
 .oku{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
@@ -272,7 +272,7 @@ var GUC={3:'Kesin',2:'Güçlü',1:'Tespit'};
 function kartHTML(u,slayt){
   var h='<div class="rkh"><span class="rkg">'+esc(u.grup)+'</span><h3>'+esc(u.ad)+'</h3>'+(slayt?'':refle(u.yer))+'</div>';
   if(u.usul) h+='<p class="usul"><b>Usul</b>'+refle(u.usul)+'</p>';
-  if(u.metin) h+='<p class="q">'+refle(u.metin)+'</p>'; else if(u.ozet) h+='<p class="oz">“'+esc(u.ozet)+'” '+refle('('+u.yer+')')+'</p>';
+  if(u.metin) h+='<p class="q">'+refle(u.metin)+'</p>'; else if(u.ozet) h+='<p class="oz">“'+esc(u.ozet).replace(/[؀-ۿ][؀-ۿً-ٰٟ\s]*/g,function(m){return '<span class="ar">'+m+'</span>'})+'” '+refle('('+u.yer+')')+'</p>';
   if(u.knot) h+='<p class="knot">«'+refle(u.knot)+'»</p>';
   if(u.yerler&&u.yerler.length){
     h+='<div class="oku"><div class="okuh">'+esc((V.tabs[cur]&&V.tabs[cur].okuh)||'Anlamak için oku')+'</div><ol>'+u.yerler.map(function(y){
