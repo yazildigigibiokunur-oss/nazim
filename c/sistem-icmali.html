@@ -1,0 +1,423 @@
+<!doctype html><html><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Sistem İcmali</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --kagit:#F1F3F7; --kagit-2:#FAFBFC; --cizgi:#D3D9E2; --cizgi-2:#E4E8EF;
+  --murekkep:#151C2B; --murekkep-2:#414C63; --murekkep-3:#6B768C;
+  --lacivert:#1E3159; --pirinc:#96701A; --pirinc-2:#C9A44A;
+  --metin-ok:#1F5D3E; --metin-ok-bg:#E6F0E9;
+  --duzelt:#9C2A2A; --duzelt-bg:#F6E7E7;
+  --oneri:#5A4A96; --oneri-bg:#ECE9F5;
+  --golge:0 1px 2px rgba(21,28,43,.06), 0 4px 14px rgba(21,28,43,.05);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --kagit:#10141E; --kagit-2:#171D2A; --cizgi:#2B3448; --cizgi-2:#212A3B;
+  --murekkep:#E8ECF4; --murekkep-2:#AEB8CC; --murekkep-3:#7C879E;
+  --lacivert:#A9C0EA; --pirinc:#D7B25E; --pirinc-2:#8A6C24;
+  --metin-ok:#8ED0A8; --metin-ok-bg:#15291E;
+  --duzelt:#F0A0A0; --duzelt-bg:#2D1818;
+  --oneri:#B7ADE6; --oneri-bg:#1F1B33;
+  --golge:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  --kagit:#10141E; --kagit-2:#171D2A; --cizgi:#2B3448; --cizgi-2:#212A3B;
+  --murekkep:#E8ECF4; --murekkep-2:#AEB8CC; --murekkep-3:#7C879E;
+  --lacivert:#A9C0EA; --pirinc:#D7B25E; --pirinc-2:#8A6C24;
+  --metin-ok:#8ED0A8; --metin-ok-bg:#15291E;
+  --duzelt:#F0A0A0; --duzelt-bg:#2D1818;
+  --oneri:#B7ADE6; --oneri-bg:#1F1B33;
+  --golge:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--kagit); color:var(--murekkep);
+  font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; font-size:15px; line-height:1.62;
+  -webkit-font-smoothing:antialiased}
+.sar{max-width:1080px; margin:0 auto; padding-inline:20px; padding-block:0 72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif; text-wrap:balance; margin:0}
+.kod{font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:600; font-size:.82em; letter-spacing:.01em}
+.etiket{font-size:11px; letter-spacing:.11em; text-transform:uppercase; font-weight:600; color:var(--murekkep-3)}
+
+header{padding-block:56px 40px; border-bottom:1px solid var(--cizgi)}
+header h1{font-size:clamp(34px,6vw,54px); font-weight:700; line-height:1.05; letter-spacing:-.018em}
+header .alt{font-family:"Source Serif 4",Georgia,serif; font-style:italic;
+  font-size:clamp(17px,2.6vw,21px); color:var(--murekkep-2); margin-top:14px; max-width:64ch}
+.kunye{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:26px}
+.kunye div{font-size:13px; color:var(--murekkep-3)}
+.kunye b{display:block; font-size:19px; font-weight:600; color:var(--murekkep); font-variant-numeric:tabular-nums}
+
+.tez{margin-top:40px; padding:24px 26px; background:var(--kagit-2); border:1px solid var(--cizgi-2);
+     border-left:3px solid var(--pirinc); border-radius:3px}
+.tez p{margin:0; font-family:"Source Serif 4",Georgia,serif; font-size:17px; line-height:1.68; max-width:68ch}
+.tez p + p{margin-top:12px}
+.tez q{quotes:"«" "»"; font-style:italic}
+
+section{margin-top:64px}
+.bas{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+.bas h2{font-size:clamp(23px,3.4vw,30px); font-weight:600; letter-spacing:-.012em}
+.bas .kay{font-size:12px; color:var(--murekkep-3)}
+.aciklama{color:var(--murekkep-2); max-width:70ch; margin:0 0 26px}
+
+/* iki eksen şeması */
+.eksen{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:8px}
+.eks{padding:20px 22px; border:1px solid var(--cizgi-2); border-radius:3px; background:var(--kagit-2); box-shadow:var(--golge)}
+.eks .etiket{margin-bottom:8px}
+.eks h3{font-size:17px; font-weight:600; margin-bottom:8px}
+.eks p{margin:0 0 10px; font-size:13.5px; color:var(--murekkep-2)}
+.eks .zincir{font-family:"Source Serif 4",Georgia,serif; font-size:14.5px; color:var(--murekkep); line-height:1.75}
+.eks .zincir span{white-space:nowrap}
+.eks.dikey{border-top:3px solid var(--lacivert)}
+.eks.yatay{border-top:3px solid var(--pirinc)}
+.kesisme{margin-top:14px; padding:16px 20px; border:1px dashed var(--cizgi); border-radius:3px;
+  font-family:"Source Serif 4",Georgia,serif; font-size:15.5px; color:var(--murekkep-2); text-align:center}
+.kesisme b{color:var(--murekkep); font-weight:600}
+
+/* süzgeç */
+.suzgec{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; align-items:center}
+.suzgec .lbl{font-size:11px; letter-spacing:.11em; text-transform:uppercase; font-weight:600;
+  color:var(--murekkep-3); margin-right:4px}
+.suzgec button{appearance:none; cursor:pointer; background:var(--kagit-2); color:var(--murekkep-2);
+  border:1px solid var(--cizgi); border-radius:3px; font:600 12.5px/1 "IBM Plex Sans",sans-serif; padding:9px 14px}
+.suzgec button[aria-pressed="true"]{background:var(--lacivert); color:var(--kagit); border-color:var(--lacivert)}
+.suzgec button:focus-visible{outline:2px solid var(--pirinc); outline-offset:2px}
+
+/* merdiven */
+.merdiven{border-top:1px solid var(--cizgi)}
+.basamak{display:grid; grid-template-columns:62px 1fr; gap:0 20px; border-bottom:1px solid var(--cizgi-2);
+  padding-block:18px; align-items:start; transition:opacity .18s ease}
+.basamak.sonuk{opacity:.24}
+.basamak:hover{background:var(--kagit-2)}
+.no{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:24px; color:var(--pirinc);
+  text-align:right; padding-top:2px; font-variant-numeric:tabular-nums}
+.no small{display:block; font-size:9.5px; letter-spacing:.08em; color:var(--murekkep-3); font-weight:600; margin-top:3px}
+.ad{font-family:"Source Serif 4",Georgia,serif; font-size:20px; font-weight:600; letter-spacing:-.01em; line-height:1.25}
+.ad .kod{margin-left:9px; color:var(--pirinc); font-size:12px}
+.ne{color:var(--murekkep-2); margin:6px 0 0; max-width:68ch; font-size:14px}
+.ibare{margin-top:10px; padding:11px 14px; background:var(--kagit-2); border:1px solid var(--cizgi-2); border-radius:3px}
+.ibare q{font-family:"Source Serif 4",Georgia,serif; font-style:italic; quotes:"«" "»"; font-size:15px}
+.yanlar{display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:10px}
+.rozet{font-size:11.5px; padding:3px 9px; border-radius:2px; border:1px solid var(--cizgi);
+  color:var(--murekkep-2); background:var(--kagit-2)}
+.rozet b{font-weight:600; color:var(--murekkep-3); font-size:10px; letter-spacing:.07em;
+  text-transform:uppercase; margin-right:5px}
+.basamak[data-c="zuhre"] .no{color:var(--metin-ok)}
+.basamak[data-c="katre"] .no{color:var(--pirinc)}
+.basamak[data-c="resha"] .no{color:var(--oneri)}
+.yeni{display:inline-block; font-size:10px; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  padding:2px 7px; border-radius:2px; background:var(--duzelt-bg); color:var(--duzelt); margin-left:8px; vertical-align:middle}
+.berzah{grid-column:1 / -1; font-family:"Source Serif 4",Georgia,serif; font-style:italic;
+  font-size:13px; color:var(--murekkep-3); padding-top:8px}
+
+/* tablolar */
+.kaydir{overflow-x:auto; border:1px solid var(--cizgi); border-radius:3px; background:var(--kagit-2)}
+table{border-collapse:collapse; width:100%; min-width:720px; font-size:13.5px}
+th{text-align:left; font:600 10.5px/1.3 "IBM Plex Sans",sans-serif; letter-spacing:.09em; text-transform:uppercase;
+   color:var(--murekkep-3); padding:12px 13px; border-bottom:1px solid var(--cizgi); white-space:nowrap}
+td{padding:13px; border-bottom:1px solid var(--cizgi-2); vertical-align:top; color:var(--murekkep-2)}
+tr:last-child td{border-bottom:0}
+td.ana{font-family:"Source Serif 4",Georgia,serif; font-size:16px; font-weight:600; color:var(--murekkep); white-space:nowrap}
+td.n{font-family:"IBM Plex Mono",monospace; color:var(--pirinc); font-weight:600; white-space:nowrap}
+.hukum{display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase; padding:3px 8px; border-radius:2px; white-space:nowrap}
+.h-metin{background:var(--metin-ok-bg); color:var(--metin-ok)}
+.h-oneri{background:var(--oneri-bg); color:var(--oneri)}
+.h-dikkat{background:var(--duzelt-bg); color:var(--duzelt)}
+
+/* düzeltmeler */
+.duz{display:flex; flex-direction:column; gap:12px}
+.d{display:grid; grid-template-columns:32px 1fr; gap:0 16px; padding:18px 20px; border-radius:3px;
+   border:1px solid var(--cizgi-2); background:var(--kagit-2); box-shadow:var(--golge)}
+.d[data-agir="1"]{border-left:3px solid var(--duzelt)}
+.d .dn{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:16px; color:var(--duzelt)}
+.d[data-agir="0"] .dn{color:var(--oneri)}
+.d h3{font-size:15.5px; font-weight:600; margin-bottom:3px}
+.d .nerede{font-size:12px; color:var(--murekkep-3); margin-bottom:11px}
+.d .nerede .cins{display:inline-block; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  font-size:10px; padding:2px 7px; border-radius:2px; background:var(--duzelt-bg); color:var(--duzelt); margin-right:8px}
+.d[data-agir="0"] .nerede .cins{background:var(--oneri-bg); color:var(--oneri)}
+.karsi{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--cizgi-2); border-radius:3px;
+  overflow:hidden; margin-bottom:11px}
+.karsi > div{padding:12px 14px; font-size:13.5px}
+.karsi .semada{background:var(--duzelt-bg); color:var(--murekkep)}
+.karsi .metinde{background:var(--metin-ok-bg); color:var(--murekkep); border-left:1px solid var(--cizgi-2)}
+.karsi .etiket{margin-bottom:5px; display:block}
+.d .niye{font-size:13.5px; color:var(--murekkep-2); margin:0}
+
+/* sıra */
+.sira{display:flex; flex-direction:column; gap:12px}
+.s{display:grid; grid-template-columns:34px 1fr; gap:0 16px; padding:17px 20px; border-radius:3px;
+  border:1px solid var(--cizgi-2); background:var(--kagit-2)}
+.s .sn{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:17px; color:var(--pirinc)}
+.s h3{font-size:15.5px; font-weight:600; margin-bottom:5px}
+.s p{margin:0; font-size:13.5px; color:var(--murekkep-2)}
+
+footer{margin-top:72px; padding-top:26px; border-top:1px solid var(--cizgi); font-size:13px; color:var(--murekkep-3)}
+footer p{margin:0 0 8px; max-width:74ch}
+
+@media (max-width:720px){ .eksen{grid-template-columns:1fr} }
+@media (max-width:620px){
+  .basamak{grid-template-columns:46px 1fr; gap:0 14px}
+  .no{font-size:19px}
+  .karsi{grid-template-columns:1fr}
+  .karsi .metinde{border-left:0; border-top:1px solid var(--cizgi-2)}
+  .d,.s{grid-template-columns:1fr; gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+
+<div class="sar">
+<header>
+  <div class="etiket">sistem icmal.xlsx + sistem_Son.xlsx — birleşik okuma</div>
+  <h1>Sistem İcmali</h1>
+  <p class="alt">Yirmidokuz sayfa, kırkbeş görsel ve iki dosya; altında tek bir matris ve iki eksen var.</p>
+  <div class="kunye">
+    <div><b>19</b>mertebe · Âyetü'l-Kübra</div>
+    <div><b>14</b>sistem</div>
+    <div><b>15</b>düzeltme</div>
+    <div><b>9</b>boş sayfa</div>
+  </div>
+</header>
+
+<div class="tez">
+  <p>İcmal dosyası bir tablo değil, bir <b>defter</b>. Kaybolan şey bilgi değil, bilginin <b>yeri</b>: dokuz sayfa tamamen boş, muhtevanın büyük kısmı görsellerin içine kilitli, aynı üçlü dört ayrı yerde dört ayrı sırayla tekrarlanıyor.</p>
+  <p>Fakat altta duran şey dağınık değil. İki dosyadaki her şey tek bir matrisin ya bir <b>satırı</b> ya bir <b>sütunu</b>. Delili sizin kendi metninizde: her ikisi de Âyetü'l-Kübra sonundaki <span class="kod">666</span> ihtarını aynen taşıyor, her ikisinin omurgasında Otuzuncu Lem'a'nın altı ismi var, ve her ikisi <q>kudretinin tasarrufatında… sıfatlarının tecelliyatında… ef'alinin cilvelerinde… rengârenk san'atında</q> ibaresini aynı sırayla kuruyor.</p>
+</div>
+
+<section>
+  <div class="bas"><h2>İki eksen</h2><span class="kay">matrisin kurulumu</span></div>
+  <p class="aciklama">Aynı merdiven, iki cihetten. Biri Allah cânibinden iner, öteki insan cânibinden çıkar. İki dosya bu iki cihet.</p>
+  <div class="eksen">
+    <div class="eks dikey">
+      <div class="etiket">dikey eksen — sistem_Son.xlsx</div>
+      <h3>Delil merdiveni</h3>
+      <p>Bir eserden Zât'a çıkan altı basamak. <span class="kod">S.305</span></p>
+      <div class="zincir"><span>eser</span> → <span>fiil</span> → <span>isim</span> → <span>sıfat</span> → <span>şuunat</span> → <span>Zât</span></div>
+      <p style="margin-top:12px"><q style="font-family:'Source Serif 4',Georgia,serif;font-style:italic">Bir eserde kemal, o eserin menşe ve mebdei olan fiilin kemaline delalet eder.</q></p>
+    </div>
+    <div class="eks yatay">
+      <div class="etiket">yatay eksen — sistem icmal.xlsx</div>
+      <h3>Urûc merdiveni</h3>
+      <p>Aynı basamakların insandaki karşılığı — ondokuz mertebe. <span class="kod">Ş.148</span></p>
+      <div class="zincir"><span>zühre</span> → <span>katre</span> → <span>reşha</span> &nbsp;·&nbsp; <span>nefis</span> → <span>akıl</span> → <span>kalb</span> &nbsp;·&nbsp; <span>ilmel</span> → <span>aynel</span> → <span>hakkal</span></div>
+      <p style="margin-top:12px"><q style="font-family:'Source Serif 4',Georgia,serif;font-style:italic">…onsekiz aded mertebelerden çıkan ve arş-ı hakikate yetişen bir mi'rac-ı imanî ile gaibane marifetten hazırane ve muhatabane bir makama terakki eden…</q></p>
+    </div>
+  </div>
+  <div class="kesisme">İki eksenin kesiştiği yerin adı üçüncü dosyada duruyor: icmalin <b>7.şua</b> sayfası <b>suret · mahiyet · hakikat</b> yazıyor, Sayfa1 ise <b>mülkte (suret)</b> ile <b>melekûtta (mahiyet)</b> ayrımını kuruyor — kavram tablosunun tam da sütun başlıkları.</div>
+</section>
+
+<section>
+  <div class="bas"><h2>Ondokuz mertebe</h2><span class="kay">Âyetü'l-Kübra · Yedinci Şua</span></div>
+  <p class="aciklama">İcmalin "7.şua" sayfasının doğrulanmış hâli. Her mertebenin metindeki işareti tek tek bulundu. Aşağıdaki düğmelerle merdiveni cihaz cihetinden süzebilirsiniz — hangi mertebenin hangi mertebe-i insana düştüğü böyle görünür.</p>
+  <div class="suzgec" id="suz">
+    <span class="lbl">Cihaz</span>
+    <button data-c="hepsi" aria-pressed="true">hepsi</button>
+    <button data-c="zuhre" aria-pressed="false">zühre · nefis · ilmelyakîn</button>
+    <button data-c="katre" aria-pressed="false">katre · akıl · aynelyakîn</button>
+    <button data-c="resha" aria-pressed="false">reşha · kalb · hakkalyakîn</button>
+  </div>
+  <div class="merdiven" id="merdiven"></div>
+  <p class="aciklama" style="margin-top:20px; font-size:13px">
+    <span class="kod">Ş.109</span> Birinci Makam'da otuzüç mertebe-i tevhid sayılır; <span class="kod">Ş.148</span> İkinci Makam'ın Birinci Bâbı bu ondokuzunu tafsil eder. Yani ondokuz <em>açılmış</em>, otuzüç <em>sayılmıştır</em>.
+  </p>
+</section>
+
+<section>
+  <div class="bas"><h2>Ondokuzuncu mertebe</h2><span class="kay">şemada boş bırakılmıştı</span></div>
+  <p class="aciklama">İcmalin en büyük kazancı burada. "7.şua" sayfasında ondokuzuncu satır boş; "dağ modeli" sayfasında ise şu not duruyor: <em>"asm bütün insanlık ve bütün kainat namına konuşup andelibi zişan olmuş. 19.mertebe böyle anlaşılabilir."</em> — Metin bu tahmini tahmin olmaktan çıkarıyor.</p>
+  <div class="tez" style="margin-top:0">
+    <p><q>Kelâm-ı İlahî, nihayetsizdir. Bir zâtın vücudunu bildiren en zahir alâmet, konuşmasıdır. Demek bu hakikat, nihayetsiz bir surette Mütekellim-i Ezelî'nin mevcudiyetine ve vahdetine şehadet eder.</q> <span class="kod">Ş.146</span></p>
+    <p style="font-size:15px">Ondokuzuncu mertebe <b>Kelâm</b>. Onsekizincisi kâinat <span class="kod">Ş.142</span> — şemada zaten doğru yazılmış. Merdiven kâinatla bitmiyor; kâinattan sonra <em>konuşma</em> geliyor. Sizin "müşahede" sayfanızdaki <b>dil (ka'l)</b> ile <b>lisan (hâl)</b> ayrımı da tam buraya oturuyor.</p>
+  </div>
+</section>
+
+<section>
+  <div class="bas"><h2>Ondört sistem, tek tablo</h2><span class="kay">hangisi metnin, hangisi şemanın tertibi</span></div>
+  <p class="aciklama">İcmaldeki her "sistem" burada tek satır. Ayrım basit: metnin lafzıyla var mı, yoksa sizin okumanız mı — ikisi karışınca tablo kullanılamaz hâle geliyor.</p>
+  <div class="kaydir"><table>
+    <thead><tr><th>Sistem</th><th>Unsurlar</th><th>Kaynak</th><th>Eksen</th><th>Hüküm</th></tr></thead>
+    <tbody id="sistemler"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="bas"><h2>İki dosya köprüsü</h2><span class="kay">hangi basamak nerede açılıyor</span></div>
+  <p class="aciklama">sistem_Son'un her basamağının icmalde karşılığı var — ve iki yerde icmal, sistem_Son'u <em>düzeltiyor</em>.</p>
+  <div class="kaydir"><table>
+    <thead><tr><th>Mertebe</th><th>sistem_Son</th><th>icmaldeki sayfa</th><th>ne katıyor</th></tr></thead>
+    <tbody id="kopru"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="bas"><h2>Beş mühim düzeltme</h2><span class="kay">onbeşin en ağırları</span></div>
+  <p class="aciklama">Gerisi sayfa kaymaları; hepsi Excel dosyasının DÜZELTMELER sekmesinde. Aslî dosyaya dokunulmadı.</p>
+  <div class="duz" id="duzeltmeler"></div>
+</section>
+
+<section>
+  <div class="bas"><h2>Bundan sonra</h2><span class="kay">verimlilik sırası</span></div>
+  <div class="sira" id="sira"></div>
+</section>
+
+<footer>
+  <p><b>Ölçü.</b> Siyah — metne dayalı, doğrulanmış alıntı ve kaynağı üzerine kurulu. Mor — öneri; metinde bu lafızla yok. Kırmızı — düzeltme gerektiren yer. Aslî dosyaların hiçbirine dokunulmadı; tam dökümleri yeni tablonun "ASIL İÇERİK" sekmesinde aynen duruyor.</p>
+  <p>Kısaltmalar: <span class="kod">S</span> Sözler · <span class="kod">M</span> Mektubat · <span class="kod">Ş</span> Şualar · <span class="kod">L</span> Lem'alar · <span class="kod">İ</span> İşârât-ül İ'caz · <span class="kod">BM</span> Mesnevî (Badıllı terc.)</p>
+</footer>
+</div>
+
+<script>
+const M=[
+ ["1","semavat","Ş.107","zuhre","ÂLEM-İ ŞEHADET","dimağ — tahayyül","",""],
+ ["2","cevv-i sema","Ş.108","zuhre","ÂLEM-İ ŞEHADET","dimağ — tasavvur","Bulutu teshir, rüzgârı tasrif, yağmuru tenzil, hâdisat-ı cevviyeyi tedbir.",""],
+ ["3","küre-i arz","Ş.110","zuhre","ÂLEM-İ ŞEHADET","dimağ — taakkul","Küre-i arzın yirmiden ziyade büyük sahifelerinden birtek sahifenin yirmi vechinden birtek vechi.",""],
+ ["4","deniz ve nehirler","Ş.112","zuhre","ÂLEM-İ ŞEHADET","dimağ — tasdik","Denizler mahlukatı adedince şahidler gösterir.",""],
+ ["5","dağ ve sahra","Ş.113","zuhre","ÂLEM-İ ŞEHADET","dimağ — iz'an","",""],
+ ["6","eşcar ve nebatat","Ş.114","zuhre","ÂLEM-İ ŞEHADET","dimağ — iltizam","",""],
+ ["7","hayvanat ve tuyur","Ş.116","zuhre","ÂLEM-İ ŞEHADET","dimağ — itikad","Güya zemin büyük bir insan gibi, büyüklüğü nisbetinde Lâ ilahe illâ Hû diyerek semavat ehline işittiriyor.","ZÜHRENİN Mİ'RACI — birinci berzah"],
+ ["8","beşer — enbiya","Ş.117","katre","1. KAT SEMA","vicdan (âlem-i şehadet)","Başta enbiyalar olarak onu içeriye davet ettiler; o da girdi.","şemada yalnız «beşer-insan» yazılı — metinde muhatab husûsan enbiyâ"],
+ ["9","asfiya ve sıddîkîn","Ş.118","katre","LEVH-İ MAHV-İSBAT","akıl","Ülemanın ilmelyakîn suretinde kat'î ve kuvvetli delilleriyle.",""],
+ ["10","ehl-i keşf","Ş.119","katre","KÜRS","kalb","Hadsiz küçük tekyelerin ve zaviyelerin telahukuyla tevessü' eden… bir tekye, bir hangâh.",""],
+ ["11","melaike","Ş.120","katre","CENNET–CEHENNEM","ruh","Onun nur-u imanı parladı, zeminden göklere çıktı.",""],
+ ["12","müstakim akıl","Ş.121","katre","ARŞ","vicdan (âlem-i gayb)","Müstakim akıllardan ve münevver kalblerden istifade ettiği marifet-i imaniye.","KATRENİN Mİ'RACI — ikinci berzah · 12 ile 13 metinde birlikte anılır"],
+ ["13","selim kalb","Ş.121","resha","ARŞ","kalb — latife-i Rabbaniye","O umum selim ve nurani kalblerin keşfiyat ve müşahedatları birbirine tevafuk.",""],
+ ["14","vahiy","Ş.125","resha","LEVH-İ MAHFUZ","safa-i kalb","Bu meraklı misafirin âlem-i gaybdan aldığı ders-i marifet.","14 ile 15 metinde birlikte verilir"],
+ ["15","ilham","Ş.125","resha","LEVH-İ MAHFUZ","tezkiye-i nefis","",""],
+ ["16","Zât-ı Ahmediye (a.s.m.)","Ş.132","resha","ARŞ-I A'ZAM","ruhun terakkiyatı","Asr-ı Saadette aklıyla beraber seyahat eden dünya misafirinin o medrese-i nuraniyeden aldığı ders.",""],
+ ["17","Kur'an","Ş.138","resha","ARŞ-I A'ZAM","aklın tekemmülü","",""],
+ ["18","kâinat","Ş.142","resha","ARŞ-I A'ZAM","ene","Teavün-ü umumî, müvazene-i âmme, muhafaza-i şamile.",""],
+ ["19","Kelâm-ı İlahî","Ş.146","resha","MEC'UL · esmâ–sıfât–şuunat","insan-ı kâmil · rüyetullah","Bir zâtın vücudunu bildiren en zahir alâmet, konuşmasıdır.","REŞHANIN Mİ'RACI — şemada boş bırakılmıştı"]
+];
+const CAD={zuhre:"zühre",katre:"katre",resha:"reşha"};
+document.getElementById("merdiven").innerHTML=M.map(m=>`
+<div class="basamak" data-c="${m[3]}">
+  <div class="no">${m[0]}${m[0]==="19"?'<small>son</small>':''}</div>
+  <div>
+    <div class="ad">${m[1]}<span class="kod">${m[2]}</span>${m[0]==="19"?'<span class="yeni">eklendi</span>':''}</div>
+    ${m[6]?`<div class="ibare"><q>${m[6]}</q></div>`:''}
+    <div class="yanlar">
+      <span class="rozet"><b>tabaka</b>${m[4]}</span>
+      <span class="rozet"><b>cihaz</b>${m[5]}</span>
+      <span class="rozet"><b>mertebe</b>${CAD[m[3]]}</span>
+    </div>
+    ${m[7]?`<div class="berzah">${m[7]}</div>`:''}
+  </div>
+</div>`).join("");
+
+const suz=document.getElementById("suz");
+suz.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  [...suz.querySelectorAll("button")].forEach(x=>x.setAttribute("aria-pressed", x===b));
+  const c=b.dataset.c;
+  document.querySelectorAll("#merdiven .basamak").forEach(el=>{
+    el.classList.toggle("sonuk", c!=="hepsi" && el.dataset.c!==c);
+  });
+});
+
+const S=[
+ ["2'Lİ","vâhidiyet–ehadiyet · celal–cemal · uluhiyet–rububiyet · zahir–batın · evvel–âhir · afak–enfüs","S.535-537 · L.30","kesişme","metin"],
+ ["3'LÜ","zühre–katre–reşha · ilmel–aynel–hakkal · suret–hakikat–mahiyet · ilahinnas–rabbinnas–melikinnas","İ.22 · 13. Lem'a","yatay","metin"],
+ ["4'LÜ arş","nur–hava–su–toprak ↔ ilim/hikmet · emir/irade · fazl/rahmet · hıfz/ihya","BM.655 · L.28","dikey","metin"],
+ ["4'LÜ insan","akıl–kalb–ruh–nefis · düşünce–dilek–davranış–duygu · üç kuvve + ruh","İ.22 · S.475","yatay","metin"],
+ ["6'LI isim","Kuddüs · Adl · Hakem · Ferd · Hayy · Kayyum","L.30 — Otuzuncu Lem'a","dikey","omurga"],
+ ["6'LI cihet","üst–alt · sağ–sol · ön–arka","S.366 · İ.10","yatay","karışık"],
+ ["7'Lİ sıfât","Hayat · İlim · İrade · Kudret · Sem' · Basar · Kelâm","Ş.145","dikey","metin"],
+ ["7'Lİ şuunat","şefkat + muhabbet → şevk → sürur → lezzet → memnuniyet + iftihar","M.86","dikey","dikkat"],
+ ["7'Lİ dimağ","tahayyül → tasavvur → taakkul → tasdik → iz'an → iltizam → itikad","S.705 · Lemeat","yatay","metin"],
+ ["7'Lİ semavat","arş-ı a'zam + ona bağlı altı arş (6+1)","Ş.145 · 24. Söz","dikey","öneri"],
+ ["9'LU","9 raiyet tabakası = (zühre·katre·reşha)²","S.126 — «gayelerinin icmali dokuz emirdir»","yatay","öneri"],
+ ["19'LU","Âyetü'l-Kübra'nın ondokuz mertebesi","Ş.148","yatay","metin"],
+ ["33'LÜ","Birinci Makam'ın otuzüç mertebe-i tevhidi","Ş.109","yatay","metin"],
+ ["666","3 × (4+2) turun tamamlanması","Âyetü'l-Kübra sonundaki ihtar","her ikisi","karışık"]
+];
+const HUK={metin:['h-metin','metne dayalı'],omurga:['h-metin','ortak omurga'],"öneri":['h-oneri','şemanın tertibi'],
+  "karışık":['h-oneri','metin + öneri'],dikkat:['h-dikkat','düzeltme gerek']};
+document.getElementById("sistemler").innerHTML=S.map(s=>{
+  const h=HUK[s[4]];
+  return `<tr><td class="ana">${s[0]}</td><td>${s[1]}</td><td class="n">${s[2]}</td><td>${s[3]}</td>
+  <td><span class="hukum ${h[0]}">${h[1]}</span></td></tr>`;
+}).join("");
+
+const K=[
+ ["10","Zât","Sayfa1 · dağ modeli","İcmal, Zât mertebesine <b>tevhid-i a'zam</b> adını verir ve dağın tepesine koyar."],
+ ["9","Şuunat","Sayfa1 C13:K16","sistem_Son'un <b>boş bıraktığı</b> şuunat mertebesini M.86'nın yedili silsilesiyle doldurur."],
+ ["8b","Sıfât-ı sübutiye","Sayfa1 · tohum çekirdek","İcmalde <b>Hayat yerinde duruyor</b> — sistem_Son'da düşmüştü. İcmal, sistem_Son'u düzeltiyor."],
+ ["7","Esmâ","Sayfa1 G21:I21","Her sıfatın kendi ismini karşısına koyar: alîm–mürîd–kadîr / semî'–basîr–mütekellim."],
+ ["6","İsm-i A'zam","Sayfa1 H25 · 7 ler","Aynı altılı. İcmal ayrıca 4+2 ayrımını yapar: dört isim <em>nur</em> ile net görünür, Hayy–Kayyum <em>ziya</em> canibindendir."],
+ ["5","Ef'al","Sayfa1 D24:G24","Fiil mertebesini dörtlü okur: hikmet · adalet · inayet · merhamet. Dörtlü S.86'da geçer; arşlarla eşleşmesi öneri."],
+ ["4","Âsâr","Sayfa1 C7 · binom","İki dosya burada <b>birebir aynı ibareyi</b> aynı sırayla kuruyor. Ortak kaynak aynı."],
+ ["3","Kâinat","7.şua · ciheti sitte","İcmal burada patlar: âlem-i şehadeti Âyetü'l-Kübra'nın ilk yedi mertebesine açar."],
+ ["2","İnsan","6 ayrı sayfa","sistem_Son'un <b>tek satırı</b>, icmalde altı sayfaya açılır. İki dosyanın asıl iş bölümü budur."],
+ ["1","Ene","7.şua G22","İcmal ene'yi rüyetullah hizasına, sistem_Son en alta koyar. Çelişmez: aşağıda vâhid-i kıyasî, yukarıda ayna."],
+ ["0","Adem","7.şua E2 · E23","İcmal sıfırı <b>ikiye ayırır</b>: üstte zulümat-ı ebediye, altta i'dam-ı ebedî. sistem_Son'da yok, eklenmeye değer."]
+];
+document.getElementById("kopru").innerHTML=K.map(k=>
+ `<tr><td class="n" style="font-size:16px">${k[0]}</td><td class="ana">${k[1]}</td><td>${k[2]}</td><td>${k[3]}</td></tr>`).join("");
+
+const D=[
+ [1,1,"Ş.81 değil Ş.80 — ve üçüncü terim başka","7.şua AK sütunu · «3 lü sistem» el yazması","kaynak + lafız",
+  "ayinedarlığını bilmemek / <b>mevhum rububiyet</b> / haksız temellük &nbsp;<span class='kod'>Ş.81</span>",
+  "…haksız temellük ve âyinedarlığını bilmemek ve <b>mevhumu muhakkak bilmekten</b> ileri geldiğinden… &nbsp;<span class='kod'>Ş.80</span>",
+  "«Mevhum rububiyet» tabiri M.399 ve M.403'te (Ramazan bahsi) geçer; ene bahsi ise S.535-537'dedir. <b>Aynı hata sistem_Son.xlsx'te de var</b> — kaynağı bu el yazması sayfa. Bir yerde düzeltilince iki dosya birden düzeliyor."],
+ [2,1,"Ondokuzuncu mertebe boş bırakılmış","7.şua C22","eksik",
+  "(boş)","Kelâm-ı İlahî — Birinci Makam'ın ondokuzuncu mertebesi &nbsp;<span class='kod'>Ş.146</span>",
+  "Doldurulunca «dağ modeli» sayfasındaki kendi notunuz bir tahmin olmaktan çıkıp metnin hükmü oluyor. Şemanın en büyük kazancı."],
+ [3,1,"Muhabbet-i münezzehe değil, mukaddese","Sayfa1 J15","lafız",
+  "muhabbet-i <b>münezzehe</b>","…hadsiz bir muhabbet-i <b>mukaddese</b> var &nbsp;<span class='kod'>M.86</span>",
+  "Silsilenin bütün terimleri «mukaddes/mukaddese» sıfatıyla gelir. «Muhabbet-i münezzehe» külliyatta vardır (M.303) fakat orada Cenab-ı Hakk'ın Resûl-i Ekrem'e muhabbetini anlatır — başka bir bahis."],
+ [4,0,"Dört arşın ikisi metnin, ikisi sizin","4 arş B2 · B4","öneri / metin ayrımı",
+  "hava → <b>adalet</b> · toprak → <b>inayet</b>",
+  "…emir ve iradenin arşları ise hava üzerindedir… hıfz ve ihyanın arşı ise toprak &nbsp;<span class='kod'>BM.655</span>",
+  "Dördün ikisi (nur→hikmet, su→merhamet) metinle örtüşüyor. Üstelik Sayfa1 D33:G33 zaten metnin lafzını taşıyor — iki sayfa birbiriyle çelişiyor. Öneri olan kısım ayrı renkte kalmalı."],
+ [5,0,"Altı cihetin etiketleri metnin değil","ciheti sitte A40:A45","öneri / metin ayrımı",
+  "mazi=sağ · müstakbel=sol · ahir=üst · evvel=alt · zahir=ön · batın=arka",
+  "Altı cihet ve muhtevaları metinde tek cümlede sayılır &nbsp;<span class='kod'>S.366 · İ.10</span>",
+  "Cihetlerin kendisi metnin; evvel/âhir/zâhir/bâtın dağıtımı ise nüshalardaki numaralı derkenardan geliyor. Şemada ikisi aynı renkteydi."]
+];
+document.getElementById("duzeltmeler").innerHTML=D.map(d=>`
+<div class="d" data-agir="${d[1]}">
+  <div class="dn">${d[0]}</div>
+  <div>
+    <h3>${d[2]}</h3>
+    <div class="nerede"><span class="cins">${d[4]}</span>${d[3]}</div>
+    <div class="karsi">
+      <div class="semada"><span class="etiket">şemada</span>${d[5]}</div>
+      <div class="metinde"><span class="etiket">metinde</span>${d[6]}</div>
+    </div>
+    <p class="niye">${d[7]}</p>
+  </div>
+</div>`).join("");
+
+const SR=[
+ ["1","Altı boş sayfayı yaz — malzemesi dosyanın içinde",
+  "akıl · kalb · ruh · vicdan · nefis · ene sayfaları boş duruyor, ama her birinin muhtevası başka sayfalarda dağınık hâlde zaten var. Öncelik <b>vicdan</b>'da: şemanın en özgün fikri orada ve hiç yazılmamış — vicdan iki berzahta iki ayrı vazife görüyor (8. mertebede âlem-i şehadet vicdanı, 12. mertebede âlem-i gayb vicdanı / latife-i Rabbaniye)."],
+ ["2","Onbeş düzeltmeyi aslî dosyaya işle",
+  "Beşi mana düzeltmesi, onu sayfa kayması. Sayfa kaymaları küçük görünür ama tabloyu başkası kullanacaksa her biri bir çıkmaz sokak."],
+ ["3","sistem 31 ve sistem 33'ü on satıra indir",
+  "İki bin beş yüz hücrelik modüler hesabın söylediği tek şey: hangi sistem kaç turda 33'e varıyor. O da on satırlık bir tablo. Hesabın kendisi arşivde kalsın, tabloda yer tutmasın."],
+ ["4","Görselleri çöz ve yazıya dök",
+  "Kırkbeş görselin bir kısmı EMF — Excel'in kendisi bile her makinede açamıyor. «3 lü sistem», «tohum çekirdek», «dimağ», «lemalar sistem örneği» sayfalarının tamamı görselin içinde kilitli. Yazıya döküldüğünde aranabilir ve doğrulanabilir hâle geliyor."],
+ ["5","Üç dosyayı tek ölçüyle yürüt",
+  "Kavram tablosu · sistem_Son · icmal. Üçü de aynı renk ölçüsünü kullanırsa (siyah metin, yeşil öneri, kırmızı çelişki) hangi cümlenin arkasında ne olduğu bir bakışta görünür. Şu anda icmalde bu ayrım yok ve en çok vakit kaybettiren şey bu."]
+];
+document.getElementById("sira").innerHTML=SR.map(s=>
+ `<div class="s"><div class="sn">${s[0]}</div><div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join("");
+</script>
+
+<style id="rn-kirmizi">
+/* Risale metni: italik; açık zeminde kırmızı, koyu zeminde açık sarı (20.10.2026) */
+:root{--rn-kirmizi:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rn-kirmizi:#F5DC8A}}
+:root[data-theme="dark"]{--rn-kirmizi:#F5DC8A}
+html body q, html body td.ibare{font-style:italic;color:var(--rn-kirmizi)}
+html body q .ar, html body q [lang="ar"], html body q .arabic, html body td.ibare .ar, html body td.ibare [lang="ar"], html body td.ibare .arabic{font-style:normal}
+</style>
+</body></html>

@@ -1,0 +1,411 @@
+<!doctype html><html><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Sistem Mertebeleri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --kagit:#F1F3F7; --kagit-2:#FAFBFC; --cizgi:#D3D9E2; --cizgi-2:#E4E8EF;
+  --murekkep:#151C2B; --murekkep-2:#414C63; --murekkep-3:#6B768C;
+  --lacivert:#1E3159; --pirinc:#96701A; --pirinc-2:#C9A44A;
+  --metin-ok:#1F5D3E; --metin-ok-bg:#E6F0E9;
+  --duzelt:#9C2A2A; --duzelt-bg:#F6E7E7;
+  --oneri:#5A4A96; --oneri-bg:#ECE9F5;
+  --golge:0 1px 2px rgba(21,28,43,.06), 0 4px 14px rgba(21,28,43,.05);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --kagit:#10141E; --kagit-2:#171D2A; --cizgi:#2B3448; --cizgi-2:#212A3B;
+  --murekkep:#E8ECF4; --murekkep-2:#AEB8CC; --murekkep-3:#7C879E;
+  --lacivert:#A9C0EA; --pirinc:#D7B25E; --pirinc-2:#8A6C24;
+  --metin-ok:#8ED0A8; --metin-ok-bg:#15291E;
+  --duzelt:#F0A0A0; --duzelt-bg:#2D1818;
+  --oneri:#B7ADE6; --oneri-bg:#1F1B33;
+  --golge:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  --kagit:#10141E; --kagit-2:#171D2A; --cizgi:#2B3448; --cizgi-2:#212A3B;
+  --murekkep:#E8ECF4; --murekkep-2:#AEB8CC; --murekkep-3:#7C879E;
+  --lacivert:#A9C0EA; --pirinc:#D7B25E; --pirinc-2:#8A6C24;
+  --metin-ok:#8ED0A8; --metin-ok-bg:#15291E;
+  --duzelt:#F0A0A0; --duzelt-bg:#2D1818;
+  --oneri:#B7ADE6; --oneri-bg:#1F1B33;
+  --golge:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--kagit); color:var(--murekkep);
+  font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.sar{max-width:1080px; margin:0 auto; padding-inline:20px; padding-block:0 72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif; text-wrap:balance; margin:0}
+.kod{font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:600; font-size:.82em; letter-spacing:.01em}
+.etiket{font-size:11px; letter-spacing:.11em; text-transform:uppercase; font-weight:600; color:var(--murekkep-3)}
+
+/* ---------- başlık ---------- */
+header{padding-block:56px 40px; border-bottom:1px solid var(--cizgi)}
+header h1{font-size:clamp(34px,6vw,54px); font-weight:700; line-height:1.05; letter-spacing:-.018em; color:var(--murekkep)}
+header .alt{font-family:"Source Serif 4",Georgia,serif; font-style:italic; font-size:clamp(17px,2.6vw,21px); color:var(--murekkep-2); margin-top:14px; max-width:62ch}
+.kunye{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:26px}
+.kunye div{font-size:13px; color:var(--murekkep-3)}
+.kunye b{display:block; font-size:19px; font-weight:600; color:var(--murekkep); font-variant-numeric:tabular-nums}
+
+/* ---------- tez ---------- */
+.tez{margin-top:40px; padding:24px 26px; background:var(--kagit-2); border:1px solid var(--cizgi-2);
+     border-left:3px solid var(--pirinc); border-radius:3px}
+.tez p{margin:0; font-family:"Source Serif 4",Georgia,serif; font-size:17px; line-height:1.68; max-width:68ch}
+.tez p + p{margin-top:12px}
+.tez q{quotes:"«" "»"; font-style:italic}
+
+/* ---------- bölüm ---------- */
+section{margin-top:64px}
+.bas{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+.bas h2{font-size:clamp(23px,3.4vw,30px); font-weight:600; letter-spacing:-.012em}
+.bas .kay{font-size:12px; color:var(--murekkep-3)}
+.aciklama{color:var(--murekkep-2); max-width:70ch; margin:0 0 26px}
+
+/* ---------- yön düğmesi ---------- */
+.yon{display:inline-flex; border:1px solid var(--cizgi); border-radius:3px; overflow:hidden; margin-bottom:24px; background:var(--kagit-2)}
+.yon button{appearance:none; border:0; background:transparent; color:var(--murekkep-2); cursor:pointer;
+  font:600 12.5px/1 "IBM Plex Sans",sans-serif; padding:11px 16px; letter-spacing:.02em}
+.yon button[aria-pressed="true"]{background:var(--lacivert); color:var(--kagit)}
+.yon button:focus-visible{outline:2px solid var(--pirinc); outline-offset:-2px}
+
+/* ---------- merdiven ---------- */
+.merdiven{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--cizgi)}
+.basamak{display:grid; grid-template-columns:76px 1fr; gap:0 20px; border-bottom:1px solid var(--cizgi-2);
+  padding-block:20px; align-items:start}
+.basamak:hover{background:var(--kagit-2)}
+.no{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:26px; color:var(--pirinc);
+  text-align:right; padding-top:2px; font-variant-numeric:tabular-nums}
+.no small{display:block; font-size:10px; letter-spacing:.09em; color:var(--murekkep-3); font-weight:600; margin-top:3px}
+.ad{font-family:"Source Serif 4",Georgia,serif; font-size:21px; font-weight:600; letter-spacing:-.01em; line-height:1.25}
+.ne{color:var(--murekkep-2); margin:7px 0 0; max-width:66ch}
+.delil{margin-top:12px; padding:12px 15px; background:var(--kagit-2); border:1px solid var(--cizgi-2); border-radius:3px}
+.delil q{font-family:"Source Serif 4",Georgia,serif; font-style:italic; quotes:"«" "»"; color:var(--murekkep); font-size:15.5px}
+.delil .kod{margin-left:8px; color:var(--pirinc); white-space:nowrap}
+.yanlar{display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:11px}
+.rozet{font-size:12px; padding:3px 9px; border-radius:2px; border:1px solid var(--cizgi);
+  color:var(--murekkep-2); background:var(--kagit-2)}
+.rozet b{font-weight:600; color:var(--murekkep-3); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; margin-right:5px}
+.basamak[data-kat="zat"] .no{color:var(--oneri)}
+.basamak[data-kat="asar"] .no{color:var(--metin-ok)}
+.ok{grid-column:2; font-size:12.5px; color:var(--murekkep-3); font-style:italic;
+  font-family:"Source Serif 4",Georgia,serif; padding-top:10px}
+
+/* ---------- altı isim ---------- */
+.kaydir{overflow-x:auto; border:1px solid var(--cizgi); border-radius:3px; background:var(--kagit-2)}
+table{border-collapse:collapse; width:100%; min-width:760px; font-size:14px}
+th{text-align:left; font:600 11px/1.3 "IBM Plex Sans",sans-serif; letter-spacing:.09em; text-transform:uppercase;
+   color:var(--murekkep-3); padding:13px 14px; border-bottom:1px solid var(--cizgi); white-space:nowrap}
+td{padding:14px; border-bottom:1px solid var(--cizgi-2); vertical-align:top; color:var(--murekkep-2)}
+tr:last-child td{border-bottom:0}
+td.isim{font-family:"Source Serif 4",Georgia,serif; font-size:19px; font-weight:600; color:var(--murekkep); white-space:nowrap}
+td.n{font-family:"IBM Plex Mono",monospace; color:var(--pirinc); font-weight:600}
+td.fiil{color:var(--murekkep); font-weight:500}
+td.ibare{font-family:"Source Serif 4",Georgia,serif; font-style:italic; color:var(--murekkep)}
+
+/* ---------- sütunlar ---------- */
+.sutunlar{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px}
+.sut{padding:18px 19px; border:1px solid var(--cizgi-2); border-radius:3px; background:var(--kagit-2); box-shadow:var(--golge)}
+.sut .harf{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; color:var(--pirinc)}
+.sut h3{font-size:15.5px; font-weight:600; margin:5px 0 8px; letter-spacing:-.005em}
+.sut p{margin:0; font-size:13.5px; color:var(--murekkep-2)}
+.hukum{display:inline-block; margin-top:12px; font-size:11px; font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase; padding:3px 8px; border-radius:2px}
+.h-metin{background:var(--metin-ok-bg); color:var(--metin-ok)}
+.h-oneri{background:var(--oneri-bg); color:var(--oneri)}
+.h-dikkat{background:var(--duzelt-bg); color:var(--duzelt)}
+
+/* ---------- âyineler ---------- */
+.ayine{display:flex; flex-direction:column-reverse; gap:0; border:1px solid var(--cizgi); border-radius:3px; overflow:hidden}
+.ayine div{display:grid; grid-template-columns:44px 96px 1fr; align-items:center; gap:14px; padding:11px 16px;
+  border-top:1px solid var(--cizgi-2); background:var(--kagit-2); font-size:13.5px; color:var(--murekkep-2)}
+.ayine div:first-child{border-top:0}
+.ayine b{font-family:"Source Serif 4",Georgia,serif; font-size:17px; color:var(--murekkep); font-weight:600}
+.ayine .n{font-family:"IBM Plex Mono",monospace; color:var(--pirinc); font-weight:600; font-variant-numeric:tabular-nums}
+
+/* ---------- düzeltmeler ---------- */
+.duz{display:flex; flex-direction:column; gap:12px}
+.d{display:grid; grid-template-columns:34px 1fr; gap:0 16px; padding:18px 20px; border-radius:3px;
+   border:1px solid var(--cizgi-2); background:var(--kagit-2); box-shadow:var(--golge)}
+.d[data-agir="1"]{border-left:3px solid var(--duzelt)}
+.d .dn{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:17px; color:var(--duzelt)}
+.d h3{font-size:16px; font-weight:600; margin-bottom:3px}
+.d .nerede{font-size:12px; color:var(--murekkep-3); margin-bottom:11px}
+.d .nerede .cins{display:inline-block; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  font-size:10.5px; padding:2px 7px; border-radius:2px; background:var(--duzelt-bg); color:var(--duzelt); margin-right:8px}
+.d[data-agir="0"] .nerede .cins{background:var(--oneri-bg); color:var(--oneri)}
+.d[data-agir="0"] .dn{color:var(--oneri)}
+.karsi{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--cizgi-2); border-radius:3px; overflow:hidden; margin-bottom:11px}
+.karsi > div{padding:12px 14px; font-size:13.5px}
+.karsi .semada{background:var(--duzelt-bg); color:var(--murekkep)}
+.karsi .metinde{background:var(--metin-ok-bg); color:var(--murekkep); border-left:1px solid var(--cizgi-2)}
+.karsi .etiket{margin-bottom:5px; display:block}
+.d .niye{font-size:13.5px; color:var(--murekkep-2); margin:0}
+.d .uyg{margin:10px 0 0; font-size:13px; font-weight:600; color:var(--metin-ok); background:var(--metin-ok-bg); padding:7px 11px; border-radius:2px}
+
+footer{margin-top:72px; padding-top:26px; border-top:1px solid var(--cizgi); font-size:13px; color:var(--murekkep-3)}
+footer p{margin:0 0 8px; max-width:74ch}
+
+@media (max-width:620px){
+  .basamak{grid-template-columns:52px 1fr; gap:0 14px}
+  .no{font-size:21px}
+  .ok{grid-column:1 / -1}
+  .karsi{grid-template-columns:1fr}
+  .karsi .metinde{border-left:0; border-top:1px solid var(--cizgi-2)}
+  .d{grid-template-columns:1fr; gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+</style>
+
+<div class="sar">
+<header>
+  <div class="etiket">sistem_Son.xlsx — doğrulanmış ve düzeltilmiş hâli</div>
+  <h1>Sistem Mertebeleri</h1>
+  <p class="alt">Zât'tan âsâra inen — yahut âsârdan Zât'a çıkan — tek bir merdiven, ve ona paralel dokuz okuma sütunu.</p>
+  <div class="kunye">
+    <div><b>12</b>mertebe</div>
+    <div><b>6</b>isim · Otuzuncu Lem'a</div>
+    <div><b>9</b>okuma sütunu</div>
+    <div><b>9</b>düzeltme · uygulandı</div>
+  </div>
+</header>
+
+<div class="tez">
+  <p>Şemanın omurgası kurgu değil, metnin kendi taksimi. Alt yarısındaki altı basamak doğrudan <b>Otuzuncu Lem'a</b>'dır: <q>ism-i a'zamı taşıyan altı ismin altı nüktesini beyan eden bu Otuzuncu Lem'a</q>. Altı ismin altısının da fiiliyle eşleşmesi metinde birebir geçiyor.</p>
+  <p>Üst yarısı ise <b>Otuz İkinci Söz'ün Birinci Remzi</b>'nden çıkıyor — orada merdiven aşağıdan yukarı kuruluyor: <q>âsâra nisbeten müdebbir, musavvir, hakîm, rahîm, müzeyyin gibi isimlerin kemaline delalet eder. İsimlerin ve ünvanların kemali ise… kemal-i evsafına delalet eder… Çünki sıfâtın mebde'leri, o şuun-u zâtiyedir.</q> <span class="kod">S.618-619</span></p>
+</div>
+
+<section>
+  <div class="bas"><h2>Ana merdiven</h2><span class="kay">S.618-619 · S.666 · Ş.146 · Otuzuncu Lem'a</span></div>
+  <p class="aciklama">Merdiven iki yönlü okunur ve yön değişince aradaki bağ da değişir. Aşağıdan yukarı bir <b>delil</b> merdivenidir — metnin kendi yürüyüşü budur. Yukarıdan aşağı bir <b>tenezzül</b> merdivenidir — aslî şema bu yönde çizilmişti.</p>
+
+  <div class="yon" role="group" aria-label="Okuma yönü">
+    <button id="y-yukari" aria-pressed="true">↑ Aşağıdan yukarı — delil</button>
+    <button id="y-asagi" aria-pressed="false">↓ Yukarıdan aşağı — tenezzül</button>
+  </div>
+
+  <div class="merdiven" id="merdiven"></div>
+</section>
+
+<section>
+  <div class="bas"><h2>Altı isim</h2><span class="kay">Otuzuncu Lem'a — Altı Nükte</span></div>
+  <p class="aciklama">Şemanın alt yarısı budur. Her isim bir fiilin masdarı, her fiil bir eserin fâilidir. Metin fiilin <em>kendisini</em> “cilve” sayar — <q>İsm-i Hakem ve İsm-i Hakîm'in bir <b>cilvesi</b> olan <b>fiil-i</b> tanzim ve nizam</q> — onun için eser katına “cilve” değil “netice” demek daha isabetli.</p>
+  <div class="kaydir">
+    <table>
+      <thead><tr><th>#</th><th>İsim</th><th>Fiil <span style="font-weight:400;text-transform:none;letter-spacing:0">(mazhar)</span></th><th>Eser <span style="font-weight:400;text-transform:none;letter-spacing:0">(netice)</span></th><th>Metindeki ibare</th><th>Ne isbat eder</th></tr></thead>
+      <tbody id="isimler"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="bas"><h2>Dokuz okuma sütunu</h2><span class="kay">aslî şemanın A–J sütunları</span></div>
+  <p class="aciklama">Her sütun aynı merdiveni başka bir cihetten okur. Bir mertebeyi anlamak için satırı soldan sağa, bir cihetin bütününü görmek için sütunu yukarıdan aşağı okursunuz. Şemanın asıl kıymeti bu çapraz okumada.</p>
+  <div class="sutunlar" id="sutunlar"></div>
+</section>
+
+<section>
+  <div class="bas"><h2>Kudret âyineleri</h2><span class="kay">Lemaat · S.703</span></div>
+  <p class="aciklama">Sekiz basamaklı bir letafet merdiveni — H sütununun kaynağı. Metin aşağıdan yukarı sayar: <q>Sudan havaya kadar, havadan tâ esîre, esîrden tâ misale, misalden tâ ervaha, ervahtan tâ zamana, zamandan tâ hayale, hayalden fikre kadar muhtelif âyineler.</q> Her biri <q>ötekinden daha eşeff ve eltaf</q>. Aslî şemadaki sıra doğrudur.</p>
+  <div class="ayine" id="ayineler"></div>
+</section>
+
+<section>
+  <div class="bas"><h2>Dokuz düzeltme</h2><span class="kay">kriterlerimize göre tashih gereken yerler</span></div>
+  <p class="aciklama">Hiçbiri silinmedi; hepsi sebebiyle beraber işaretlendi. Kırmızı kenarlıklar metinle çelişen yerler, mor olanlar ise hata değil — tasrih yahut adlandırma meselesi. Dokuzu da 22.12.2026'da Excel dosyasındaki DÜZELTİLMİŞ ŞEMA sekmesine uygulandı; yeşil satır yapılanı gösterir.</p>
+  <div class="duz" id="duzeltmeler"></div>
+</section>
+
+<footer>
+  <p><b>Renk ölçüsü</b> — Yeşil: metne müstenid, doğrulanmış alıntı ve kaynağı üzerine kurulu. Mor: şemanın kendi tertibi, metinde bu lafızla yok. Kırmızı: düzeltme gerektiren yer.</p>
+  <p><b>Kitap kısaltmaları</b> — <span class="kod">S</span> Sözler · <span class="kod">M</span> Mektubat · <span class="kod">Ş</span> Şualar · <span class="kod">İ</span> İşarat-ül İ'caz · <span class="kod">L</span> Lem'alar (risale adıyla) · <span class="kod">Mu</span> Muhakemat (sayfa işareti yok) · <span class="kod">BM</span> Büyük Mesnevî.</p>
+  <p>Aslî şema “Sistem Mertebeleri.xlsx” dosyasının <b>ASIL ŞEMA</b> sekmesinde aynen duruyor — hiçbir hücresi değiştirilmedi.</p>
+</footer>
+</div>
+
+<script>
+const MERTEBE=[
+ {n:"10",k:"zat",ad:"ZÂT (Ehad)",ne:"Bütün mertebelerin istinad ettiği, kendisi hiçbir şeye istinad etmeyen Zât. Buraya nazar ulaşmaz; buraya ancak delalet ulaşır.",
+  d:"Ve şuun-u zâtiyenin kemali ise; biilmelyakîn zât-ı zîşuunun kemaline ve öyle lâyık bir kemaline delalet eder",kay:"S.619",
+  yan:[["insan","—"],["âlem","Vücûb dairesi"],["kavram","Zât · Ehad · Vahdaniyet"]],
+  yukari:"…şuunatın kemali buraya delalet eder.",asagi:"Buradan şuunata tenezzül eder."},
+ {n:"9",k:"zat",ad:"ŞUUNAT-I ZÂTİYE",ne:"Sıfatların kaynağı olan zâtî hâller: muhabbet, şefkat, memnuniyet, sürur, lezzet, şevk, iftihar. Mahluktaki karşılıklarına benzemez — birer “ünvan-ı mülahaza”dır.",
+  d:"Çünki sıfâtın mebde'leri, o şuun-u zâtiyedir.",kay:"S.619",
+  yan:[["insan","Hissiyat (mukabil değil, mikyas)"],["kavram","Şuunat · Lezzet · Muhabbet · Münezzeh"]],
+  yukari:"…sıfatın kemali şuunatın kemaline delalet eder.",asagi:"Buradan sıfatlar neş'et eder."},
+ {n:"8a",k:"zat",ad:"SIFÂT-I ZÂTİYE (selbiye)",ne:"Zât'a ait, zıddı muhal olan altı sıfat: Vücud, Kıdem, Beka, Muhalefetün li'l-havadis, Kıyam bi-nefsihi, Vahdaniyet.",
+  d:null,kay:"kelâm ıstılahı",
+  yan:[["kavram","Zâtî · Vücud · Beka · Vahdaniyet"]],
+  yukari:"…Zâta ait olması cihetiyle.",asagi:"Zâta ait olması cihetiyle."},
+ {n:"8b",k:"zat",ad:"SIFÂT-I SÜBUTİYE (seb'a)",ne:"Yedi subutî sıfat — birincisi HAYAT'tır. Hayat yediyi tamamlar ve diğer altısını cem eder: ilim, irade, kudret Vücud'a; sem', basar, kelâm Beka'ya bakar ve altısı birden hayatı istilzam eder (İ.15-16). İsimlerin masdarı bunlardır.",
+  d:"yedi sıfât-ı sübutiye olan Hayat, İlim, Kudret, İrade, Sem', Basar ve Kelâm sıfatlarının celalli ve cemalli tecellileriyle kendini tanıttırır",kay:"Ş.146",
+  yan:[["düzeltildi","HAYAT yazıldı — altısını cem eder (1. düzeltme)"],["kavram","Sıfat · Hayat · İlim · Kudret · İrade · Kelâm"]],
+  yukari:"…isimlerin kemali sıfatın kemaline delalet eder.",asagi:"Buradan isimler neş'et eder."},
+ {n:"7",k:"esma",ad:"ESMÂ · İSM-İ A'ZAM",ne:"Sıfatlardan neş'et eden isimler. İsm-i A'zam bunların içinde, altı nurdan mürekkeb bir mertebedir.",
+  d:"Öyle de, ünvanların ve isimlerin dahi masdarları ve menşe'leri, sıfatlardır.",kay:"S.666",
+  yan:[["insan","Kalb — esmanın mazharı"],["âlem","Arş · Levh-i Mahfuz"],["kavram","Esmâ · İsim · İsm-i A'zam · Cilve"]],
+  yukari:"…fiillerin kemali isimlerin kemaline delalet eder.",asagi:"Buradan fiiller sudûr eder."},
+ {n:"6",k:"fiil",ad:"EF'AL 6 — BEKA ve KIYAM",ne:"Kayyum isminin mazharı olan fiil: her şeyin kıyamını ve devamını tutmak. Eseri, hayat hakikatının cilvesi.",
+  d:"kayyumiyetle bir kıyam, bir beka",kay:"L · 30. Lem'a",
+  yan:[["insan","Ruhun bekası"],["âlem","Âlem-i Melekût"],["kavram","Kayyum · Beka · Devam · Daimî"]],
+  yukari:"…eserin devamı bu fiile delalet eder.",asagi:"Bu fiil âsârda görünür."},
+ {n:"5",k:"fiil",ad:"EF'AL 5 — İHYA",ne:"Hayy isminin mazharı olan fiil: hayat vermek, diriltmek. Eseri, hayatın mahiyetinin cilvesi.",
+  d:"Hayy-u Kayyum'un “ihya”",kay:"L · 30. Lem'a",
+  yan:[["insan","Ruh · hayat"],["âlem","Âlem-i Melekût"],["kavram","Hayy · İhya · Ruh · Haşir"]],
+  yukari:"…hayat bu fiile delalet eder.",asagi:"Bu fiil hayatta görünür."},
+ {n:"4",k:"fiil",ad:"EF'AL 4 — TEVHİD",ne:"Ferd isminin mazharı olan fiil: her şeyi bir elden, bir kanunla idare etmek. Eseri, her ferddeki “sikke-i tevhid”.",
+  d:"Ferd'in cilve-i a'zamı; hakikat-ı tevhid",kay:"L · 30. Lem'a",
+  yan:[["insan","Akıl — vahdeti görmesi"],["âlem","Âlem-i Melekût – Ef'al"],["kavram","Ferd · Tevhid · Vahdet · Ehadiyet"]],
+  yukari:"…vahdet bu fiile delalet eder.",asagi:"Bu fiil vahdette görünür."},
+ {n:"3",k:"fiil",ad:"EF'AL 3 — TANZİM",ne:"Hakem isminin mazharı olan fiil: nizam vermek, her şeyi yerli yerine koymak. Eseri: nizam, intizam, insicam.",
+  d:"İsm-i Hakem ve İsm-i Hakîm'in bir cilvesi olan fiil-i tanzim ve nizam",kay:"L · 30. Lem'a",
+  yan:[["insan","Akıl · muhakeme"],["âlem","Âlem-i Ef'al"],["kavram","Hakem · Hakîm · Nizam · Muntazam"]],
+  yukari:"…nizam bu fiile delalet eder.",asagi:"Bu fiil nizamda görünür."},
+ {n:"2",k:"fiil",ad:"EF'AL 2 — TEVZİN",ne:"Adl isminin mazharı olan fiil: ölçü ile vermek, dengeyi kurmak. Eseri: mizan.",
+  d:"İsm-i Adl ve Âdil'in bir cilvesi olan fiil-i tevzin ve mizan",kay:"L · 30. Lem'a",
+  yan:[["insan","Müvazene · insaf"],["âlem","Âlem-i Ef'al"],["kavram","Adl · Mizan · Müvazene"]],
+  yukari:"…mizan bu fiile delalet eder.",asagi:"Bu fiil mizanda görünür."},
+ {n:"1",k:"fiil",ad:"EF'AL 1 — TANZİF",ne:"Kuddüs isminin mazharı olan fiil: temizlemek, pâk tutmak. Eseri: tathir, nezafet. Otuzuncu Lem'a'nın Birinci Nüktesi budur.",
+  d:"Kuddüs'ün bir mazharı ve bir cilvesi olan fiil-i tanzif",kay:"L · 30. Lem'a",
+  yan:[["insan","Tezkiye-i nefs"],["âlem","Âlem-i Ef'al"],["kavram","Kuddüs · Mukaddes · Tathir"]],
+  yukari:"…nezafet bu fiile delalet eder.",asagi:"Bu fiil tathirde görünür."},
+ {n:"0",k:"asar",ad:"ÂSÂR · ESER",ne:"Görünen eserler. Delil merdiveninin BAŞLADIĞI yer burasıdır.",
+  d:"âsâra nisbeten müdebbir, musavvir, hakîm, rahîm, müzeyyin gibi isimlerin kemaline delalet eder",kay:"S.619",
+  yan:[["insan","Cesed · nefis · duygular"],["âlem","Âlem-i Şehadet — su, hava, nur, toprak"],["kavram","Eser · Masnu' · Nakış · Zuhur"]],
+  yukari:"Nazar buradan başlar.",asagi:"Merdivenin son basamağı."},
+];
+const ISIM=[
+ ["1","KUDDÜS","fiil-i tanzif ve tathir","tathir · nezafet","Kuddüs'ün bir mazharı ve bir cilvesi olan fiil-i tanzif","Mevcudiyet-i İlahiyeyi kemal-i zuhurla ve vahdaniyeti gösterir"],
+ ["2","ADL","fiil-i tevzin ve mizan","mizan · müvazene","İsm-i Adl ve Âdil'in bir cilvesi olan fiil-i tevzin ve mizan","Her şeyin ölçü ile verildiğini, dengeyi tutanın bir olduğunu gösterir"],
+ ["3","HAKEM","fiil-i tanzim ve nizam","nizam · intizam · insicam","İsm-i Hakem ve İsm-i Hakîm'in bir cilvesi olan fiil-i tanzim ve nizam","Nizamın bir Nâzım istediğini gösterir"],
+ ["4","FERD","tevhid","vahdet · sikke-i tevhid","Ferd'in cilve-i a'zamı; hakikat-ı tevhid","Her ferdde bir “sikke-i tevhid” bulunduğunu gösterir"],
+ ["5","HAYY","ihya","hayatın mahiyeti","Hayy-u Kayyum'un “ihya”","Hayatın bir ihsan ve bir fiil olduğunu gösterir"],
+ ["6","KAYYUM","beka · kıyam","hayatın hakikati","kayyumiyetle bir kıyam, bir beka","Hiçbir şeyin kendi kendine kaim olmadığını gösterir"],
+];
+const SUTUN=[
+ ["A","CEM · RABBÜ'L-ÂLEMÎN · RAB (6+1)","Merdivenin üzerine konulmuş işaretler: nerede bir toplanma olduğunu, hangi aralığın hangi ünvana baktığını gösteriyor.","oneri","Kendi işaretlerimiz"],
+ ["B","MAHİYET-İ ZÂTİYE","Şemanın omurgası: Zât → şuunat → sıfat → esmâ → ef'al → âsâr. En sağlam sütun.","metin","S.618-619 · Ş.146 · 30. Lem'a"],
+ ["C","MİRAÇ","Aynı merdivenin mi'racdaki karşılığı: Arş-ı A'zam, Levh-i Mahfuz, Sidretü'l-Müntehâ, Melekût, Misal, Şehadet.","metin","S.135 · S.427 · M.97"],
+ ["D","MEC'ULLER","Her mertebede ne “ca'l edilmiş” olduğunu gösteren sütun. “Mec'ul” ıstılahı metindedir ve mahluktan ayrı tutulur.","metin","İ.103 · Barla 258"],
+ ["E","MAHİYET-İ İNSANİYE","Merdivenin insandaki karşılığı: İnsan → Ene → Ruh → Kalb → Akıl → Kuvveler → Cesed. Belkemiği ene'nin vâhid-i kıyasî olmasıdır.","metin","S.535-537"],
+ ["F","İLM-İ MUHİT-İ EZELÎ","Merdivenin ilim cihetinden okunuşu. Sütunun kendisi liste hâlinde metinde yok; fakat “silsile-i vücud-u ilmî” tabiri sarahaten geçer.","oneri","S.109 · S.517"],
+ ["G","S.109 — hülâsa silsilesi","Kâinat → Hayat → Şuur → His → Akıl. Her basamak bir öncekinin “süzülmüş en sâfi hülâsası”dır.","metin","S.109 — aslî şemada S.110"],
+ ["H","LEMAAT — KUDRET ÂYİNELERİ","Sekiz basamaklı letafet merdiveni. Aslî şemadaki sıra birebir doğrulandı.","metin","S.703"],
+ ["I","SINIRLAR — Refref · Burak","İki sınır: mahlukat sınırı (Burak) ve vücûb âlemi sınırı (Refref). Cebrail'in geride kalması, sınırın melâike dairesinde olduğunu gösterir.","metin","M.97"],
+ ["J","ÂYETÜ'L-KÜBRA","Merdivenin Yedinci Şua'daki karşılığı. İkinci Makam'ın Birinci Bab'ı ondokuz mertebe, İkinci Bab'ı üç menzildir; şemadaki menziller bunlardır.","metin","Ş.149 · Ş.150 · Ş.162 · Ş.167"],
+];
+const AYINE=[
+ ["1","su","En kesif âyine; merdivenin başlangıcı"],
+ ["2","hava","Kelime-i vâhidenin milyon kelime olduğu âyine"],
+ ["3","esir","Maddenin en latif mertebesi; ilk icadların merkezi (İ.187)"],
+ ["4","misal","Suretlerin sabit kaldığı berzah mertebesi"],
+ ["5","ervah","Hayatın cevher hâlinde temsil edildiği mertebe"],
+ ["6","zaman","Hâdisatın ardarda temsil edildiği mertebe"],
+ ["7","hayal","Suretlerin maddesiz temsil edildiği mertebe"],
+ ["8","fikir","En latif ve en şeffaf âyine"],
+];
+const DUZ=[
+ [1,"Yedi sıfattan HAYAT eksik — hem yediyi tamamlar, hem altısını cem eder","B6 · Sıfât-ı Seb'a","EKSİK",1,
+  "İLİM İRADE KUDRET (VÜCUD) / SEM BASAR KELAM (BEKA) — altı sıfat yazılmış.",
+  "“yedi sıfât-ı sübutiye olan Hayat, İlim, Kudret, İrade, Sem', Basar ve Kelâm” (Ş.146). Diğer altısı ona bağlanır: <q>Bu altı sıfat, şübhesiz birinci sıfatı olan hayatı istilzam ederler.</q> (İ.16) <q>Hayat dahi, pekçok sıfâttan yapılmış bir hakikattır.</q> (S.675)",
+  "Hayat yalnız yedinci sıfat değildir, diğer altısını cem eder. İ.15-16'da ilim, irade, kudret Vücud'a; sem', basar, kelâm Beka'ya bağlanır — aslî şemadaki (VÜCUD) / (BEKA) kümelemesi aynen budur — ve altısı birden hayatı istilzam eder. S.675 aynı manayı ziya misaliyle verir: elvan-ı seb'a ziyada nasıl mümtezicen bulunursa, sıfatlar da hayatta öyle bulunur. Hayy ve Kayyum isimleri (5. ve 6. fiil) de Hayat sıfatına istinad eder.","Düzeltilmiş şemada: HAYAT, altı sıfatın başına, yediyi tamamlar ve altısını cem eder kaydıyla yazıldı."],
+ [2,"İki ayrı yerin tabiri karışmış","D4 · Ene'nin üç arızası","KARIŞMA",1,
+  "âyinedarlığını bilmemek Ş.81 / mevhum rububiyet Ş.81 / haksız temellük Ş.81",
+  "Ş.81'deki üçlü şudur: “haksız temellük ve âyinedarlığını bilmemek ve <b>mevhumu muhakkak bilmek</b>”.",
+  "“Mevhum rububiyet” hakikî bir tabirdir, fakat ene bahsinin tabiridir (S.536-537). Şemadaki Ş.81 doğrudur; eski düzeltmedeki Ş.80 bir sayfa geriydi.","Düzeltilmiş şemada: üçüncü arıza MEVHUMU MUHAKKAK BİLMEK Ş.81 oldu."],
+ [3,"Ene bahsi bir sayfa geride","D4 · “ENE insanın eline verildi S.538”","SAYFA",1,
+  "S.538 verilmiş.",
+  "Ene bahsi S.535-537'dedir. S.538 şecere-i zakkum tasviridir — kuvve-i akliye, gazabiye ve şeheviye dalları.",
+  "Ene'nin emanet olarak verilmesi ve vâhid-i kıyasî olması S.536'da, mevhum rububiyetini terketmesi S.537'dedir.","Düzeltilmiş şemada: S.538 → S.536."],
+ [4,"Hülâsa silsilesi bir sayfa ileride","G sütunu başlığı · “S.110”","SAYFA",1,
+  "S.110 yazılmış.",
+  "AKIL–HİS–ŞUUR–HAYAT–KÂİNAT silsilesi S.109'dadır: <q>kâinatın his ve şuur ve aklından süzülmüş en sâfi hülâsasıdır</q>.",
+  "Bir sayfalık kayma; eski düzeltmedeki S.108 de bir sayfa geriydi.","Düzeltilmiş şemada: S.110 → S.109."],
+ [5,"Dört hatvenin biri değişmiş","F11 · “ACZ FAKR / İHLAS”","DEĞİŞİKLİK",1,
+  "Üçüncü hatve olarak İHLAS yazılmış.",
+  "Metindeki dört hatve: “Acz ve fakr ve <b>şefkat</b> ve <b>tefekkür</b>” (S.476 · M.458).",
+  "İhlas elbette merkezî bir ıstılahtır, fakat bu merdivenin basamağı değildir — ayrı bir bahistir (20. ve 21. Lem'alar). Yerine şefkat ve tefekkür konulmalı; ihlas ayrı bir satır olarak durabilir.","Düzeltilmiş şemada: İHLAS yerine ŞEFKAT TEFEKKÜR."],
+ [6,"Kendi adlandırmamız, Risale ıstılahı değil","A11-A12 · “İkili sistem silah” / “Dörtlü sistem çanta”","ISTILAH",0,
+  "Merdivenin iki kısmına bu iki ad verilmiş.",
+  "Bu iki tabir külliyatta yok — bizim kendi hatırlatıcı adlandırmamız.",
+  "Yanlış değil; fakat METİN değil ÖNERİ hânesine yazılmalı ki okuyan bunları Risale ıstılahı sanmasın.","Düzeltilmiş şemada: iki ad yerinde kaldı; (kendi adlandırmamız) notuyla yeşil yazıldı."],
+ [7,"Aynı numarada iki basamak","B sütunu numaralama","TUTARSIZLIK",0,
+  "“8-ZATİ SIFATLAR” ve “8-SIFAT-I SEBA” aynı numarayı taşıyor; “7-İSMİ AZAM” ve “7-ESMA” da öyle.",
+  "Aynı numarada iki ayrı basamak var. Kasıtlı olabilir — bir mertebenin iki yüzü — fakat şemada okunmuyor.",
+  "Yeni tabloda 8a / 8b olarak ayrıldı: 8a selbî, 8b subutî sıfatlar. İsm-i A'zam ise Esmâ'nın ayrı bir mertebesi değil, içindeki bir mertebedir — tek satırda birleştirildi.","Düzeltilmiş şemada: 8a / 8b ayrıldı; iki 7 tek basamakta birleşti (ESMÂ · İSM-İ A'ZAM)."],
+ [8,"“Cilve” lafzı metinde fiile ait","B11-B14 · Fiil / eser ayrımı","İNCELİK",0,
+  "Fiiller “mazhar”, eserler “cilve” diye iki ayrı kata konulmuş.",
+  "Metin fiilin KENDİSİNİ cilve sayar: “İsm-i Hakem'in bir <b>cilvesi</b> olan <b>fiil-i</b> tanzim”.",
+  "Bu bir hata değil bir incelik — şema fiil ile onun görünen neticesini ayırıyor ki bu faydalı. Fakat eser katının başlığı “cilve” yerine “âsâr / netice” olmalı, yoksa metnin kendi lafzıyla çakışıyor.","Düzeltilmiş şemada: ESER (CİLVELER) → ESER (NETİCELER)."],
+ [9,"Menziller Âyetü'l-Kübra'nın kendisinin","J sütunu · “menzil” tabiri","TASRİH",0,
+  "1. MENZİL / 2. MENZİL / 3. MENZİL yazılmış.",
+  "İkinci Makam'ın Birinci Bab'ı ondokuz mertebedir (Ş.149); İkinci Bab menzillerle ilerler: <q>Birinci menzilde gördüler ki</q> (Ş.150), ikinci menzil (Ş.162), <q>Üçüncü menzil göründü</q> (Ş.167).",
+  "Eski düzeltme yanlış teşhisti: şemadaki menziller Âyetü'l-Kübra'nın kendi menzilleridir. Yalnız bab ve sayfa tasrih edilir.","Düzeltilmiş şemada: menzillere Ş.150 / Ş.162 / Ş.167, 19. mertebeye (2. Makam, 1. Bab) eklendi."],
+];
+
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let yon="yukari";
+
+function cizMerdiven(){
+  const sira = yon==="yukari" ? [...MERTEBE].reverse() : MERTEBE;
+  document.getElementById("merdiven").innerHTML = sira.map((m,i)=>`
+    <div class="basamak" data-kat="${m.k}">
+      <div class="no">${esc(m.n)}<small>${m.k==="fiil"?"fiil":m.k==="asar"?"eser":m.k==="esma"?"isim":"zât"}</small></div>
+      <div>
+        <div class="ad">${esc(m.ad)}</div>
+        <p class="ne">${esc(m.ne)}</p>
+        ${m.d?`<div class="delil"><q>${esc(m.d)}</q><span class="kod">${esc(m.kay)}</span></div>`
+             :`<div class="delil"><span style="color:var(--murekkep-3);font-size:13.5px">Metinde tek listede sayılmaz; her biri ayrı ayrı geçer.</span><span class="kod">${esc(m.kay)}</span></div>`}
+        <div class="yanlar">${m.yan.map(([e,v])=>`<span class="rozet"><b>${esc(e)}</b>${esc(v)}</span>`).join("")}</div>
+      </div>
+      ${i<sira.length-1?`<div class="ok">${yon==="yukari"?"↑ "+esc(m.yukari):"↓ "+esc(m.asagi)}</div>`:""}
+    </div>`).join("");
+}
+document.getElementById("isimler").innerHTML = ISIM.map(r=>`
+  <tr><td class="n">${r[0]}</td><td class="isim">${esc(r[1])}</td><td class="fiil">${esc(r[2])}</td>
+  <td>${esc(r[3])}</td><td class="ibare">«${esc(r[4])}»</td><td>${esc(r[5])}</td></tr>`).join("");
+document.getElementById("sutunlar").innerHTML = SUTUN.map(s=>`
+  <div class="sut"><div class="harf">${s[0]}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>
+  <span class="hukum h-${s[3]}">${s[3]==="metin"?"metne müstenid":s[3]==="oneri"?"kendi tertibimiz":"tasrih gerek"}</span>
+  <div style="margin-top:9px"><span class="kod" style="color:var(--murekkep-3)">${esc(s[4])}</span></div></div>`).join("");
+document.getElementById("ayineler").innerHTML = AYINE.map(a=>`
+  <div><span class="n">${a[0]}</span><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div>`).join("");
+document.getElementById("duzeltmeler").innerHTML = DUZ.map(d=>`
+  <div class="d" data-agir="${d[4]}">
+    <div class="dn">${d[0]}</div>
+    <div>
+      <h3>${esc(d[1])}</h3>
+      <div class="nerede"><span class="cins">${esc(d[3])}</span>${esc(d[2])}</div>
+      <div class="karsi">
+        <div class="semada"><span class="etiket">Şemada</span>${d[5]}</div>
+        <div class="metinde"><span class="etiket">Metinde</span>${d[6]}</div>
+      </div>
+      <p class="niye">${d[7]}</p>${d[8]?`<p class="uyg">${d[8]}</p>`:""}
+    </div>
+  </div>`).join("");
+
+const by=document.getElementById("y-yukari"), ba=document.getElementById("y-asagi");
+function setYon(v){ yon=v; by.setAttribute("aria-pressed", v==="yukari"); ba.setAttribute("aria-pressed", v==="asagi"); cizMerdiven(); }
+by.addEventListener("click",()=>setYon("yukari"));
+ba.addEventListener("click",()=>setYon("asagi"));
+cizMerdiven();
+</script>
+
+<style id="rn-kirmizi">
+/* Risale metni: italik; açık zeminde kırmızı, koyu zeminde açık sarı (20.10.2026) */
+:root{--rn-kirmizi:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rn-kirmizi:#F5DC8A}}
+:root[data-theme="dark"]{--rn-kirmizi:#F5DC8A}
+html body q, html body td.ibare{font-style:italic;color:var(--rn-kirmizi)}
+html body q .ar, html body q [lang="ar"], html body q .arabic, html body td.ibare .ar, html body td.ibare [lang="ar"], html body td.ibare .arabic{font-style:normal}
+</style>
+</body></html>

@@ -1,0 +1,173 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script></head><body><title>Yirmibeşinci Mektub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400;1,500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap">
+<style>
+/* Yerleşim: tek sütun okuma metni (~68ch); basamaklar numaralı zincir; cihazat iki sütunlu kartlar; karşılaştırmalar kaydırılan tablolarda */
+:root{
+  --bg:#f5f4f0; --yuzey:#fffefa; --fg:#23221f; --soluk:#68645b; --cizgi:#dcd7cb;
+  --risale:#B3261E; --vurgu:#36566b; --vurgu-zemin:#e5ecf0; --isaret:#8a6d1f;
+  --govde:"Spectral",Georgia,"Times New Roman",serif;
+  --arap:"Amiri","Traditional Arabic","Scheherazade New",serif;
+  --etiket:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1c1e; --yuzey:#222528; --fg:#e7e3da; --soluk:#a29c8f; --cizgi:#393d40;
+  --risale:#F5DC8A; --vurgu:#9cc0d6; --vurgu-zemin:#25333c; --isaret:#d9bb6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1c1e; --yuzey:#222528; --fg:#e7e3da; --soluk:#a29c8f; --cizgi:#393d40;
+  --risale:#F5DC8A; --vurgu:#9cc0d6; --vurgu-zemin:#25333c; --isaret:#d9bb6b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--govde);font-size:18px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:46rem;margin:0 auto;display:grid;gap:2.4rem}
+h1,h2,h3{font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:2.4rem;letter-spacing:-.01em}
+h2{font-size:1.55rem;padding-top:.7rem;border-top:1px solid var(--cizgi)}
+h3{font-size:1.12rem}
+p{margin:0}
+section{display:grid;gap:1rem}
+.ust{font-family:var(--etiket);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk)}
+.giris{font-size:1.08rem}
+.r{color:var(--risale);font-style:italic}
+.ar{font-family:var(--arap);font-style:normal;font-size:1.2em;color:var(--risale);unicode-bidi:isolate}
+.not{color:var(--fg)}
+.yer{font-family:var(--etiket);font-size:.8rem;color:var(--soluk);white-space:nowrap}
+.iktibas{padding-left:1.1rem}
+.notp{padding-left:1.1rem;font-size:.97rem}
+.tablo{overflow-x:auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:42rem;font-size:.92rem;line-height:1.45}
+th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--cizgi)}
+th{font-family:var(--etiket);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--soluk);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:600}
+ul,ol{margin:0;padding-left:1.25rem;display:grid;gap:.5rem}
+.zincir{list-style:none;padding:0;display:grid;gap:1.4rem}
+.halka{display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .8rem;align-items:start}
+.halka .no{font-family:var(--etiket);font-weight:600;color:var(--isaret);font-size:1.35rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.halka .ic{min-width:0;display:grid;gap:.45rem}
+.cihazlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.cihaz{display:grid;gap:.5rem;align-content:start;padding:1rem 1.1rem;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;min-width:0}
+.cihaz h3{font-family:var(--etiket);font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--vurgu)}
+.cihaz .iktibas{padding-left:0;font-size:.95rem}
+.karsilar{list-style:none;padding:0;display:grid;gap:1.3rem}
+.karsi{display:grid;gap:.4rem}
+.etk{font-family:var(--etiket);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--isaret)}
+.ozet li{padding-left:.2rem}
+.son{font-size:.9rem;color:var(--soluk)}
+a{color:var(--vurgu)}
+a:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
+@media (max-width:520px){body{font-size:17px}h1{font-size:1.9rem}.cihaz{padding:.9rem}}
+</style>
+
+<style>
+/* Ek: bahis içi kısımlar, âyet bandı, köprü şeması (24 → 25 → 26) */
+.kisim{display:grid;gap:.6rem}
+.kisim h3{font-size:1.08rem}
+.ayetler{display:grid;gap:.6rem;padding:1rem 1.2rem;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px}
+.ayetler p{text-align:right}
+.ayetler .ar{font-size:1.35rem;line-height:2}
+.koprular{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-items:stretch}
+.kop{display:grid;gap:.3rem;align-content:start;padding:.8rem .9rem;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px}
+.kop.orta{border-style:dashed;border-color:var(--vurgu);background:var(--vurgu-zemin)}
+.kop b{font-family:var(--etiket);font-size:.95rem;color:var(--vurgu)}
+.kop span{font-size:.9rem}
+@media (max-width:620px){.koprular{grid-template-columns:1fr}}
+</style>
+
+<main>
+<header style="display:grid;gap:.8rem">
+  <p class="ust">Risale-i Nur metnine göre · Nazım ve Çalışma Notları ile</p>
+  <h1>Yirmibeşinci Mektub</h1>
+  <p class="giris">Mektubat'ta Yirmibeşinci Mektub'un yerinde tek bir kayıt vardır: "Te'lif edilmemiştir." Fihriste bu yerin Sure-i Yâsin'in ilk yirmi beş âyetine ayrıldığını söyler. Bu inceleme, yazılmamış bir mektubu önündeki Yirmidördüncü Mektub'un nazmı ve senin o mektuba düştüğün notlarla okuyor: 24. Mektub nerede bıraktı, ayrılan âyetler neyi taşıyor ve 26. Mektub oradan nasıl devam ediyor.</p>
+  <div class="koprular" aria-label="Üç mektubun sırası">
+    <div class="kop"><b>24. Mektub</b><span>Zeval ve firakın sırrı · dua · Mi'rac · Hâtime: kâinatın çekirdeği ve meyvesi</span></div>
+    <div class="kop orta"><b>25. Mektub</b><span>Te'lif edilmemiş · Sure-i Yâsin 1–25: risalet, İmam-ı Mübin, şehrin elçileri, koşan adam</span></div>
+    <div class="kop"><b>26. Mektub</b><span>Şeytanın itirazı: "Kur'anı bir beşer kelâmı farzet"</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>Bir bakışta</h2>
+  <ul class="ozet">
+    <li>Mektub yazılmamıştır ama yeri bellidir: Sure-i Yâsin'in yirmi beş âyeti, yirmi beş nükte olarak; "daha zamanı gelmediğinden" (M:503–504). Mektubat bu yüzden bir cihette otuz iki, bir cihette otuz üçtür (Ş:751).</li>
+    <li><strong>Hâtime'den risalete:</strong> 24. Mektub kâinatın ferd-i ekmelini tanıtarak biter; Yâsin "Sen elbette gönderilenlerdensin" diye başlar.</li>
+    <li><strong>Beşinci İşaret'ten İmam-ı Mübin'e:</strong> 24. Mektub'un zevale verdiği cevap (her şey İmam-ı Mübin'de mufassal bir vücud bırakır) Yâsin'in on ikinci âyetinde bir cümle olarak durur.</li>
+    <li><strong>Dua zeylinden koşan adama:</strong> Notuna göre şehrin öbür ucundan koşan adam, üç elçiye dördüncü eliftir; 21. Lem'a'daki dört elif düsturu buna ışık tutar.</li>
+    <li><strong>26. Mektub'a:</strong> Şehir halkının "siz de bizim gibi beşersiniz" itirazı, 26. Mektub'da şeytanın "beşer kelâmı farzet" itirazı olarak yeniden konuşur.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Yazılmamış mektubun yeri</h2>
+  <div class="kisim"><h3>&quot;Te&#x27;lif edilmemiştir&quot;</h3><p>Mektubat'ta Yirmidördüncü Mektub'un son duasından hemen sonra tek bir kayıt durur. Envar'ın Fihristesi bu boşluğun neye ayrıldığını söyler: Sure-i Yâsin'in yirmi beş âyetine, yirmi beş nükte olarak. Sebep de yazılıdır: zamanı gelmemiştir. Yani makam boş değil, ayrılmıştır; yazılmayanın ne olacağı bellidir.</p><p class="iktibas"><span class="r">“Yirmibeşinci Mektub Te&#x27;lif edilmemiştir.”</span> <span class="yer">(M:308)</span></p><p class="iktibas"><span class="r">“Sure-i Yâsin&#x27;in yirmibeş âyetine dair &quot;Yirmibeş Nükte&quot; olmak üzere rahmet-i İlahiyeden istenilmiş; fakat daha zamanı gelmediğinden yazılmamıştır.”</span> <span class="yer">(M:503–504)</span></p></div><div class="kisim"><h3>Hem sayılan hem sayılmayan bir mektub</h3><p>Celcelutiye tevafukları anlatılırken Mektubat'ın sayısı iki türlü verilir: bir cihetle otuz iki, bir cihetle otuz üç. Yazılmayan Yirmibeşinci Mektub bu iki sayının farkıdır. Mektub hem eksiktir hem yerindedir.</p><p class="iktibas"><span class="r">“ve Mektubat namındaki risalelerin dahi bir cihette otuziki ve bir cihette otuzüç olup”</span> <span class="yer">(Ş:751)</span></p></div><div class="kisim"><h3>Beklenen bir mektub</h3><p>Arşivindeki 25. Mektub klasöründe bir talebenin Üstad'a yazdığı ve Envar'da bulunmayan bir mektub var. O mektub Yirmibeşinci Mektub'u, yazılması beklenen ve yıllar sürecek bir vazife olarak anar. Talebe fıkrası olduğu için burada iktibas edilmedi; yalnız mektubun beklendiğine bir şahit olarak anıldı. Senin notların da aynı yeri işaretler.</p><p class="notp"><span class="not">«yasin suresinin ilk 25 ayeti tefsir edilecekmiş kalmış.»</span> <span class="yer">(notun, Yirmibeşinci Mektub sayfası)</span></p><p class="notp"><span class="not">«25. mektupta yasin suresinin tefsirine karar verir. Lakin izin gelmeyince ve zamanın 26. mektuptaki meselelere daha ziyade ihtiyacı olmasından»</span> <span class="yer">(notun, umumi nazım sayfası)</span></p></div>
+</section>
+
+<section>
+  <h2>Ayrılan âyetler: Sure-i Yâsin 1–25</h2>
+  <p>Fihristenin işaret ettiği yirmi beş âyet iki kısımdır: risalet ve Kur'an'ın inzali (1–12), bir şehrin elçileri ve koşan adam (13–25).</p>
+  <div class="tablo"><table><thead><tr><th>Âyet</th><th>Mevzu</th><th>Mealen</th></tr></thead><tbody><tr><td class="k">1–4</td><td>Kasem ve risalet</td><td>Hakîm olan Kur&#x27;an üzerine yemin: Sen elbette gönderilen resullerdensin, dosdoğru bir yol üzerindesin.</td></tr><tr><td class="k">5–6</td><td>İnzal ve inzar</td><td>Kur&#x27;an Aziz ve Rahîm olanın indirmesidir; babaları uyarılmamış, gafil kalmış bir kavmi uyarmak için.</td></tr><tr><td class="k">7–11</td><td>Kabul etmeyen ile eden</td><td>Çoklarına söz hak olmuştur; boyunlarında halkalar, önlerinde ve arkalarında setler. Uyarı, ancak zikre uyan ve görmeden Rahman&#x27;dan korkana fayda verir.</td></tr><tr><td class="k">12</td><td>Diriltme ve yazma</td><td>Ölüleri Biz diriltiriz; yaptıklarını ve geride bıraktıklarını yazarız; her şeyi apaçık bir imamda (İmam-ı Mübin) saymışızdır.</td></tr><tr><td class="k">13–19</td><td>Şehrin elçileri</td><td>Bir şehir halkına iki elçi gönderildi, yalanlandılar; üçüncüyle takviye edildiler. Halk: &quot;Siz de bizim gibi beşersiniz, Rahman bir şey indirmedi&quot; dedi; uğursuzlukla suçladı, tehdit etti.</td></tr><tr><td class="k">20–25</td><td>Koşan adam</td><td>Şehrin öbür ucundan bir adam koşarak geldi: &quot;Kavmim, elçilere uyun; sizden ücret istemeyen hidayet ehline uyun. Beni yaratana niçin ibadet etmeyeyim? Rabbinize iman ettim, beni dinleyin.&quot;</td></tr></tbody></table></div><div class="ayetler"><p><span class="ar" lang="ar" dir="rtl">يٰسٓ ۝ وَالْقُرْاٰنِ الْحَكِيمِ ۝ اِنَّكَ لَمِنَ الْمُرْسَلِينَ ۝ عَلٰى صِرَاطٍ مُسْتَقِيمٍ</span> <span class="yer">(36:1–4)</span></p><p><span class="ar" lang="ar" dir="rtl">اِنَّا نَحْنُ نُحْيِ الْمَوْتٰى وَنَكْتُبُ مَا قَدَّمُوا وَاٰثَارَهُمْ وَكُلَّ شَيْءٍ اَحْصَيْنَاهُ فِى اِمَامٍ مُبِينٍ</span> <span class="yer">(36:12)</span></p><p><span class="ar" lang="ar" dir="rtl">قَالُوا مَا اَنْتُمْ اِلَّا بَشَرٌ مِثْلُنَا وَمَا اَنْزَلَ الرَّحْمٰنُ مِنْ شَيْءٍ</span> <span class="yer">(36:15)</span></p><p><span class="ar" lang="ar" dir="rtl">وَجَاءَ مِنْ اَقْصَا الْمَدِينَةِ رَجُلٌ يَسْعٰى قَالَ يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ</span> <span class="yer">(36:20)</span></p></div><p class="son">Meal bu sayfanındır ve özet mahiyetindedir. Yirmi beş nüktenin muhtevasını Risale-i Nur bildirmez; aşağıdaki bağlar âyetlerle 24. Mektub'un nazmı ve notların arasında kurulmuştur.</p>
+</section>
+
+<section>
+  <h2>24. Mektub'dan 25. Mektub'a: dört köprü</h2>
+  <p>Nazımdaki münasebetler ve 24. Mektub'a düştüğün notlar dört yerde yazılmamış mektubun âyetlerine açılıyor.</p>
+  <div class="kisim"><h3>1. Hâtime&#x27;den risalete</h3><p>24. Mektub bir kıyasla biter: her nev'in bir ferd-i mümtazı olduğuna göre kâinatın da bir ferd-i ekmeli vardır ve o, kâinatın hem çekirdeği hem meyvesidir. Mektub zevalin sırrıyla başlamış, bekaya yükselen bir hayatın başı ve sonuyla bitmiştir. Sure-i Yâsin tam buradan açılır: Kur'an üzerine yemin edilerek "Sen elbette gönderilenlerdensin" denir. Yani 24. Mektub'un Hâtimesinde tanıtılan Zât, 25. Mektub'a ayrılan âyetlerin ilk muhatabıdır. Nazımdaki münasebet bu bağı kurar.</p><p class="iktibas"><span class="r">“Madem şu kâinatın Hâlıkı, her nev&#x27;de bir ferd-i mümtaz ve mükemmel ve câmi&#x27; halkedip, o nev&#x27;in medar-ı fahri ve kemali yapar.”</span> <span class="yer">(M:307)</span></p><p class="iktibas"><span class="r">“Bu âlemin hem çekirdeği, hem meyvesi odur.”</span> <span class="yer">(M:308)</span></p><p class="notp"><span class="not">«18. Mektub&#x27;ta Cenab-ı Hakk&#x27;a giden üç tane yol üzerinde durulmuş.
+2. Mesele&#x27;sinde Cenab-ı Hakk&#x27;ı bir kısım esmasıyla tanımak, diğer isimleri hiç tanımamak ya da nâkıs tanımakla Cenab-ı Hakk&#x27;a gitmenin getirdiği vartalar üzerinde durulmuş; ifrat ve tefritleri netice veriyormuş.
+3. Mesele&#x27;de nübüvvet mesleği gösterilmiş: Cenab-ı Hakk&#x27;ı bütün şuunatıyla, sıfatıyla, esmasıyla tanımak ve öyle Cenab-ı Hakk&#x27;a muhatap olmak anlatılmış. Ve en sonunda &quot;Muhammedün Resulullah&quot; hakikatinin mahiyeti, Cenab-ı Hakk&#x27;a tam muhatap olan nübüvvet mesleğinin hakkaniyeti gösterilmiş. 19. Mektub&#x27;da da risalet hakikati anlatılmış.
+20. Mektub&#x27;ta &quot;Muhammedün Resulullah&quot;ın diğer kısmı, &quot;Lâ ilahe illallah&quot; kelime-i tevhidi anlatılmış. 21., 22. ve 23.&#x27;te anne ve babaya itaat, hürmet ve sevgi, mü&#x27;minleri sevmek, uhuvvet meseleleri ve mü&#x27;minler arası uhuvvet ve muhabbetin neticesi olarak dua etmek meselesi anlatılmış. Yani 21., 22. ve 23.&#x27;te tevhid-i kulûb meseleleri (anne-babaya, mü&#x27;minlere ve eski asırlarda yaşamış din büyüklerine karşı) anlatılmış.
+24.&#x27;te ise Rahîm, Hakîm ve Vedud esmaları (21., 22. ve 23.&#x27;te tatbiki yaptırıldı): Bu kadar şefkatli olan, mahlukatı seven, kendini sevdiren Zât niçin kâinatı devamlı tahvil ediyor, değiştiriyor? Neden zeval, firak var? Musibet ve meşakkat neden var?
+25. Mektub&#x27;ta Yâsin Sûresi&#x27;nin ilk 25 âyetine bu makamda bakmak gerektiği anlaşılıyor.
+26. Mektub&#x27;ta ise kâinattaki ve insandaki tebdil, tağyir, tahvil için şeytanların yaratılması meseleleri; 2. Kısım&#x27;da insanın şahsî âlemi; 3.&#x27;te milletlerin tebdil, tağyir, tahvil mevzuu; 4.&#x27;te hususî tatbikatlar var.»</span> <span class="yer">(notun, 24. Mektub)</span></p></div><div class="kisim"><h3>2. Beşinci İşaret&#x27;ten İmam-ı Mübin&#x27;e</h3><p>24. Mektub'un İkinci Makamı zevale giden şeylerin geride neler bıraktığını sayar. Beşinci İşaret, her mevcudun hayatı boyunca geçirdiği hâllerin ilm-i ezelînin dairelerinde, İmam-ı Mübin'de, Kitab-ı Mübin'de ve Levh-i Mahfuz'da mufassal bir vücud olarak kaldığını söyler. İkinci İşaret de her zîhayatın sergüzeştinin yazıldığını söyler. Yâsin'in on ikinci âyeti aynı üç kelimeyi taşır: Ölüleri Biz diriltiriz, yaptıklarını ve eserlerini yazarız, her şeyi İmam-ı Mübin'de saydık. 24. Mektub'un cevabı, 25. Mektub'a ayrılan âyetlerin ortasında bir cümle olarak durur. Notun bu yere İmam-ı Mübin ile düşmüştür. Bu bağ bizim okumamızdır; kelimeler ortaktır.</p><p class="iktibas"><span class="r">“Hem o mevcud, bütün müddet-i hayatında geçirdiği etvar ve ahvali, ilm-i ezelînin ünvanları olan İmam-ı Mübin, Kitab-ı Mübin, Levh-i Mahfuz gibi vücud-u ilmî dairelerinde vücud-u haricîsini temsil eden mufassal bir vücud dahi bırakıp öyle giderler.”</span> <span class="yer">(M:295)</span></p><p class="iktibas"><span class="r">“ruhaniyata bir mütalaagâh olur.”</span> <span class="yer">(M:293)</span></p><p class="notp"><span class="not">«İlm-i ezelînin ünvanları olan İmam-ı Mübin, Kitab-ı Mübin [ve] Levh-i Mahfuz&#x27;da mufassal çok vücudlar meydana geliyor.»</span> <span class="yer">(notun, 24. Mektub)</span></p></div><div class="kisim"><h3>3. Dua zeyli&#x27;nden koşan adama: dördüncü elif</h3><p>24. Mektub'un Birinci Zeyli duayı üç nev'e ayırır: istidat lisanıyla, ihtiyac-ı fıtrî lisanıyla ve zîşuurun duası. Duanın meyvesi, insanın yalnız olmadığını bilmesidir. Senin notun bu zeyli doğrudan Yâsin'e bağlar: istidat lisanıyla dua edene, şehrin öbür ucundan koşup gelen adam dördüncü elif olur. Üç elçi ve bir koşan adam dört kişidir. Üstad 21. Lem'a'da dört elifin sırrını söyler: ayrı ayrı dört, birleşince bin yüz on bir. Elçiler yalnız kalmamış, dördüncüsü uzaktan koşup gelmiş ve onlara "uyun" demiştir. Bu, dua zeylinin "biri var ki sesimi dinler" meyvesinin bir hikâyedeki karşılığıdır.</p><p class="iktibas"><span class="r">“BİRİNCİ NÜKTE: Dua bir sırr-ı azîm-i ubudiyettir. Belki ubudiyetin ruhu hükmündedir.”</span> <span class="yer">(M:299)</span></p><p class="iktibas"><span class="r">“Dua eden adam bilir ki, birisi var ki; onun sesini dinler, derdine derman yetiştirir, ona merhamet eder.”</span> <span class="yer">(M:302)</span></p><p class="iktibas"><span class="r">“Evet üç elif ittihad etmezse, üç kıymeti var. Sırr-ı adediyet ile ittihad etse, yüz onbir kıymet alır.”</span> <span class="yer">(L:161)</span></p><p class="notp"><span class="not">«Bu manada dua eden adam yani istidad lisanı ile dua eden adama 25. mektup yasin suresinin ilk 25 ayetindeki öbür şehirden koşup gelen adam 4. elif olur.»</span> <span class="yer">(notun, Yirmidördüncü Mektub sayfası)</span></p><p class="notp"><span class="not">«bir noktai nazar : yasinin ilk 25 ayetindeki 3 haberci ve diğer şehirden gelen adam mehdinin 3 vazifesine bakmasından»</span> <span class="yer">(notun, Yirmibeşinci Mektub sayfası)</span></p><p class="notp"><span class="not">«İstidad lisanıyla dua: Mahlukat kendi istidadını inkişaf ettirmek noktasında âcizdir; kendi kemaline kendisi gidemez. Seni kemale götürecek bir Zât&#x27;a acz ve fakrını göstererek bir istemedir. Kabul edildiğinin delili, çekirdeklerin ağaç olması, tohumların yeşillenmesidir. İnsanın ruhuna da pek çok istidatlar ekilmiş; ruh seviyesine, istidad seviyesine gelince dualar makbul olur. Görme istidadının, işitme istidadının kemale gitmesi gibi, iman istidadı, muhabbet istidadı gibi manevî istidatlar da kemale gider. &quot;Yâ Rab! İman noktasında istidadıma inkişaf ver.&quot;»</span> <span class="yer">(notun, 24. Mektub)</span></p></div><div class="kisim"><h3>4. Terakkinin başı ve sonu: dua ve Mi&#x27;rac</h3><p>Notların iki zeylin yerini şöyle tarif eder: dua terakkinin başlangıcı, Mi'rac neticesidir. Hâtime de bunu söyler: mevlid ve mi'racı dinlemek, o Zât'ın terakkisinin başını ve sonunu işitmektir. Yâsin'in yirmi beş âyeti de bir terakki çizgisiyle biter. Koşan adam elçilere uymayı söyler, "Beni yaratana niçin ibadet etmeyeyim?" der ve imanını ilan eder. Mi'racın açtığı "cadde-i kübra"da evliya o Zât'ın gölgesinde yürür; koşan adam da elçilerin arkasında yürüyen ilk ümmettir. Bu bağ bizim okumamızdır.</p><p class="iktibas"><span class="r">“yani terakkiyatının mebde&#x27; ve müntehasını işitmek, yani tarihçe-i hayat-ı maneviyesini bilmek”</span> <span class="yer">(M:308)</span></p><p class="iktibas"><span class="r">“Hattâ denilebilir ki: Sebeb-i hilkat-ı âlemin birisi de duadır.”</span> <span class="yer">(M:300)</span></p><p class="notp"><span class="not">«&quot;Mevzu ile ne alakası var?&quot; denilse… Bütün mevcudatın istidad lisanıyla olan duasını kabul etmiş ki, İkinci Remiz&#x27;de bahsettiği şefkat ve muhabbet bu kâinatın yaratılmasını iktiza etmiş. Yine bu istidatların kemal bulması var. Demek terakkiyatın mebdei dua, neticesi ise Mi&#x27;rac oluyor; 2. Zeyl&#x27;de de Mi&#x27;rac meselesi gelmiş.»</span> <span class="yer">(notun, 24. Mektub)</span></p><p class="notp"><span class="not">«24. Mektub&#x27;ta &quot;Bu kâinatın yaratılmasının dâî ve muktezîsi nedir?&quot; [sorulmuş]. 1. Makam&#x27;daki beş remizde kâinatın yaratılmasını ve eşyanın devamlı tağyirini, tebdilini iktiza eden sebepler üzerinde durulmuştu.
+2. Makam&#x27;da beş işarette bu kâinatın yaratılmasından maksat nedir, onlar anlatılmıştı.
+1. Zeyl&#x27;de dua bahsi gelmişti: Nev&#x27;-i beşer içinde en kemaldeki Zât, Resul-i Ekrem (A.S.M.), istidad lisanıyla öyle bir dua etmiş ki, Cenab-ı Hak kâinatı yaratmış. Mi&#x27;rac Risalesi&#x27;nde bir sual var: Resul-i Ekrem (A.S.M.) bu kâinatın hem çekirdeği hem meyvesi nasıl oluyor?
+Demek Resul-i Ekrem&#x27;in (A.S.M.) mahiyeti itibarıyla yaptığı dualar esas alınmış; o istidadın tahakkuku noktasında kâinatı bina etmiş. Sonra o mahiyete hariçte vücud verince, o ağacın vereceği meyve en güzel hikmet olarak gözükmüş. Demek 1. Zeyl onun terakkiyatının mebdeine, 2. Zeyl terakkiyatının nihayetine işaret ediyor.»</span> <span class="yer">(notun, 24. Mektub)</span></p></div>
+</section>
+
+<section>
+  <h2>25. Mektub'dan 26. Mektub'a</h2>
+  <div class="kisim"><h3>&quot;Siz de bizim gibi beşersiniz&quot; ile &quot;Beşer kelâmı farzet&quot;</h3><p>Yirmialtıncı Mektub şeytanın bir itirazıyla açılır: Kur'an'a bîtaraf bak, onu bir beşer kelâmı farz et. Yâsin'deki şehir halkı da elçilere aynı itirazı yapmıştı: "Siz de ancak bizim gibi beşersiniz; Rahman bir şey indirmedi." Yazılmamış mektubun âyetlerindeki itiraz, ardından gelen mektubun ilk sahnesinde yeniden konuşur. 25. Mektub'un yeri bu iki itirazın arasında bir köprü gibidir. Bu bağ bizim okumamızdır.</p><p class="iktibas"><span class="r">“Sen Kur&#x27;anı pek âlî, çok parlak görüyorsun. Bîtarafane muhakeme et, öyle bak. Yani bir beşer kelâmı farzet bak.”</span> <span class="yer">(M:309)</span></p></div><div class="kisim"><h3>Mücmel&#x27;deki bağ</h3><p>Senin Mücmel dosyandaki görüşe göre, 25. Mektub'da Yâsin'in ilk yirmi beş âyetinin mealinde risaletin kaseme lâyık olduğu ve öteki resullerin hâlleri anlatılacaktı. 26. Mektub da dört mebhasta risaletin getirdiği hakikatlerden istifade edememenin sebeplerini gösterir. Notun 26. Mektub'un muhtevasını da tebdil, tağyir ve tahvil ekseninde okur.</p><p class="notp"><span class="not">«25. Mektub&#x27;ta Yâsin Sûresi&#x27;nin ilk 25 âyetine bu makamda bakmak gerektiği anlaşılıyor.»</span> <span class="yer">(notun, 24. Mektub, giriş)</span></p></div>
+</section>
+
+<section>
+  <h2>Notlarınla 24. Mektub</h2>
+  <p>24. Mektub'a düştüğün 261 notun hepsi okundu. Aşağıdakiler yazılmamış mektubun yerini aydınlatanlardır.</p>
+  <div class="kisim"><h3>Bir âyetin iki kısmı, iki makam</h3><p>Notların 24. Mektub'un planını başındaki âyetten çıkarır: "İstediğini yapar" kısmı dâî ve muktezîlere, Birinci Makam'ın beş remzine; "istediği gibi hükmeder" kısmı gaye ve faydalara, İkinci Makam'ın beş işaretine bakar.</p><p class="notp"><span class="not">«Âyet iki kısım: 1. İstediği gibi yapar. 2. İstediği gibi hüküm verir.
+1. İstediği gibi yapmaya sevk eden dâî ve muktezîler var (1. Makam&#x27;daki beş remizde anlatılmış).
+2. İstediği gibi hüküm vermesi ise gaye ve faydalara (ille-i gaiye) bakıyor (2. Makam&#x27;da beş işarette anlatılmış).»</span> <span class="yer">(notun, 24. Mektub)</span></p></div><div class="kisim"><h3>Model, ilmî vücud ve fotoğraf</h3><p>Birinci Remiz'deki model temsilini notların ilmî vücud ile okur: model mahiyettir, kudret ona elbise biçer. Mahiyetin vücud-u haricîye çıkışına üç misal sayar: kibrit, görünmeyen yazı ve fotoğraf. Bu, Yâsin'in on ikinci âyetindeki "yazma" ile aynı eksendedir: ilimde bulunan, hariçte vücud bulur; hariçten giden, ilimde kalır.</p><p class="notp"><span class="not">«Model, ilmî vücud manasında. İlmî vücudları model ittihaz etmiş; irade ve kudretiyle onlara vücud-u haricî verecek.»</span> <span class="yer">(notun, 24. Mektub)</span></p><p class="notp"><span class="not">«Mahiyet (Taftazanî &quot;Ruh iki kısım: ruh-u insanî ve ruh-u hayvanî&quot; diyor; Üstad mahiyetin ruh-u insanî olduğunu söylüyor), ya da a&#x27;yan-ı sabite, ilmî vücud denilen şeylerin vücud-u haricîye çıkmalarına üç örnek veriyor:
+1. Kibritin çakılması
+2. Görünmeyen yazıya bir ecza sürülmesi
+3. Fotoğraf makinesinin âyinesinde gözüken resim
+Yani kibritin mahiyetinde yanmak var; çakılınca alev alıyor. Görünmeyen yazı Cenab-ı Hakk&#x27;ın ilmi; ona kudret ve irade taalluk edince görünüyor. Yine fotoğraf makinesinin âyinesinde gözüken mahiyet; basınca resmin çekilmesi ile haricî vücudu olması kaza oluyor.»</span> <span class="yer">(notun, 24. Mektub)</span></p></div><div class="kisim"><h3>Zât, şuunat, sıfat, esma</h3><p>Notların beş remzi tenezzül sırasıyla adlandırır: zât, şuunat, sıfat, esma; beşincisini de Fâil'e bağlar.</p><p class="notp"><span class="not">«Başka bir nokta-i nazardan: 1. Remiz Cenab-ı Hakk&#x27;ın zâtının, 2. Remiz şuunatının, 3. Remiz sıfatının [iktizası] ki, hayat bir istihale makinesi gibi; mahlukat âlemi nura gitmek için bu makineye atılıyor. 4. Remiz ise esmasının iktizasıyla tebdilat ve tağyirat var denilebilir.»</span> <span class="yer">(notun, 24. Mektub)</span></p><p class="notp"><span class="not">«İlk dört remze zât, şuunat, sıfat ve esma diye bakılsa, beşincisi Fâil&#x27;e bakabilir. Yani akan bir nehirdeki kabarcıkların parlayıp sönmesi, o faaliyetle ilgilenen bir güneşin vücudunu gösterdiği gibi, bu hareketlilik her an faal bir Zât&#x27;ı gösteriyor denilebilir.»</span> <span class="yer">(notun, 24. Mektub)</span></p></div><div class="kisim"><h3>İntisab ve zevalin iki yüzü</h3><p>Beşinci Remiz'in iki nüktesini notların tek cümlede bağlar: zeval ve firak, insanı Allah'a intisabını anlamaya ve dünyanın esmaya ve âhirete bakan iki yüzüne sevk eder. Yâsin'deki koşan adamın sözü bu intisabın dilidir: "Beni yaratana niçin ibadet etmeyeyim?"</p><p class="notp"><span class="not">«İki nükteyi özetlersek:
+Bir ata kamçı vurmakla maksada sevk edildiği gibi, adem, zeval ve fenaya götüren dehşetli zulümatlardan kurtulmanın tek yolu Cenab-ı Hakk&#x27;a intisabını anlamak. İşte imanın lezzetini anlamak, yokluğundaki dehşeti hissetmek dâî ve muktezî imiş. İnsanlık yok iken de tebeddülat var, ama asıl gaye insanın intisabını hissetmesi ve diğer mahlukatın da intisabına şuuru olması için tebeddülat var.
+2. Nükte&#x27;de: Dünyaya ve eşyaya ilk iki yüzde, esma ve âhiret cihetiyle bakmakla zeval ve firak eleminden kurtulabiliyoruz. Bakamazsak geriye üçüncü yüz kalıyor ki, o da kendi hevesimizle bakmak oluyor. O karanlıkları gören birisi yüzünü dünyanın ilk yüzüne çeviriyor. Demek ilk iki yüzle baktırmak için zeval ve firak var.»</span> <span class="yer">(notun, 24. Mektub)</span></p></div>
+</section>
+
+<section>
+  <h2>Yâsin ve Risale-i Nur</h2>
+  <div class="kisim"><h3>Celcelutiye&#x27;deki Yâsin tevafuku</h3><p>Arşivindeki ikinci dosya bir Şualar haşiyesine havale eder. Orada Celcelutiye'nin mertebelerinden birinde Yâsin kelimesinin İkinci Söz'e, İkinci Mektub'a, İkinci Lem'a'ya ve İkinci Şua'a birden baktığı ve münasebet genişlediği için gizlendiği söylenir.</p><p class="iktibas"><span class="r">“hem İkinci Söz&#x27;e, hem İkinci Mektub&#x27;a, hem İkinci Lem&#x27;aya, hem İkinci Şua&#x27;a baktığından münasebet genişlendiğinden gizlenmiş.”</span> <span class="yer">(Ş:751)</span></p></div><div class="kisim"><h3>Mektubat&#x27;ta Yâsin&#x27;in görünen tek izi</h3><p>Yazılmayan mektubun suresi Mektubat'ta bir defa görünür: İkinci Mektub, hediye almamanın delillerinden birini Sure-i Yâsin'deki bir cümleden alır. Bu cümle, koşan adamın "sizden ücret istemeyenlere uyun" sözüdür. Böylece 25. Mektub'a ayrılan âyetlerden biri, Mektubat'ın en başında Üstad'ın kendi meslek düsturu olarak yaşar. Hangi cümlenin kastedildiği Envar'da Arapça olduğundan bu teşhis bizimdir.</p><p class="iktibas"><span class="r">“İkincisi: Neşr-i hak için Enbiyaya ittiba&#x27; etmekle mükellefiz.”</span> <span class="yer">(M:13)</span></p></div>
+</section>
+
+<section>
+  <h2>Metnin kurduğu ile bizim kurduğumuz</h2>
+  <ul>
+    <li><strong>Metnin söyledikleri:</strong> Mektubun te'lif edilmediği (M:308); Fihristedeki Yâsin tayini ve zamanın gelmediği (M:503–504); Mektubat'ın iki türlü sayılışı (Ş:751); Yâsin tevafuku haşiyesi (Ş:751).</li>
+    <li><strong>Senin notlarının kurduğu:</strong> 25. Mektub'a 24. Mektub'un makamında bakmak; koşan adamın dördüncü elif oluşu; üç elçi ile koşan adamın Mehdî'nin vazifelerine bakışı; 26. Mektub'un ihtiyacı (Mücmel ve notlar).</li>
+    <li><strong>Bu sayfanın kurduğu:</strong> Beşinci İşaret ile Yâsin 12 arasındaki İmam-ı Mübin bağı; dua ve Mi'rac zeylinin koşan adamın imanıyla ilişkisi; Yâsin 15 ile 26. Mektub'un ilk itirazı arasındaki bağ; İkinci Mektub'daki Yâsin cümlesinin teşhisi.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Küllî nazar</h2>
+  <p>Yirmibeşinci Mektub bir boşluk değil, bir ayrılmış yerdir. Önündeki mektub kâinattaki bütün zeval ve firakın sırrını söyler, sonra duayı ve Mi'racı ekler ve kâinatın çekirdeği ve meyvesi olan Zât'la biter. Ayrılan âyetler o Zât'ın risaletiyle başlar, her şeyin İmam-ı Mübin'de yazıldığını haber verir ve bir şehrin elçileriyle, onlara uzaktan koşan bir adamla biter. Arkasından gelen mektub, elçilerin yüz yüze geldiği itirazı şeytanın ağzından tekrar eder. Böylece yazılmayan mektub, iki yazılmış mektubun arasında bir köprü gibi okunabilir. Senin notun ona bir yüz daha verir: elçiler üç iken koşan adam dördüncü elif olur ve dört elif birleşince bin yüz on bir kuvvet kazanır. Zamanı gelmeyen nükteler yazılmamış, ama âyetler okunmaya, anlamaya ve yaşanmaya açık kalmıştır.</p>
+</section>
+
+<p class="son">Usul: Envar'da "Yirmibeşinci Mektub" geçen bütün yerler, Mektubat Fihristesi ve Şualar'daki Celcelutiye tevafukları okundu. Nazımdaki 24., 25. ve 26. Mektub kayıtları ile 24. Mektub'a düşülen 261 notun hepsi okundu. Arşivindeki 25. Mektub klasörü okundu; talebe mektubu iktibas edilmedi. Âyet mealleri bu sayfanındır. Sayfadaki 15 iktibasın hepsi Envar'da harfiyen doğrulandı; 16 not senin Çalışma Notları'ndan ve nazımdaki sayfalardandır ve « » içinde gösterildi.</p>
+</main>
+</body></html>
