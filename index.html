@@ -2677,8 +2677,8 @@ function cxKapak(c){
     nokta(0,160,73,21); var dm=Math.min(n-1,Math.max(3,Math.ceil((n-1)*.6)));
     for(i=1;i<n;i++){ var ic=i>dm, q=ic?n-1-dm:dm, jj=ic?i-1-dm:i-1; a=jj/q*Math.PI*2-(ic?.2:2.6); nokta(i,160+Math.cos(a)*(ic?92:132),75+Math.sin(a)*(ic?40:58),11.5); }
   } else {                        /* İncelemeler: bir mes'eleden yerlere; Derlemeler: yerlerden bir mevzua */
-    var ters=sn==='Derlemeler', ax=ters?254:66, su=n-1>14?4:n-1>10?3:n-1>5?2:1; nokta(0,ax,74,22);
-    for(i=1;i<n;i++){ var st=(i-1)%su, sr=Math.floor((i-1)/su), bu=Math.ceil((n-1-st)/su), bx=(su===1?[236]:su===2?[184,268]:su===3?[150,216,284]:[134,187,240,293])[st];
+    var ters=sn==='Derlemeler', ax=ters?254:66, su=n-1>20?5:n-1>14?4:n-1>10?3:n-1>5?2:1; nokta(0,ax,74,22);
+    for(i=1;i<n;i++){ var st=(i-1)%su, sr=Math.floor((i-1)/su), bu=Math.ceil((n-1-st)/su), bx=(su===1?[236]:su===2?[184,268]:su===3?[150,216,284]:su===4?[134,187,240,293]:[118,162,206,250,294])[st];
       var by=su===1?(bu===1?74:20+sr*108/(bu-1)):74+(sr-(bu-1)/2)*Math.min(30,116/Math.max(1,bu-.4))+(st%2?8:-5); by=Math.max(15,Math.min(133,by)); if(ters) bx=320-bx;
       nokta(i,bx,by,11.5); u=(bx+ax)/2; cizgi('M'+ax+' 74C'+f(u)+' 74 '+f(u)+' '+f(by)+' '+f(bx)+' '+f(by),.4,1.1); }
   }
