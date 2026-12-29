@@ -1,0 +1,188 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script></head><body><title>Dört Unsurun Nazmı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Düzen: tek sütun okuma metni; başta dört unsurun sıra tablosu, sonra yer yer nazım; her unsur kendi rengiyle işaretli */
+:root{
+  --kagit:#f7f6f2; --yuzey:#ffffff; --murekkep:#22201c; --soluk:#6c665c; --cizgi:#dcd7cc;
+  --rn:#a3212c; --vurgu:#7a5a12;
+  --toprak:#8a5a2b; --su:#1d6f8f; --hava:#6464a8; --nur:#b8860b;
+  --toprak-z:#f3e8dc; --su-z:#dceef4; --hava-z:#e6e6f5; --nur-z:#f8edcf;
+  --f-bas:"Marcellus","Cormorant Garamond",Georgia,serif; --f-metin:"Spectral",Georgia,"Times New Roman",serif;
+  --f-etiket:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-ar:"Amiri","Traditional Arabic",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --kagit:#16171a; --yuzey:#1e2024; --murekkep:#e9e6df; --soluk:#a39d92; --cizgi:#34363c;
+  --rn:#ec8a92; --vurgu:#d8b45a;
+  --toprak:#d39a63; --su:#5db8d8; --hava:#a7a7ee; --nur:#e8bf4a;
+  --toprak-z:#2d241c; --su-z:#16292f; --hava-z:#24243a; --nur-z:#2e2714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --kagit:#16171a; --yuzey:#1e2024; --murekkep:#e9e6df; --soluk:#a39d92; --cizgi:#34363c;
+  --rn:#ec8a92; --vurgu:#d8b45a;
+  --toprak:#d39a63; --su:#5db8d8; --hava:#a7a7ee; --nur:#e8bf4a;
+  --toprak-z:#2d241c; --su-z:#16292f; --hava-z:#24243a; --nur-z:#2e2714; color-scheme:dark}
+body{background:var(--kagit);color:var(--murekkep);font:17px/1.68 var(--f-metin);margin:0}
+.sayfa{max-width:760px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:400 2.6rem/1.1 var(--f-bas);margin:0 0 .3rem;letter-spacing:.01em;text-wrap:balance}
+.alt{font-family:var(--f-etiket);font-size:.82rem;color:var(--soluk);letter-spacing:.04em;margin:0 0 1.6rem}
+h2{font:400 1.55rem/1.25 var(--f-bas);margin:2.6rem 0 .5rem;text-wrap:balance}
+h3{font:600 1.02rem/1.35 var(--f-metin);margin:1.4rem 0 .3rem}
+p{margin:0 0 .9rem;text-align:justify;hyphens:auto}
+.rn{color:var(--rn);font-style:italic}
+.ar{font-family:var(--f-ar);font-style:normal;font-size:1.12em;unicode-bidi:isolate}
+.ref{font-family:var(--f-etiket);font-size:.74rem;color:var(--soluk);white-space:nowrap;font-style:normal}
+.u{font-family:var(--f-etiket);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:.12em .5em;white-space:nowrap;display:inline-block;line-height:1.5}
+.u.t{color:var(--toprak);background:var(--toprak-z)} .u.s{color:var(--su);background:var(--su-z)}
+.u.h{color:var(--hava);background:var(--hava-z)} .u.n{color:var(--nur);background:var(--nur-z)}
+.dort{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:1.4rem 0 1.8rem}
+.dort div{border-top:4px solid;padding:.6rem .7rem .7rem;background:var(--yuzey);min-width:0}
+.dort b{font:400 1.25rem var(--f-bas);display:block}
+.dort span{font-family:var(--f-etiket);font-size:.78rem;color:var(--soluk);line-height:1.4;display:block}
+.dort .t{border-color:var(--toprak)} .dort .t b{color:var(--toprak)}
+.dort .s{border-color:var(--su)} .dort .s b{color:var(--su)}
+.dort .h{border-color:var(--hava)} .dort .h b{color:var(--hava)}
+.dort .n{border-color:var(--nur)} .dort .n b{color:var(--nur)}
+.tablo{overflow-x:auto;margin:1rem 0 1.6rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}
+th,td{border-bottom:1px solid var(--cizgi);padding:.55rem .5rem;text-align:left;vertical-align:top}
+th{font-family:var(--f-etiket);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--soluk);font-weight:500}
+td.sira{white-space:nowrap}
+td.sira .u{margin:0 1px 3px 0}
+.ok{color:var(--soluk);font-size:.8rem}
+.yer{border-left:3px solid var(--cizgi);padding:.1rem 0 .1rem 1rem;margin:1.2rem 0}
+.yer .bas{font-family:var(--f-etiket);font-size:.78rem;color:var(--soluk);margin-bottom:.35rem}
+.esle{display:grid;grid-template-columns:auto auto 1fr;gap:.45rem .8rem;align-items:baseline;margin:.6rem 0 1rem}
+.esle .ar{font-size:1.25rem;color:var(--rn)}
+.esle .u{justify-self:start}
+.not{font-family:var(--f-etiket);font-size:.8rem;color:var(--soluk);border-top:1px solid var(--cizgi);padding-top:.8rem;margin-top:2.4rem;line-height:1.55}
+.oku{background:var(--yuzey);padding:.9rem 1rem;margin:1.2rem 0;border-radius:4px}
+@media (max-width:520px){.dort{grid-template-columns:repeat(2,1fr)} h1{font-size:2.1rem} body{font-size:16px}}
+</style>
+
+<div class="sayfa">
+<h1>Dört Unsurun Nazmı</h1>
+<p class="alt">Toprak · su · hava · nur · Külliyat'ta unsurların birbirini takip ettiği yerler</p>
+
+<p>Risale-i Nur'da toprak, su, hava ve nur unsurları çok yerde yan yana gelir. Bazen bir cümlede sayılır. Bazen bir risalenin bölümleri bir unsurdan ötekine geçer. Bir yerde ise Üstad Bediüzzaman Hazretleri bu dört unsuru açıkça "dört küllî dil" olarak sayar ve her birine ayrı bir vazife verir. Bu sayfa o yerleri bir araya getirir.</p>
+
+<div class="dort">
+<div class="t"><b>Toprak</b><span>kesif, karanlık; fakat bütün nebatata saksılık eder</span></div>
+<div class="s"><b>Su</b><span>görünür, tutulmaz; hayatın menşei ve mübarek vazifeler</span></div>
+<div class="h"><b>Hava</b><span>görünmez, hissedilir; emir ve iradenin arşı</span></div>
+<div class="n"><b>Nur</b><span>görünür, tutulmaz; Nur isminin âyinesi, nâr ile beraber</span></div>
+</div>
+
+<h2>Sıralar bir bakışta</h2>
+<p>Aynı dört unsur her yerde başka bir sırayla gelir. Sıra, o yerin konusuna göre değişir.</p>
+<div class="tablo"><table>
+<thead><tr><th>Yer</th><th>Sıra</th><th>Konu</th></tr></thead>
+<tbody>
+<tr><td>Emirdağ Lâhikası <span class="ref">(Em:114–119)</span></td><td class="sira"><span class="u t">toprak</span> <span class="u s">su</span> <span class="u h">hava</span> <span class="u n">nur</span></td><td>Teşehhüdün dört kelimesi</td></tr>
+<tr><td>Hüve Nüktesi → Ondördüncü Söz <span class="ref">(S:160–167)</span></td><td class="sira"><span class="u t">toprak</span> <span class="u h">hava</span> <span class="u n">nur</span> <span class="u s">su</span></td><td>Tevhid ve Kur'an hakikatlerinin nazireleri</td></tr>
+<tr><td>Âyet-ül Kübra, ilk dört mertebe <span class="ref">(Ş:105–112)</span></td><td class="sira"><span class="u n">nur</span> <span class="u h">hava</span> <span class="u t">toprak</span> <span class="u s">su</span></td><td>Sema, cevv, arz, denizler</td></tr>
+<tr><td>Onuncu Söz <span class="ref">(S:85)</span></td><td class="sira"><span class="u n">ziya</span> <span class="u h">hava</span> <span class="u s">su</span> <span class="u t">toprak</span></td><td>Dört anasır-ı maneviye</td></tr>
+<tr><td>Yirmiüçüncü Söz, haşiye <span class="ref">(S:285)</span></td><td class="sira"><span class="u h">hava</span> <span class="u s">su</span> <span class="u n">ziya</span> <span class="u t">toprak</span></td><td>Unsurların imdada koşması</td></tr>
+<tr><td>Münacat <span class="ref">(Ş:47)</span></td><td class="sira"><span class="u h">hava</span> <span class="u s">su</span> <span class="u n">nur</span> <span class="u n">ateş</span> <span class="u t">toprak</span></td><td>Şuursuz unsurların şuurkârane vazifesi</td></tr>
+<tr><td>Onyedinci Lem'a, Onuncu Nota <span class="ref">(L:128)</span></td><td class="sira"><span class="u s">su</span> <span class="u h">hava</span> <span class="u n">nur</span></td><td>Marifetin üç çeşidi</td></tr>
+<tr><td>Lem'alar, Onbirinci İşaret <span class="ref">(L:83)</span></td><td class="sira"><span class="u h">hava</span> <span class="u s">su</span> <span class="u t">toprak</span> <span class="u n">ateş</span></td><td>Unsurların ehl-i küfre hiddeti</td></tr>
+</tbody></table></div>
+
+<h2>1. Külliyat'ın kendi tasrihi: dört küllî dil</h2>
+<p>Emirdağ Lâhikası'ndaki bir derste, teşehhüdde okunan <span class="ar">اَلتَّحِيَّاتُ اَلْمُبَارَكَاتُ اَلصَّلَوَاتُ اَلطَّيِّبَاتُ لِلَّهِ</span> kelimeleri dört unsurla birlikte anlatılır:</p>
+<p><span class="rn">“birden hayalime hususî dünyamın dört unsuru olan toprak, su, hava, nur unsurları dört küllî dil oldular.”</span> <span class="ref">(Em:114)</span></p>
+<div class="esle">
+<span class="u t">toprak</span><span class="ar">اَلتَّحِيَّاتُ</span><span><span class="rn">“Bu unsurlardan toprak unsuru bir dil olarak bütün zîhayatların herbiri bir kelime-i zîhayat olup <span class="ar">اَلتَّحِيَّاتُ</span> derler.”</span> <span class="ref">(Em:115)</span> <span class="rn">“Çünki herbir avuç toprak ekser nebatata saksılık edebilir ve menşe' olabilir bir vaziyettedir.”</span> <span class="ref">(Em:115)</span></span>
+<span class="u s">su</span><span class="ar">اَلْمُبَارَكَاتُ</span><span><span class="rn">“su unsuru dahi, küllî bir lisan olarak bütün zerratı ile, hususan zîhayatların menşe'lerine ve yaşamalarına hizmetleri noktalarında, trilyonlar, katrilyonlar adedince <span class="ar">اَلْمُبَارَكَاتُ</span> kelime-i mübarekesini lisan-ı hal ile kâinatta neşrediyor.”</span> <span class="ref">(Em:115)</span></span>
+<span class="u h">hava</span><span class="ar">اَلصَّلَوَاتُ</span><span><span class="rn">“hava unsuru küllî bir lisan olarak o hadsiz kelimatlarını katrilyonlar belki kentrilyonlar adedince söyleyerek Sâni'lerine, Hâlıklarına takdim ettiklerinden”</span> <span class="ref">(Em:116)</span></span>
+<span class="u n">nur</span><span class="ar">اَلطَّيِّبَاتُ</span><span><span class="rn">“birden "nâr" ile "nur" unsuru yani, hararetli ve hararetsiz maddî ve manevî nur unsuru bir küllî dil olarak”</span> <span class="ref">(Em:117)</span></span>
+</div>
+<p>Dördünün de aynı şeyi gösterdiği ayrıca söylenir: <span class="rn">“Evet nur ve nâr unsuru toprak, hava ve ma' unsurları gibi gayet kat'î ve bedihî ve zarurî bir surette o nümunelerle gösteriyor ki: Bütün esbab yalnız bir perdedir.”</span> <span class="ref">(Em:117)</span></p>
+<p>Aynı nazım başka bir mektupta, teşehhüd ve Fatiha'daki iştirak sırrıyla tekrar edilir: <span class="rn">“hususan toprak, hava, su ve nur unsurları birer dil olmasıyla topraktan çıkan bütün hayat hediyeleri ve sudan mübarekât ve tebrikât ve havadan şükür ve ibadetin temessülleri ve Nur unsurundan maddî ve manevî tayyibatlar, güzellikler tarzında”</span> <span class="ref">(Em:190)</span></p>
+
+<h2>2. Hüve Nüktesi'nden Ondördüncü Söz'e</h2>
+<p>Sözler'de Onüçüncü Söz'ün sonundaki Hüve Nüktesi ile Ondördüncü Söz arka arkaya okununca, misaller unsurdan unsura geçer.</p>
+<div class="yer">
+<div class="bas"><span class="u t">toprak</span> Hüve Nüktesi'nin ilk misali</div>
+<p><span class="rn">“Evet nasılki bir avuç toprak, yüzer çiçeklere nöbetle saksılık eden kabında eğer tabiata, esbaba havale edilse”</span> <span class="ref">(S:160)</span></p>
+</div>
+<div class="yer">
+<div class="bas"><span class="u h">hava</span> aynı nüktenin asıl mevzuu</div>
+<p><span class="rn">“Aynen öyle de: Emr ve iradenin bir arşı olan havanın, rüzgârın her bir parçası”</span> <span class="ref">(S:160)</span> Nükte havanın vazifeleriyle devam eder ve şöyle biter: <span class="rn">“Mütebâkisi şimdilik yazdırılmadı.”</span> <span class="ref">(S:162)</span></p>
+</div>
+<div class="yer">
+<div class="bas"><span class="u n">nur</span> Ondördüncü Söz, Dördüncü Mesele</div>
+<p><span class="rn">“Sâni'-i Zülcelal'in esma-i hüsnasından Nur isminin bir kesif âyinesi hükmünde olan güneşin, emr-i Rabbanî ve teshir-i İlahî ile mazhar olduğu vazifeler, şu hakikatı fehme takrib eder.”</span> <span class="ref">(S:166)</span></p>
+</div>
+<div class="yer">
+<div class="bas"><span class="u s">su</span> Ondördüncü Söz, Beşinci Mesele'nin iki temsili</div>
+<p>Birinci Temsil'de bağın suyu: <span class="rn">“Bir hizmetkârın vazifesi dahi, yalnız o bağa yayılacak ve içilecek suyun mecrasındaki deliğin kapağını açmaktır”</span> <span class="ref">(S:167)</span> İkinci Temsil'de denizdeki gemi: <span class="rn">“Meselâ cesîm bir sefine-i Sultaniyede, âdi bir adam cüz'î vazifesini terketmesiyle”</span> <span class="ref">(S:167)</span></p>
+<p>Birinci Temsil'de dört unsur bir cümlede de buluşur; su mecrasını açmayan hizmetkârdan, <span class="rn">“ziya ve hava ve toprağın hizmet-i bendeganesinden”</span> <span class="ref">(S:167)</span> başka bütün hademeler şikâyet eder.</p>
+</div>
+<div class="oku">
+<p><b>Bir okumaya göre</b> Hüve Nüktesi'nde "yazdırılmadı" denilen devam, Emirdağ Lâhikası'ndaki teşehhüd dersinde dört unsur olarak tamamlanır. Orada toprak için verilen delil, Hüve Nüktesi'nin bir avuç toprak misalinin aynısıdır. Hava için ise açıkça bu nükteye atıf yapılır: <span class="rn">“Çünki "Hüve Nüktesi"nin haşiyesinde denildiği gibi”</span> <span class="ref">(Em:116)</span>.</p>
+<p>Üstad Bediüzzaman Hazretleri nüktedeki toprak-hava geçişine kendisi de işaret eder: <span class="rn">“kesif toprakta bir derece saklayabilirken şeffaf havada -Hüve Nüktesi'nden sonra- hiç bir cihetle o tagutu saklamak imkânı kalmamış”</span> <span class="ref">(Ş:530)</span>. Başka bir mektubunda ise Hüve Nüktesi'nin, Nur âyetinin seyahatiyle beraber konulmasını ister: <span class="rn">“Bu "Hüve Nüktesi" ile Yirmidokuzuncu Mektub'un Beşinci Kısmı olan <span class="ar">اَللَّهُ نُورُ السَّمَوَاتِ</span> âyeti münasebetiyle bir seyahat-i hayaliye”</span> <span class="ref">(E:258)</span>. Böylece havanın yanına nur gelir.</p>
+</div>
+
+<h2>3. Âyet-ül Kübra: mertebe mertebe</h2>
+<p>Âyet-ül Kübra'da kâinatı soran yolcu, Birinci Makam'ın ilk dört mertebesinde sırayla dört unsurun dersini dinler.</p>
+<div class="yer"><div class="bas"><span class="u n">nur</span> Birinci mertebe: semavat</div>
+<p>Yıldızları <span class="rn">“yağsız söndürmeden mütemadiyen o hadsiz lâmbaları yandıran”</span> <span class="ref">(Ş:106)</span> Zât'ı gösterir.</p></div>
+<div class="yer"><div class="bas"><span class="u h">hava</span> İkinci mertebe: cevv</div>
+<p><span class="rn">“cevv-i sema denilen ve mahşer-i acaib olan feza”</span> <span class="ref">(Ş:106)</span> rüzgâr, bulut, yağmur, ra'd ve berk ile konuşur <span class="ref">(Ş:107–109)</span>.</p></div>
+<div class="yer"><div class="bas"><span class="u t">toprak</span> Üçüncü mertebe: arz</div>
+<p><span class="rn">“küre-i arz lisan-ı haliyle diyor ki: "Gökte, fezada, havada ne geziyorsun? Gel, ben sana aradığını tanıttıracağım.”</span> <span class="ref">(Ş:110)</span></p></div>
+<div class="yer"><div class="bas"><span class="u s">su</span> Dördüncü mertebe: denizler ve nehirler</div>
+<p>Yolcu <span class="rn">“sema, cevv ve arzın mükemmel ve kat'î derslerini dinlediği halde”</span> <span class="ref">(Ş:111)</span> <span class="rn">“denizlerin ve büyük nehirlerin cezbekârane cûş u huruşla zikirlerini ve hazîn ve leziz seslerini işitir.”</span> <span class="ref">(Ş:112)</span></p></div>
+
+<h2>4. Dört anasır-ı maneviye</h2>
+<p>Onuncu Söz'de dört maddî unsur, dört manevî unsura karşılık getirilir:</p>
+<p><span class="rn">“ziya, hava, su, toprak gibi kuvvetli ve şümullü dört anasır-ı maneviye olan hikmet, adalet, inayet, merhametin hakikatlarını nefyetmek”</span> <span class="ref">(S:85)</span></p>
+<p>Bir okumaya göre iki sıra yan yana gider: ziya ile hikmet, hava ile adalet, su ile inayet, toprak ile merhamet. Ziya her şeyi gösterir, hikmet de her şeyde görünür. Hava her yeri tutar ve her yerde bir ölçüyle iş görür. Su hayatın imdadına koşar. Toprak bütün nebatata kucak açar.</p>
+<table style="min-width:0;max-width:420px">
+<tbody>
+<tr><td><span class="u n">ziya</span></td><td>hikmet</td></tr>
+<tr><td><span class="u h">hava</span></td><td>adalet</td></tr>
+<tr><td><span class="u s">su</span></td><td>inayet</td></tr>
+<tr><td><span class="u t">toprak</span></td><td>merhamet</td></tr>
+</tbody></table>
+
+<h2>5. Unsurların hiddeti</h2>
+<p>Lem'alar'da Kur'an'ın, ehl-i dalalete karşı unsurların öfkesini haber vermesi anlatılırken dört unsur kavimlerle birlikte sayılır:</p>
+<p><span class="rn">“Kavm-i Semud ve Âd'in inkârından hava unsurunun hiddetini ve Kavm-i Firavun'a karşı su unsurunun ve denizin galeyanını ve Karun'a karşı toprak unsurunun gayzını ve ehl-i küfre karşı âhirette <span class="ar">تَكَادُ تَمَيَّزُ مِنَ الْغَيْظِ</span> sırrıyla Cehennem'in gayzını”</span> <span class="ref">(L:83)</span></p>
+<p>Burada sıra hava, su, toprak ve âhirette ateştir. Dünyadaki üç unsurun hiddetinin sonunda Cehennem'in ateşi gelir.</p>
+
+<h2>6. Dördünün bir arada sayıldığı yerler</h2>
+<div class="yer"><div class="bas">Yirmiüçüncü Söz, Sekizinci Bürhan'ın haşiyesi</div>
+<p><span class="rn">“Unsurlar, madenler ise pek çok muntazam vazifeleri bulunan ve izn-i Rabbanî ile her muhtacın imdadına koşan ve emr-i İlahî ile herbir yere giren, meded veren ve hayatın levazımatını yetiştiren ve zîhayatı emziren ve masnuat-ı İlahiyenin nescine, nakşına menşe ve müvellid ve beşik olan hava, su, ziya, toprak unsurlarına işarettir.”</span> <span class="ref">(S:285)</span></p></div>
+<div class="yer"><div class="bas">Münacat</div>
+<p><span class="rn">“Hem hava, su, nur, ateş, toprak gibi hiçbir unsur yoktur ki, şuursuzluklarıyla beraber, şuurkârane, mükemmel vazifeleri görmesiyle”</span> <span class="ref">(Ş:47)</span> Aynı ifade Lem'alar'da da geçer <span class="ref">(L:361)</span>.</p></div>
+<div class="yer"><div class="bas">Yirmidokuzuncu Söz</div>
+<p>Toprağın ötekilerden kesif olduğu halde onların üstüne çıkması: <span class="rn">“nasıl toprak suya, havaya, ziyaya nisbeten kesafetli, karanlıklıdır; fakat masnuat-ı İlahiyenin bütün enva'ına menşe' ve medar olduğundan bütün anasır-ı sairenin manen fevkine çıktığı gibi”</span> <span class="ref">(S:498)</span></p></div>
+
+<h2>7. Üç unsurun birbirini takip ettiği yerler</h2>
+<div class="yer"><div class="bas"><span class="u s">su</span> <span class="u h">hava</span> <span class="u n">nur</span> Onuncu Nota: marifetin üç çeşidi</div>
+<p><span class="rn">“Bir kısmı: Su gibidir; görünür, hissedilir, lâkin parmaklarla tutulmaz.”</span> <span class="ref">(L:128)</span> <span class="rn">“İkinci kısım: Hava gibidir; hissedilir, fakat ne görünür, ne de tutulur.”</span> <span class="ref">(L:128)</span> <span class="rn">“Üçüncü kısım ise: Nur gibidir; görünür, fakat ne hissedilir, ne de tutulur.”</span> <span class="ref">(L:128)</span></p></div>
+<div class="yer"><div class="bas"><span class="u s">su</span> <span class="u h">hava</span> <span class="u t">toprak</span> Yirmibeşinci Söz: dağlar</div>
+<p><span class="rn">“şerait-i hayat olan su, hava ve topraktır. Su ve hava ve toprağın direği ve kazığı, dağlardır.”</span> <span class="ref">(S:392)</span></p></div>
+<div class="yer"><div class="bas"><span class="u s">su</span> <span class="u h">hava</span> <span class="u n">ziya</span> Mesnevi-i Nuriye: iman yolu</div>
+<p><span class="rn">“İman yolu ise, suda, havada, ziyada yürümek ve yüzmek gibi pek kolay ve zahmetsizdir.”</span> <span class="ref">(Ms:78)</span></p></div>
+<div class="yer"><div class="bas"><span class="u s">su</span> <span class="u h">hava</span> <span class="u n">nur</span> Emirdağ Lâhikası: hizmet</div>
+<p><span class="rn">“o çekirdeğin etrafında su, hava, nur gibi o manevî ağaca hizmet etmek için”</span> <span class="ref">(Em:76)</span></p></div>
+<div class="yer"><div class="bas"><span class="u h">hava</span> <span class="u n">ateş</span> <span class="u s">su</span> Mektubat: tevhid</div>
+<p><span class="rn">“zemin yüzündeki zîhayatların hizmetçileri olan hava, ateş, su birdir”</span> <span class="ref">(M:231)</span></p></div>
+
+<h2>Nazmın hülasası</h2>
+<p>Dört unsur Külliyat'ta tek bir sırayla gelmez; her yerde konunun istediği sırayla gelir. Fakat her yerde aynı hakikati gösterirler: Şuursuz, camid ve basit oldukları halde, şuurkârane ve hikmetli vazifeler görürler; esbaba verilince her zerrelerinde muhaller doğar, Vâhid-i Ehad'e verilince bütün iş bir zerrenin işi kadar kolay olur. Toprakta saklanabilen tabiat fikri havada saklanamaz; nurda ise esbab hiç perde olamaz. Teşehhüdde dördü birden, hayat hediyelerini, mübarekâtı, salavatı ve tayyibâtı Cenab-ı Hakk'a takdim eden dört küllî dil olur.</p>
+
+<p class="not">Risale-i Nur iktibasları kırmızı italik ve sayfa atfıyladır; hepsi Envar neşrinden harfiyen alınmıştır. S: Sözler, M: Mektubat, L: Lem'alar, Ş: Şualar, Ms: Mesnevi-i Nuriye, E: Emirdağ Lâhikası I, Em: Emirdağ Lâhikası II. "Bir okumaya göre" ile başlayan satırlar metnin tasrihi değil, nazım için yapılmış bir okumadır.</p>
+</div>
+</body></html>

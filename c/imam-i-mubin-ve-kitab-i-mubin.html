@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="tr"><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>İmam-ı Mübin ve Kitab-ı Mübin</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+/* Düzen: üstte başlık ve iki âyet; ortada üç boyutlu sahne + sağda seçili kanunun paneli; altta kanunlar, işleyiş, kavramlar, notlar, karıştırılanlar.
+   Renk: lacivert gece (gayb), altın (Levh-i Mahfuz), mavi (İmam-ı Mübin), zümrüt (Kitab-ı Mübin), gümüş (Levh-i Mahv-İsbat), parşömen (iktibas). */
+:root{
+  --gece:#0a1129; --gece2:#111a3d; --gece3:#18234f; --cizgi:rgba(232,196,106,.26);
+  --altin:#e8c46a; --altin2:#f7e2a8; --imam:#7f9cff; --kitab:#43c79a; --mahv:#cfd7ea; --sehadet:#8fbf6a;
+  --inci:#f2ecdf; --sis:#a8b2d2; --parsomen:#f2e7c9; --murekkep:#211810; --murekkep2:#5c4b34; --lal:#a3212c;
+  --disp:"Bodoni Moda","Didot",Georgia,serif; --body:"EB Garamond",Garamond,Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; --ar:"Amiri","Traditional Arabic",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--gece);color:var(--inci);font:18.5px/1.6 var(--body);
+  background-image:radial-gradient(1100px 650px at 50% -12%,rgba(232,196,106,.13),transparent 60%),radial-gradient(800px 600px at -10% 40%,rgba(127,156,255,.10),transparent 60%),radial-gradient(800px 600px at 110% 40%,rgba(67,199,154,.08),transparent 60%);background-attachment:fixed}
+.ic{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--altin2)}
+:focus-visible{outline:2px solid var(--altin2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.kas{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--altin);margin:0}
+.rn{font-style:italic;color:var(--lal)}
+.arb{font-family:var(--ar);font-style:normal;font-size:1.25em;line-height:1.9;color:var(--lal);direction:rtl;unicode-bidi:isolate;display:block;text-align:right}
+.ref{font:500 12px var(--mono);color:var(--lal);background:rgba(163,33,44,.09);padding:1px 7px;border-radius:5px;text-decoration:none;white-space:nowrap;font-style:normal}
+a.ref:hover{background:rgba(163,33,44,.2)}
+.parsomen{background:var(--parsomen);color:var(--murekkep);border-radius:14px;padding:12px 15px}
+.parsomen p{margin:0}
+.parsomen p+p{margin-top:8px}
+.meal{font-size:15.5px;color:var(--murekkep2);margin-top:4px!important}
+
+/* başlık */
+header{padding-block:44px 18px}
+header h1{font-family:var(--disp);font-weight:700;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.01em;margin:10px 0 12px;padding-bottom:.08em}
+header h1 .i{color:var(--imam)} header h1 .k{color:var(--kitab)} header h1 .ve{font-style:italic;font-weight:500;color:var(--altin);font-size:.7em}
+.lead{font-size:20.5px;max-width:70ch;color:#e4dfd2;margin:0 0 18px}
+.ayetler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+/* sahne */
+.sahneKap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:22px}
+.arac{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cip{all:unset;cursor:pointer;font:500 13px var(--mono);padding:7px 13px;border-radius:999px;border:1px solid var(--cizgi);color:var(--sis)}
+.cip[aria-pressed="true"]{background:var(--altin);color:var(--gece);border-color:var(--altin)}
+.cip:hover{border-color:var(--altin)}
+.cip:focus-visible{outline:2px solid var(--altin2);outline-offset:2px}
+.cip.oyna{border-color:var(--kitab);color:var(--kitab)}
+.cip.oyna[aria-pressed="true"]{background:var(--kitab);color:var(--gece)}
+.sahne{position:relative;width:100%;aspect-ratio:4/3;border:1px solid rgba(232,196,106,.38);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#1b2a66 0%,#0b1233 42%,#04060f 82%);touch-action:none;box-shadow:0 0 0 6px rgba(232,196,106,.05),0 40px 90px -50px rgba(127,156,255,.55),0 30px 80px -55px rgba(67,199,154,.5)}
+.sahne::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(3,5,14,.62) 100%);box-shadow:inset 0 0 0 1px rgba(247,226,168,.10)}
+.sahne canvas{display:block;width:100%;height:100%;cursor:grab}
+.sahne canvas:active{cursor:grabbing}
+.etk{position:absolute;left:0;top:0;z-index:2;pointer-events:none;white-space:nowrap;font:600 15.5px/1.25 var(--body);padding:2px 11px 3px;border-radius:999px;background:rgba(5,8,22,.78);border:1px solid currentColor;box-shadow:0 0 18px -6px currentColor;transition:opacity .35s;will-change:transform}
+.etk small{font:500 10.5px var(--mono);color:var(--sis);margin-left:7px;letter-spacing:.04em}
+.etk.ak{font:500 italic 14px/1.2 var(--body);padding:1px 9px 2px;border-style:dashed;background:rgba(5,8,22,.62);box-shadow:none}
+.ipucu{position:absolute;right:14px;bottom:12px;z-index:3;font:500 11px var(--mono);color:var(--sis);background:rgba(5,8,22,.7);padding:4px 9px;border-radius:8px;pointer-events:none;transition:opacity .6s}
+.altyazi{position:absolute;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);font:600 16.5px/1.3 var(--body);background:rgba(5,8,22,.86);border:1px solid var(--kitab);border-radius:14px;padding:7px 16px 9px;color:var(--inci);text-align:center;overflow:hidden;pointer-events:none}
+.altyazi b{font:500 11.5px var(--mono);color:var(--kitab);letter-spacing:.08em;margin-right:8px}
+.altyazi i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--kitab);transform-origin:0 50%;transform:scaleX(0)}
+.altyazi.akar i{animation:sure 7s linear forwards}
+@keyframes sure{to{transform:scaleX(1)}}
+.altyazi[hidden]{display:none}
+.hata{position:absolute;left:12px;right:12px;bottom:10px;z-index:3;font-size:14.5px;text-align:center;color:var(--sis);background:rgba(5,8,22,.7);border-radius:10px;padding:5px 10px}
+.iki{position:absolute;left:0;top:0;width:100%;height:calc(100% - 38px);display:block}
+.iki [data-k]{transition:opacity .35s}
+.iki text{font:600 19px var(--body);text-anchor:middle}
+.iki text.k{font:italic 500 16px var(--body)}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px;align-items:center}
+.lj{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:500 14.5px/1.2 var(--body);color:var(--inci);padding:5px 11px 6px 9px;border-radius:999px;border:1px solid rgba(168,178,210,.22);background:rgba(17,26,61,.55)}
+.lj:hover{border-color:var(--r)}
+.lj[aria-pressed="true"]{border-color:var(--r);background:rgba(17,26,61,.95);box-shadow:0 0 16px -6px var(--r)}
+.lj:focus-visible{outline:2px solid var(--altin2);outline-offset:2px}
+.lj::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--r);box-shadow:0 0 10px var(--r);flex:none}
+.lj.ak{font-style:italic;color:var(--sis)}
+.lj.ak::before{width:18px;height:0;border-radius:0;background:none;border-top:2px dotted var(--r);box-shadow:none}
+.lejant .ay{width:1px;height:18px;background:var(--cizgi);margin:0 2px}
+.kiyas{margin-top:10px}
+.panel{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+.panel h2{font-family:var(--disp);font-size:30px;line-height:1.1;color:var(--altin2)}
+.panel .alt{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sis)}
+.panel .hukum{font-size:19px;margin:0;color:#ebe5d8}
+.not{border:1px solid var(--cizgi);border-radius:12px;padding:10px 13px;font-size:16.5px;background:rgba(17,26,61,.6)}
+.not b{display:block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--altin);margin-bottom:3px}
+
+/* bölümler */
+section{padding-block:56px 10px}
+.bas{max-width:880px;margin-bottom:22px}
+.bas h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,4.8vw,60px);line-height:1}
+.bas h2 em{color:var(--altin);font-weight:500}
+.bas::before{content:"";display:block;width:74px;height:9px;margin-bottom:16px;background:linear-gradient(90deg,var(--altin),transparent) 0 50%/100% 1px no-repeat,radial-gradient(circle at 4.5px 50%,var(--altin) 0 3.5px,transparent 4px)}
+.bas p{color:var(--sis);font-size:19px;margin:8px 0 0;max-width:68ch}
+.kanunlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.kn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--cizgi);background:linear-gradient(165deg,#16214e,var(--gece2) 55%,#0e1636);min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.kn::after{content:attr(data-no);position:absolute;right:10px;top:-14px;font:italic 500 92px/1 var(--disp);color:rgba(232,196,106,.09);pointer-events:none}
+.kn:hover,.kn[aria-current="true"]{border-color:var(--altin);box-shadow:0 18px 40px -26px rgba(232,196,106,.7);transform:translateY(-2px)}
+.kn[aria-current="true"]{background:linear-gradient(165deg,#22306a,#151f4a 55%,#0e1636)}
+.kn .nk{display:flex;gap:5px;margin-top:auto;padding-top:6px}
+.kn .nk i{width:9px;height:9px;border-radius:50%;background:var(--r);box-shadow:0 0 8px var(--r)}
+.kn:focus-visible{outline:2px solid var(--altin2);outline-offset:2px}
+.kn .no{font:500 11px var(--mono);color:var(--altin);letter-spacing:.1em}
+.kn b{font-family:var(--disp);font-size:24px;line-height:1.1}
+.kn span.a{color:var(--sis);font-size:16px}
+.adimlar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:a}
+.ad{all:unset;box-sizing:border-box;cursor:pointer;padding:14px;border-radius:14px;border:1px solid var(--cizgi);background:var(--gece2);display:flex;flex-direction:column;gap:6px;min-width:0}
+.ad:hover,.ad[aria-current="true"]{border-color:var(--kitab)}
+.ad:focus-visible{outline:2px solid var(--altin2);outline-offset:2px}
+.ad i{font:500 11px var(--mono);color:var(--kitab);font-style:normal}
+.ad b{font-family:var(--disp);font-size:19px;line-height:1.15}
+.ad span{font-size:15px;color:var(--sis)}
+.kavramlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kol{border-radius:16px;padding:14px 16px;background:var(--gece2);border-top:3px solid var(--r);min-width:0}
+.kol h3{font-family:var(--disp);font-size:24px;color:var(--r);margin-bottom:8px}
+.kol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kol li{font-size:16.5px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(168,178,210,.18);padding-bottom:5px}
+.kol li span.r{white-space:nowrap}
+.kol li{align-items:baseline}
+.bas p.kas{color:var(--altin);font-size:12px;margin:0 0 8px}
+.kol li .ref{color:var(--sis);background:rgba(168,178,210,.1);font-size:11px}
+.kol li a.ref:hover{background:rgba(168,178,210,.25);color:var(--inci)}
+.nisan{margin-top:14px;font-size:17px;color:var(--sis);border:1px dashed var(--cizgi);border-radius:12px;padding:10px 14px}
+.notlar{columns:2 360px;column-gap:14px}
+.notlar .not{break-inside:avoid;margin-bottom:12px}
+.dikkat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dk{border-radius:16px;padding:14px 16px;background:rgba(163,33,44,.12);border:1px solid rgba(224,100,74,.35);display:flex;flex-direction:column;gap:8px}
+.dk b{font-family:var(--disp);font-size:21px;color:#f3b4a6}
+.dk p{margin:0;font-size:16.5px}
+footer{padding-block:40px 70px;margin-top:40px;border-top:1px solid var(--cizgi);color:var(--sis);font-size:15.5px}
+footer p{margin:0 0 6px;max-width:95ch}
+@media (max-width:1050px){.sahneKap{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}.adimlar{grid-template-columns:repeat(3,minmax(0,1fr))}.kavramlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ayetler,.kavramlar{grid-template-columns:minmax(0,1fr)}.adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}.sahne{aspect-ratio:5/6;border-radius:18px}.etk{font-size:13px;padding:1px 8px 2px}.etk small{display:none}.etk.ak{font-size:12.5px}.altyazi{font-size:14.5px}.ipucu{display:none}body{font-size:17.5px}.lj{font-size:13.5px;padding:4px 9px 5px 8px}.iki text{font-size:22px}}
+:root{--gece:#06222a;--gece2:#0b3a46;--gece3:#0f4956;--cizgi:#17505e;--altin:#ffd27a;--altin2:#ffd9a0;--imam:#a9c6ff;--kitab:#8ff0c4;--mahv:#eaf4f5;--sehadet:#b5e39a;--inci:#eaf4f5;--sis:#a9c9cf;--parsomen:#0b3a46;--murekkep:#eaf4f5;--murekkep2:#a9c9cf;--lal:#F5DC8A;--disp:"Alegreya Sans",sans-serif;--body:Alegreya,Georgia,serif;--mono:"Alegreya Sans",sans-serif;--pay:434px}
+body{background:#06222a;background-image:none;font:400 19px/1.58 Alegreya,Georgia,serif;margin:0}
+button{font-family:"Alegreya Sans",sans-serif}
+.kas,.bas p.kas{font-size:17px;letter-spacing:0;text-transform:none;color:var(--sis)}
+.ref,.kol li .ref{font:500 15px/1.3 "Alegreya Sans",sans-serif;color:var(--sis);background:none;padding:0;text-decoration:underline;text-decoration-color:#3f7c8a;text-underline-offset:3px}a.ref:hover,.kol li a.ref:hover{background:none;color:var(--inci)}
+/* sahne: tam ekran, kart sağda */
+.sahneKap{display:block;position:relative;margin:0;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:radial-gradient(120% 90% at 42% 45%,#14606f 0,#0b3f4c 38%,#06222a 100%)}
+.sahne{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;border:0;border-radius:0;background:none;box-shadow:none;touch-action:pan-y}.sahne::after{display:none}.sahne canvas{position:absolute;inset:0;touch-action:pan-y!important}
+.sbas{position:absolute;left:24px;top:18px;z-index:4;pointer-events:none;max-width:min(560px,44%)}.sbas h1{font:800 clamp(27px,3.3vw,44px)/1.05 "Alegreya Sans",sans-serif;margin:0;letter-spacing:0;padding:0}.sbas .i,.sbas .k,.sbas .ve{color:var(--inci)!important;font-style:normal!important;font-weight:800!important;font-size:1em!important}.sbas p{font:500 17px/1.35 "Alegreya Sans",sans-serif;color:var(--sis);margin:6px 0 0;max-width:25ch}.sbas p b{color:#ff7a55}
+.arac{position:absolute;left:0;right:var(--pay);bottom:16px;z-index:4;justify-content:center;margin:0;padding:0 12px;pointer-events:none}.arac>*,.arac span button{pointer-events:auto}.arac .kas{display:none}
+.cip,.cip.oyna{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;border:0;border-radius:22px;padding:0 17px;background:#0a2f39;color:var(--inci);font:700 17px/1 "Alegreya Sans",sans-serif;box-shadow:0 6px 18px #0216}.cip:hover{background:#12505f}.cip[aria-pressed="true"],.cip.oyna[aria-pressed="true"]{background:var(--inci);color:#0a2f39}
+.panel{position:absolute;right:24px;top:24px;z-index:5;width:400px;max-height:calc(100% - 48px);background:#072a34f5;border-radius:20px;padding:22px 24px 20px;box-shadow:0 24px 60px #0008;gap:10px;box-sizing:border-box}
+.panel h2{font-size:29px;font-weight:800;color:var(--inci)}.panel .alt{font-size:17px!important;letter-spacing:0;text-transform:none;margin:0}.panel .hukum{font-size:18.5px;line-height:1.5;color:var(--inci)}.panel .parsomen{background:none;padding:0}.panel .rn{font-size:18px}.not{border:0;background:#0f4956;font-size:17px}.not b{font:700 16px/1.3 "Alegreya Sans",sans-serif;letter-spacing:0;text-transform:none;color:var(--altin2)}
+.etk{font:800 20px/1.1 "Alegreya Sans",sans-serif;background:none;border:0;box-shadow:none;padding:0 4px;text-align:center;text-shadow:0 1px 8px #04202a,0 0 3px #04202a}.etk small{display:block;font:500 16px/1.2 "Alegreya Sans",sans-serif;color:#cfe6ea;margin:1px 0 0;letter-spacing:0}.etk.ak{font:italic 700 17px/1.1 "Alegreya Sans",sans-serif;background:none;border:0;padding:0 3px}
+.ipucu{right:auto;left:24px;bottom:78px;font-size:15px;background:#072a34cc}.altyazi{left:calc((100% - var(--pay))/2);bottom:76px;max-width:calc(100% - var(--pay) - 28px);box-sizing:border-box;font:700 18px/1.3 "Alegreya Sans",sans-serif;background:#072a34f2;border:0;border-radius:16px}.altyazi b{font:700 16px "Alegreya Sans",sans-serif;letter-spacing:0}
+.lejant{margin:22px 0 0}.lj{box-sizing:border-box;min-height:40px;border:0;background:#0b3a46;font:700 16px/1.2 "Alegreya Sans",sans-serif;padding:0 15px}.lj:hover{background:#12505f}.lj[aria-pressed="true"]{background:var(--inci);color:#0a2f39;box-shadow:none}.lj::before{box-shadow:none}.lj.ak{font-style:normal;color:var(--inci)}.lj.ak[aria-pressed="true"]{color:#0a2f39}
+.giris{padding-top:34px}.giris>.kas{margin:26px 0 4px}.giris .lead{color:var(--inci);font-size:20px;max-width:74ch}.parsomen{border-radius:16px}.arb{font-size:1.4em}
+.bas h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1.1}.bas h2 em{font-style:normal;font-weight:800;color:var(--altin2)}.bas::before{display:none}
+.kn,.kn[aria-current="true"],.ad,.kol,.dk{border:0;background:#0b3a46;box-shadow:none}.kn:hover,.ad:hover{background:#0f4956;transform:none;box-shadow:none}.kn[aria-current="true"],.ad[aria-current="true"]{background:#16616f;transform:none;box-shadow:none}.kn::after{display:none}.kn .no,.ad i{font:700 16px "Alegreya Sans",sans-serif;letter-spacing:0;color:var(--altin2)}.kn .nk i{box-shadow:none}.kn b,.kol h3{font-size:23px}.kn span.a,.ad span{font-size:17px}.ad b,.dk b{font-size:21px}.dk b{color:#ffb39c}.dk p,.kol li{font-size:17.5px}.kol li{border-bottom:1px solid #17505e}.nisan{border:0;background:#0b3a46}.meal{font-size:17px}footer{font-size:17px}
+@media (max-width:1050px){:root{--pay:0px}.sahneKap{height:auto;max-height:none;min-height:0;overflow:visible;background:none}.sahneKap>div:first-child{position:relative;display:flex;flex-direction:column}.arac{order:2}.sahne{position:relative;height:82vh;height:82svh;min-height:520px;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#14606f 0,#0b3f4c 38%,#06222a 100%)}.sbas{max-width:none;right:16px;left:16px;top:14px}.sbas p{font-size:15.5px;max-width:none}.arac{position:static;padding:12px 8px 0;gap:7px}.cip,.cip.oyna{padding:0 14px;font-size:16px;min-height:42px}.panel{position:static;width:auto;max-height:none;margin:14px 12px 0;padding:18px}.altyazi{bottom:12px;max-width:calc(100% - 20px);font-size:16px}.ipucu{display:none}.etk{font-size:17px}.etk small{display:block;font-size:14px}.etk.ak{font-size:15px}}
+@media (max-width:640px){.etk{font-size:16px;padding:0 3px}.etk small{display:none}.etk.ak{font-size:14px}}
+.sbas p{transition:opacity .4s}.od .sbas p{opacity:0}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Alegreya+Sans:ital,wght@0,500;0,700;0,800;1,700&family=Amiri:wght@400;700&display=swap"></head><body>
+
+<main lang="tr">
+
+  <div class="sahneKap">
+    <div><div class="sbas" lang="tr"><h1><span class="i">İmam-ı Mübin</span> <span class="ve">ve</span> <span class="k">Kitab-ı Mübin</span></h1><p>Üstte sabit levha, iki yanında <b>iki defter</b>, ortada zamanın sahifesi, altta âlem-i şehadet.</p></div>
+      <div class="arac" role="group" aria-label="Sahne">
+        <span class="kas" style="letter-spacing:.12em">Ölçek</span><span id="olcekler" style="display:contents"></span>
+        <button type="button" class="cip oyna" id="oyna" aria-pressed="false">▶ İşleyişi oynat</button>
+        <button type="button" class="cip" id="genel">Genel görünüm</button>
+      </div>
+      <div class="sahne" id="sahne" aria-label="Üç boyutlu sistem şeması; sürükleyerek çevirin"><div class="altyazi" id="altyazi" hidden></div><div class="ipucu" id="ipucu">sürükleyerek çevirin</div></div>
+      
+      
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+<div class="ic giris"><div class="lejant" id="lejant" role="group" aria-label="Sahne anahtarı: bir ada dokununca sahnede o yer parlar"></div><div class="parsomen kiyas" id="kiyas"></div>
+  <p class="kas">Kader ve kudret defterleri · üç boyutlu sistem</p>
+  
+  <p class="lead">Risale-i Nur'da bu iki ıstılahın geçtiği bütün metinlerden ve kullanıcının çalışma notlarından çıkarılan kanunlar, aynı kanunla işleyen kavramlar ve icadın işleyişi. Sahnede her şey yerinde: en üstte sabit Levh-i Mahfuz, iki yanında iki defter, ortada zamanın sahifesi, en altta âlem-i şehadet.</p>
+  <div class="ayetler" id="ayetler"></div>
+</div>
+<section id="kanunlar"><div class="ic">
+  <div class="bas"><p class="kas">I · Kanuniyetler</p><h2>Metinden çıkan <em>on iki kanun</em></h2><p>Her kanun Risale-i Nur'dan iktibaslara dayanıyor; kanunun cümlesi derleyenindir. Bir kanuna dokunun: sahnede ilgili yerler parlar, panelde delilleri açılır.</p></div>
+  <div class="kanunlar" id="kanunListe"></div>
+</div></section>
+
+<section id="isleyis"><div class="ic">
+  <div class="bas"><p class="kas">II · İşleyiş</p><h2>Bir şey <em>nasıl</em> vücuda gelir?</h2><p>Otuzuncu Söz'ün tarifi ve kullanıcının Onuncu Mektub notundaki sıra: programdan vücuda, vücuddan yeni programa. Sahnedeki "İşleyişi oynat" bu altı adımı sırayla gösterir: çekirdek programdan haber verir, kudret zamanın sahifesinde yazar, ağaç büyür, meyve yeni çekirdeği taşır.</p></div>
+  <div class="adimlar" id="adimListe"></div>
+</div></section>
+
+<section id="kavramlar"><div class="ic">
+  <div class="bas"><p class="kas">III · Kavramlar</p><h2>Aynı kanunla <em>işleyen</em> kavramlar</h2><p>Metinde iki defterden birine, zamanın sahifesine ya da Levh-i Mahfuz'a bağlanan kavramlar. Kaynak sayfası her satırda.</p></div>
+  <div class="kavramlar" id="kavramKap"></div>
+  <p class="nisan" id="nisan"></p>
+</div></section>
+
+<section id="notlar"><div class="ic">
+  <div class="bas"><p class="kas">IV · Kullanıcının notları</p><h2>Çalışma <em>notlarından</em></h2><p>51 nottan sistemin kurulmasında kullanılanlar, aynen.</p></div>
+  <div class="notlar" id="notKap"></div>
+</div></section>
+
+<section id="dikkat"><div class="ic">
+  <div class="bas"><p class="kas">V · Dikkat</p><h2>Sık <em>karıştırılanlar</em></h2></div>
+  <div class="dikkat" id="dikkatKap"></div>
+</div></section>
+</main>
+
+<footer lang="tr"><div class="ic">
+  <p>Kaynak: Envar neşri. Bütün Külliyat'ta İmam-ı Mübin ve Kitab-ı Mübin'in geçtiği 63 paragraf, kardeş kavramların (Levh-i Mahfuz, Levh-i Mahv-İsbat, evamir-i tekviniye, kuvve-i hâfıza, fihriste ve program) geçişleri, 51 çalışma notu ve Lügat'in ilgili yedi maddesi incelendi. İmam-ı Mübin ve Kitab-ı Mübin kısa ifade ile beyan edilemez (L:300); buradaki kanun cümleleri, şema ve eşleştirmeler derleyenin okumasıdır, hüküm Risale-i Nur metninindir. Bütün iktibaslar Envar metninde kelimesi kelimesine doğrulandı; Arapça ibareler doğrudan metinden alındı, mealleri derleyenindir. Sayfa numarasına dokununca Orijinal Metin'de o sayfa açılır. 13.11.2026; Kanun 12 (kelâm, hava ve ruh) 17.11.2026'da eklendi.</p>
+</div></footer>
+
+<script src="k/three-r128.min.js"></script>
+<script src="k/OrbitControls-0.128.js"></script>
+<script>
+(function(){
+"use strict";
+var D={"q": {"imam_tarif": {"r": "S:548", "t": "\"İmam-ı Mübin\", ilim ve emr-i İlahînin bir nev'ine bir ünvandır ki, âlem-i şehadetten ziyade âlem-i gayba bakıyor. Yani zaman-ı halden ziyade mazi ve müstakbele nazar eder. Yani, herşey'in vücud-u zahirîsinden ziyade aslına, nesline ve köklerine ve tohumlarına bakar. Kader-i İlahînin bir defteridir."}, "kitab_tarif": {"r": "S:548", "t": "Amma \"Kitab-ı Mübin\" ise, âlem-i gaybdan ziyade, âlem-i şehadete bakar. Yani, mazi ve müstakbelden ziyade, zaman-ı hazıra nazar eder ve ilim ve emirden ziyade, kudret ve irade-i İlahiyenin bir ünvanı, bir defteri, bir kitabıdır. \"İmam-ı Mübin\" kader defteri ise, \"Kitab-ı Mübin\" kudret defteridir."}, "cekirdek": {"r": "S:548", "t": "Meselâ: Bir çekirdek bütün ağacın teşkilâtını tanzim edecek olan proğramları ve fihristeleri ve o fihriste ve proğramları tayin eden o evamir-i tekviniyenin küçücük bir mücessemi hükmünde denilebilir."}, "secere": {"r": "S:548", "t": "Elhasıl \"İmam-ı Mübin\", mazi ve müstakbelin ve âlem-i gaybın etrafında dal-budak salan şecere-i hilkatın bir proğramı, bir fihristesi hükmündedir."}, "zerrat": {"r": "S:548", "t": "O desatirin imlâsı ile ve hükmü ile zerrat, vücud-u eşyadaki hidematına ve harekâtına sevkedilir."}, "giydir": {"r": "S:548", "t": "Demek o kudret ve iradenin küllî ve umumî bir mecmua-i kavanini, bir defter-i ekberi vardır ki; herbir şey'in hususî vücudları ve mahsus suretleri ona göre biçilir, dikilir, giydirilir."}, "imla": {"r": "S:548", "t": "İşte \"İmam-ı Mübin\"in imlâsı ile, yani kaderin hükmüyle ve düsturu ile kudret-i İlahiye, icad-ı eşyada herbiri birer âyet olan silsile-i mevcudatı, \"Levh-i Mahv-İsbat\" denilen zamanın sahife-i misaliyesinde yazıyor, icadediyor, zerratı tahrik ediyor."}, "gecis": {"r": "S:548", "t": "mevcudat âlem-i gaybdan âlem-i şehadete ve ilimden kudrete geçmelerinde bir ihtizazdır, bir harekâttır."}, "mahv": {"r": "S:548", "t": "\"Levh-i Mahv-İsbat\" ise, sabit ve daim olan Levh-i Mahfuz-u A'zam'ın daire-i mümkinatta, yani mevt ve hayata, vücud ve fenaya daima mazhar olan eşyada mütebeddil bir defteri ve yazar bozar bir tahtasıdır ki, hakikat-ı zaman odur."}, "zaman": {"r": "S:548", "t": "zaman dediğimiz, kâinatta cereyan eden bir nehr-i azîmin hakikatı dahi \"Levh-i Mahv-İsbat\"taki kitabet-i kudretin sahifesi ve mürekkebi hükmündedir."}, "harekat": {"r": "S:549", "t": "\"Kitab-ı Mübin\"den istinsah ile ve seyyal zamanın hakikatı ve sahife-i misaliyesi olan \"Levh-i Mahv-İsbat\"ta kelimat-ı kudreti yazmak ve çizmekten gelen harekâttır ve manidar ihtizazattır."}, "iki_kader": {"r": "S:469", "t": "Evet bir çekirdekte, hem bedihî olarak, irade ve evamir-i tekviniyenin ünvanı olan \"Kitab-ı Mübin\"den haber veren ve işaret eden, hem nazarî olarak emir ve ilm-i İlahînin bir ünvanı olan \"İmam-ı Mübin\"den haber veren ve remzeden iki kader tecellisi var"}, "bedihi": {"r": "S:469", "t": "Bedihî kader ise, o çekirdeğin tazammun ettiği ağacın, maddî keyfiyat ve vaziyetleri ve heyetleridir ki, sonra göz ile görünecek."}, "once": {"r": "S:469", "t": "Zira herbir tohum ve çekirdekler, \"Kâf-Nun\" tezgâhından çıkan birer latif sandukçadır ki, kaderle tersim edilen bir fihristecik, ona tevdi edilmiştir"}, "sonra": {"r": "S:470", "t": "Evet herbir meyve, bütün ağacın mukadderat-ı hayatı onun kalbi hükmünde olan çekirdeğinde yazılıyor."}, "sened": {"r": "S:470", "t": "güya hardal küçüklüğünde bu kuvvecikte dest-i kudret, kalem-i kaderiyle insanın sahife-i a'malinden küçük bir sened istinsah ederek, insanın eline verip, dimağının cebine koymuş."}, "divan": {"r": "S:470", "t": "\"Kitab-ı Mübin\" denilen irade ve evamir-i tekviniyenin defterini ve \"İmam-ı Mübin\" denilen ilm-i İlahînin bir divanı olan Levh-i Mahfuz'u gösterir."}, "masdar": {"r": "S:470", "t": "Kudret masdardır, kader mistardır. Kudret o maânî kitabını, o mistar üstünde yazar."}, "muhendis": {"r": "Ms:34", "t": "Binaenaleyh her şeyin suret-i maddiyesinde kudret-i Rabbanî ustadır, kader mühendistir. Suret-i maneviyesinde ise, kader mistardır, yani, teşekkülâtın çizgilerini çizer, kudret masdardır, yani o çizgiler üstünde yapılan teşekkülât, kudretten sudûr eder."}, "kanun": {"r": "Ms:59", "t": "Hem kanunlar ve nevamis denilen şeyler, ancak ilim ile irade ve emrin enva'a olan tecellilerinin isimleridir. Evet kanun emirdendir, namus iradedendir."}, "tabiat": {"r": "S:164", "t": "Kader kaleminin sahifesi olan Levh-i Mahfuz'un yalnız bir cilve-i aksi olarak, fihriste-i san'at-ı Rabbaniye olup, ehl-i gafletin lisanında tabiat denilen bu kitabet-i fıtriyeyi, bu nakş-ı san'atı, bu münfail mistar-ı hikmeti, tabiat-ı müessire diyerek masdar ve fâil telakki etmesidir."}, "tabiat2": {"r": "S:548", "t": "Kudret-i Fâtıra'nın o Levh-i Mahfuzunu ve hikmet ve irade-i Rabbaniyenin o basîrane kitabının eşyadaki cilvesini, aksini, misalini hissetmişler. Hâşâ, \"Tabiat\" namıyla tesmiye etmişler, körletmişler."}, "tezkere": {"r": "L:126", "t": "Evet Cevvad-ı Mutlak (Celle Celaluhu), her ferd-i zîhayatın eline lezzet midadıyla ve ihtiyaç mürekkebiyle yazılmış bir tezkereyi vermiş. Onunla evamir-i tekviniyenin proğramını ve hizmetlerinin fihristesini tevdi' etmiştir."}, "icmal": {"r": "L:126", "t": "Evet Fâtır-ı Hakîm, Kitab-ı Mübin'in düsturlarını gayet güzel bir surette ve muhtasar bir tarzda ve has bir lezzette ve mahsus bir ihtiyaçta icmal edip derceder. Herşey öyle has bir lezzet ve mahsus bir ihtiyaç ile amel etse, o Kitab-ı Mübin'in düsturlarını bilmeyerek imtisal eder."}, "mistar_kainat": {"r": "L:137", "t": "Kitab-ı Mübin'in mistarı üstünde yazılan şu kâinat kitabının sahifelerine baksan"}, "beka": {"r": "M:295", "t": "Hem o mevcud, bütün müddet-i hayatında geçirdiği etvar ve ahvali, ilm-i ezelînin ünvanları olan İmam-ı Mübin, Kitab-ı Mübin, Levh-i Mahfuz gibi vücud-u ilmî dairelerinde vücud-u haricîsini temsil eden mufassal bir vücud dahi bırakıp öyle giderler. Demek her fâni; bir vücudu terkeder, binler bâki vücudları kazanır, kazandırır."}, "surilmi": {"r": "S:462", "t": "Manalarını zîşuurun zihinlerinde ve suretlerini kuvve-i hâfızalarında ve elvah-ı misaliyede ve âlem-i gaybın defterlerinde daire-i vücudda bırakıp, sonra âlem-i şehadeti terkeder, âlem-i gayba çekilir. Demek surî bir vücudu bırakır, manevî ve gaybî ve ilmî çok vücudları kazanır."}, "hafiza": {"r": "L:83", "t": "Bu küçük insan, o büyük insanın bir fihristesi ve hülâsasıdır. İnsanda bulunan nümunelerin büyük asılları, insan-ı ekberde bizzarure bulunacaktır. Meselâ: Nasılki insanda kuvve-i hâfızanın vücudu, âlemde Levh-i Mahfuz'un vücuduna kat'î delildir."}, "kucuk_levh": {"r": "S:53", "t": "birer küçük Levh-i Mahfuz manasında"}, "amal": {"r": "Ms:187", "t": "Arının dimağını, mikrobun gözünü tanzim eden zât, senin ef'al ve a'malini mühmel, başıboş, hesabsız, kitabsız bırakmayarak \"İmam-ı Mübin\"de yazar. Ona göre muhaseben olacaktır."}, "muallak": {"r": "L:104", "t": "Fakat o hâdise, ecel-i muallak gibi Levh-i Ezelî'nin bir nevi defteri hükmünde olan Levh-i Mahv-İsbat'ta mukadder olarak yazılmıştır."}, "derece": {"r": "S:252", "t": "Bir kavle göre Kitab-ı Mübin, Kur'andan ibarettir. Yaş ve kuru, herşey içinde bulunduğunu, şu âyet-i kerime beyan ediyor. Öyle mi? Evet, herşey içinde bulunur. Fakat herkes herşeyi içinde göremez. Zira muhtelif derecelerde bulunur. Bazan çekirdekleri, bazan nüveleri, bazan icmalleri, bazan düsturları, bazan alâmetleri;"}, "nusha": {"r": "M:233", "t": "Ve o kitab-ı hikmet, o derece hakikatla bağlı ve hakikattan meded alıyor ki, büyük Kitab-ı Mübin'in bir nüshası olan Kur'an-ı Hakîm şeklinde ilân edildi."}, "ayetin_ayeti": {"r": "Ş:709", "t": "Resail-in Nur denilen otuzüç aded Söz ve otuzüç aded Mektub ve otuzbir aded Lem'alar, bu zamanda, Kitab-ı Mübin'deki âyetlerin âyetleridir."}, "defterler": {"r": "L:372", "t": "Levh-i Mahfuz'un defterleri olan İmam-ı Mübin ve Kitab-ı Mübin'de bütün mevcudatın bütün sergüzeştlerini kaydedip yazan ve umum çekirdeklerde umum ağaçlarının fihristlerini ve proğramlarını ve zîşuurun başlarında bütün kuvve-i hâfızalarda, sahiblerinin tarihçe-i hayatlarını yanlışsız, muntazaman yazdıran ilminin herşeye ihatasına"}, "nizam_mizan": {"r": "L:125", "t": "Çünki zerre gibi bir camid, arı gibi küçük bir hayvan, Kitab-ı Mübin'in mühim ve ince mes'eleleri olan nizam ve mizanı bilmez."}, "levhalar": {"r": "S:470", "t": "Hem beka için pek çok levhalar var ki, Hafîz-i Alîm fânilerin manalarını onlarda yazıyor."}, "hafiz_ism": {"r": "L:137", "t": "Kur'an-ı Hakîm'in bu hakikatına delil istersen, Kitab-ı Mübin'in mistarı üstünde yazılan şu kâinat kitabının sahifelerine baksan, ism-i Hafîz'in cilve-i a'zamını ve bu âyet-i kerimenin bir hakikat-ı kübrasının naziresini çok cihetlerle görebilirsin."}, "hafiz_tohum": {"r": "L:138", "t": "Herbir tohum, ism-i Hafîz'in cilvesiyle ve ihsanıyla ona pederinin ve aslının malından verdiği irsiyeti; iltibassız, noksansız muhafaza edip gösteriyor. İşte bu hadsiz hârika muhafazayı yapan Zât-ı Hafîz, kıyamet ve haşirde hafîziyetin tecelli-i ekberini göstereceğine kat'î bir işarettir."}, "hayal": {"r": "L:355", "t": "Kâinatta Levh-i Mahfuz'un gayet kat'î bir delil-i vücudu ve bir nümunesi, insandaki kuvve-i hâfızadır ve âlem-i misalin vücuduna kat'î delil ve nümune, kuvve-i hayaliyedir"}, "tefsir": {"r": "S:548", "t": "Ehl-i tefsir, \"ikisi birdir\"; bir kısmı, \"Ayrı ayrıdır\" demişler. Hakikatlarına dair beyanatları muhteliftir. Hülâsa: \"İlm-i İlahî'nin ünvanlarıdır\" demişler. Fakat Kur'anın feyzi ile şöyle kanaatım gelmiş ki:"}, "kisa": {"r": "L:300", "t": "Çünki İmam-ı Mübin, Kitab-ı Mübin kısa ifade ile beyan edilemez."}, "kelam_emir": {"r": "Ms:234", "t": "O kelâm emir veya nehiy olursa, irade ve kudreti tazammun ettiğinden derecesine göre tezauf ediyor."}, "kelam_kuran": {"r": "S:433", "t": "ilim ve kudret ve iradeyi tazammun eden ve hitab-ı ezelî olan elfaz-ı Kur'aniye"}, "emr_tekvini": {"r": "L:125", "t": "Ve dest-i kudret-i İlahîden sudûr eden ve irade ve emir ve ilmi tazammun eden emr-i tekvinî ile zuhur eder."}, "hava_levh": {"r": "S:162", "t": "kalem-i kudret ve kaderin mütebeddil sahifesi ve bir levh-i mahfuzun âlem-i tegayyürde ve mütebeddil şuunatında bir levh-i mahv-isbat namında yazar bozar tahtası hükmündedir."}, "hava_ars": {"r": "S:162", "t": "bütün nebatat ve hayvanata teneffüs ve telkîh gibi hayata lüzumu bulunan levazımatı kemal-i intizam ile yetiştiriyor. Emir ve irade-i İlahiyenin bir arşı olduğunu kat'î bir surette isbat ediyor."}, "dort_ars": {"r": "M:296", "t": "havayı emir ve iradesine bir nevi arş ve nur unsurunu ilim ve hikmetine diğer bir arş ve suyu ihsan ve rahmetine başka bir arş ve toprağı hıfz ve ihyasına bir çeşit arş yapmış."}, "ruh_kanun": {"r": "M:470", "t": "Ruh, bir kanun-u zîvücud-u haricîdir, bir namus-u zîşuurdur. Sabit ve daim fıtrî kanunlar gibi, ruh dahi âlem-i emirden, sıfat-ı iradeden gelmiş, kudret ona vücud-u hissî giydirmiştir."}, "ruh_kardes": {"r": "S:518", "t": "ikisi de âlem-i emirden ve iradeden geldiklerinden masdar itibariyle ruha bir derece muvafık"}}, "ar": {"yasin": {"r": "S:463", "ar": "وَ كُلَّ شَيْءٍ اَحْصَيْنَاهُ فِى اِمَامٍ مُبِينٍ", "meal": "Her şeyi apaçık bir imamda (İmam-ı Mübin'de) saymışızdır. (Yâsîn 36:12)"}, "enam": {"r": "S:252", "ar": "وَلاَ رَطْبٍ وَلاَ يَابِسٍ اِلاَّ فِى كِتَابٍ مُبِينٍ", "meal": "Yaş ve kuru ne varsa apaçık bir kitaptadır (Kitab-ı Mübin'dedir). (En'âm 6:59)"}, "bab": {"r": "L:300", "ar": "وَ هُمَا بَابَانِ مِنَ اْلاِمَامِ الْمُبِينِ وَ الْكِتَابِ الْمُبِينِ وَ هُمَا عُنْوَانَانِ لِعِلْمِ الْعَلِيمِ الْحَكِيمِ وَ اَمْرِهِ وَ قُدْرَةِ الْعَزِيزِ الرَّحِيمِ وَ اِرَادَتِهِ", "meal": "Nizam ile mizan, İmam-ı Mübin ile Kitab-ı Mübin'den iki bâbdır (iki kapı, iki bahis); o ikisi de Alîm-i Hakîm'in ilim ve emrinin, Azîz-i Rahîm'in kudret ve iradesinin iki ünvanıdır. (meal: derleyen)"}, "esma": {"r": "L:301", "ar": "اِنَّ تَجَلِّى اْلاِسْمِ اْلاَوَّلِ وَ اْلآخِرِ فِى الْخَلاَّقِيَّةِ النَّاظِرَيْنِ اِلَى الْمَبْدَاِ وَ الْمُنْتَهَى وَ اْلاَصْلِ وَ النَّسْلِ وَ الْمَاضِى وَ الْمُسْتَقْبَلِ وَ اْلاَمْرِ وَ الْعِلْمِ الْمُشِيرَانِ اِلَى اْلاِمَامِ الْمُبِينِ وَ تَجَلِّى اْلاِسْمِ الظَّاهِرِ وَ الْبَاطِنِ عَلَى اْلاَشْيَاءِ فِى ضِمْنِ الْخَلاَّقِيَّةِ يُشِيرَانِ اِلَى الْكِتَابِ الْمُبِينِ", "meal": "Evvel ve Âhir isimlerinin hallâkiyetteki tecellisi; mebde ve müntehaya, asıl ve nesle, mazi ve müstakbele, emir ve ilme bakarak İmam-ı Mübin'e işaret eder. Zâhir ve Bâtın isimlerinin eşya üzerindeki tecellisi ise Kitab-ı Mübin'e işaret eder. (meal: derleyen)"}, "agac": {"r": "L:301", "ar": "فَكَمَا اَنَّ اَوَّلَهَا تَعْرِفَةٌ عَجِيبَةٌ وَ آخِرَهَا فِهْرِسْتَةٌ خَارِقَةٌ يُشِيرَانِ اِلَى اْلاِمَامِ الْمُبِينِ .. كَذلِكَ اِنَّ ظَاهِرَهَا كَحُلَّةٍ عَجِيبَةِ الصَّنْعَةِ وَ بَاطِنَهَا كَمَاكِينَةٍ فِى غَايَةِ اْلاِنْتِظَامِ تُشِيرَانِ اِلَى الْكِتَابِ الْمُبِينِ", "meal": "Ağacın evveli acib bir tarife, âhiri hârika bir fihristedir; ikisi İmam-ı Mübin'e işaret eder. Zahiri acib san'atlı bir hulle (elbise), bâtını gayet muntazam bir makinedir; ikisi Kitab-ı Mübin'e işaret eder. (meal: derleyen)"}, "hafiza_ar": {"r": "L:301", "ar": "فَكَمَا اَنَّ الْقُوَاتِ الْحَافِظَاتِ فِى اْلاِنْسَانِ تُشِيرُ اِلَى اللَّوْحِ الْمَحْفُوظِ وَ تَدُلُّ عَلَيْهِ كَذلِكَ اَنَّ النُّوَاتَاتِ اْلاَصْلِيَّةَ وَ الثَّمَرَاتِ تُشِيرَانِ فِى كُلِّ شَجَرَةٍ اِلَى اْلاِمَامِ الْمُبِينِ وَالظَّاهِرُ وَ الْبَاطِنُ يَرْمُزَانِ اِلَى الْكِتَابِ الْمُبِينِ", "meal": "İnsandaki hâfıza kuvveleri Levh-i Mahfuz'a işaret edip delalet ettiği gibi, her ağaçta asıl çekirdekler ve meyveler İmam-ı Mübin'e, zahir ve bâtın Kitab-ı Mübin'e remzeder. (meal: derleyen)"}, "kiyas": {"r": "L:301", "ar": "فَقِسْ عَلَى هذِهِ الشَّجَرَةِ الْجُزْئِيَّةِ شَجَرَةَ اْلاَرْضِ بِمَاضِيهَا وَ مُسْتَقْبَلِهَا وَ شَجَرَةَ الْكَائِنَاتِ بِاَوَائِلِهَا وَ آتِيهَا وَ شَجَرَةَ اْلاِنْسَانِ بِاَجْدَادِهَا وَ اَنْسَالِهَا", "meal": "Bu cüz'î ağaca; mazisi ve müstakbeliyle arz ağacını, evvelleri ve gelecekleriyle kâinat ağacını, ecdadı ve nesilleriyle insan ağacını kıyas et. (meal: derleyen)"}}, "not": {"ikisi": {"k": "Onuncu Mektub", "t": "İmam-ı Mübin de Kitab-ı Mübin de kader tecellisi. Bazen dil sürçüyor; sanki Kitab-ı Mübin kudret tecellisi gibi anlatılabiliyor. Dikkat etmek lâzım: Her ikisi de kader tecellisi."}, "ikisi2": {"k": "Onuncu Mektub", "t": "İradeden gelen tekvinî emirlerin unvanı Kitab-ı Mübin: bedihî kader, göz önünde."}, "ikisi3": {"k": "Onuncu Mektub", "t": "İlimden gelen tekvinî emirlerin unvanı İmam-ı Mübin: nazarî kader, oluyor; batında."}, "film": {"k": "Onuncu Mektub", "t": "Bir sinema filmi makarada sarılı iken İmam-ı Mübin, ekrana yansıyan kısmı Kitab-ı Mübin diye anlatılıyor. Ekrana yansıyan kısmı, yani vücud-u hâricîye çıkması Kitab-ı Mübin değil; zira bu irade ve kudretle alâkalı kısım, ilimle alâkalı kısım değil."}, "film2": {"k": "Onuncu Mektub", "t": "Halbuki Kitab-ı Mübin de İmam-ı Mübin de ilim nevindendir."}, "muhendis": {"k": "Otuzuncu Söz", "t": "İmam-ı Mübin mühendis, Kitab-ı mübin usta gibi düşünülebilir."}, "bina": {"k": "Onuncu Mektub", "t": "Planda ilim, düsturda ilim. Yani plan İmam-ı Mübin'e, düsturlar ise Kitab-ı Mübin'e bakıyor."}, "icraci": {"k": "Onuncu Mektub", "t": "İcraatı yapan çizgi değil, kudret... Düstura binaen icraat yapılır ama düsturun kendisi icraatçı değildir; düsturun hariçte vücudu yoktur."}, "kanun": {"k": "Onyedinci Lem'a", "t": "Kanun hariçte vücuda çıkmayan Cenab-ı Hakk'ın ilminde olan emirlere denir."}, "namus": {"k": "Onyedinci Lem'a", "t": "Namus hariçte vücuda çıkan Cenab-ı Hakk'ın irade ettiği düsturlara denir."}, "icad": {"k": "Onuncu Mektub", "t": "Önce İmam-ı Mübin'de eşyaya ait plan ve program hazırlanıyor. Sonra Kitab-ı Mübin'in düsturlarıyla kudretin faaliyete geçmesi."}, "icad2": {"k": "Onuncu Mektub", "t": "Sonra Levh-i Mahv ve İsbat'ta vücuda gelecek eşyanın misalî suretinin yaratılması; nihayetsiz kudretle kalıp içine dökülüp vazife gördürülmesi. Vazife gördürürken zerrelerin hareketiyle zaman ortaya çıkıyor; ilimden kudrete ve âlem-i gaybdan âlem-i şehadete geçiyor."}, "zaman": {"k": "Onuncu Mektub", "t": "Levh-i Mahv ve İsbat ise zaman ipine asılmak gibi; bilgisayardan yazıcıya gönderilen sayfanın bilgisayarda mahv olup yazıcıda isbat olması gibi. Levh-i Mahfuz'da zamansız olan ortaya çıkıyor."}, "ozet": {"k": "Onuncu Mektub", "t": "İmam-ı Mübin, kâinat ağacının çekirdeği gibi; başlangıcı hatırlatıyor. Kitab-ı Mübin ise o çekirdeğin patlaması; hazır an. Sonra tekrar teraşşuh etmesi de İmam-ı Mübin, zira başka bir ağacı netice verecek."}, "agac": {"k": "Onüçüncü Söz", "t": "Çekirdeği imam-ı mübin, haldeki görüntü kitab-ı mübin, meyvesindeki çekirdek yine imam-ı mübin"}, "sinek": {"k": "Onyedinci Lem'a", "t": "Sivrisineğin hiçbir şeyden haberi yok. Ama hayatının düsturları, ihtiyaçla, lezzetle onun istidadına konmuş."}, "hafiz": {"k": "Onyedinci Lem'a", "t": "Hâfız ismi eşyaya dair ne hıfzetmişse Kudret ona göre iş görüyor."}, "hafiz2": {"k": "Onyedinci Lem'a", "t": "Hâfız ismiyle tohumların hıfzedilme hakikatı olduğu gibi Levh-i Mahfuz'da suretleri kaydediliyor."}, "yaskuru": {"k": "Yirminci Söz", "t": "Yaş-kuru demesi: … Yahut vücuda gelmişler yaş, vücuda gelecekler var, onlar ise kuru; çekirdek hali ile ağaç hali gibi. Her ikisi de ilimde var."}, "kuran": {"k": "Yirminci Söz", "t": "\"Kitab-ı mübin Kur'an'dan ibarettir\" demek, vücuda gelen şeylerde takip edilen kasıd, maksad Kur'an'la ifade edilmiş."}, "sahife": {"k": "Birinci Mektub", "t": "Demek herkes bu âlemdeki hâdisattan kendi âyinesine akseden şeyleri kendi sahifesine yazıyor (10. Mektub'da İmam-ı Mübin ve Kitab-ı Mübin diye ifade edecek)."}, "tabiat": {"k": "Otuzüçüncü Söz", "t": "Tabiat Cenab-ı Hakk'ın kudret defteridir. Defterde yazan icraat yapmaz; Kadîr bir zâtı gösterir."}, "unsur": {"k": "Otuzüçüncü Söz", "t": "Hava - evâmir-i Kur'âniye - zihin - Levh-i Mahfuz - sıfat-ı sübutiye."}, "kanunlar": {"k": "Otuzbirinci Söz", "t": "O kalemin tâbi olduğu kanunlara Kitab-ı Mübin diyoruz. İlim ve iradesinin tâbi olduğu kanunlara da İmam-ı Mübin diyoruz."}}, "kanun": [{"id": "k1", "ad": "İki kader tecellisi", "alt": "Her şey iki defterde: nazarî ve bedihî", "hukum": "Her şeyin bir de görünmeyen, bir de görünen yazılışı vardır. Asıl ve neticesine, mazi ve müstakbeline bakan nazarî cihet İmam-ı Mübin'den; hazırdaki suret ve heyetine bakan bedihî cihet Kitab-ı Mübin'den haber verir. İkisi de kaderin tecellisidir.", "q": ["iki_kader", "imam_tarif", "kitab_tarif", "bedihi"], "n": ["ikisi", "ikisi2", "ikisi3"], "v": ["imam", "kitab", "evvel", "zahir"], "kam": "genel"}, {"id": "k2", "ad": "Mühendis ve usta", "alt": "Kader çizer, kudret yapar", "hukum": "Kader mühendis ve mistardır: çizgiyi çizer. Kudret usta ve masdardır: çizgi üstünde yapar. Çizgi icra etmez; icra kudretindir.", "q": ["muhendis", "masdar"], "n": ["muhendis", "bina", "icraci"], "v": ["imam", "kitab", "mahv"], "kam": "ust"}, {"id": "k3", "ad": "Kanun ve namus", "alt": "Kanun emirden, namus iradeden", "hukum": "Kâinatta kanun ve namus denilen şeyler; ilim, irade ve emrin nevilere olan tecellilerinin isimleridir: kanun emirden, namus iradedendir. İkisi de icracı değil, isim ve ünvandır. Emir İmam-ı Mübin tarifinde, irade Kitab-ı Mübin tarifinde geçtiği için kanunu İmam-ı Mübin cihetine, namusu Kitab-ı Mübin cihetine bağlamak derleyenin okumasıdır.", "q": ["kanun", "iki_kader"], "n": ["kanun", "namus", "kanunlar"], "v": ["imam", "kitab"], "kam": "ust"}, {"id": "k4", "ad": "İmlâ, istinsah, kitabet", "alt": "İcadın akışı", "hukum": "Kudret; İmam-ı Mübin'in imlâsıyla, Kitab-ı Mübin'den istinsah ile, Levh-i Mahv-İsbat'ta yazar. Zerrelerin hareketi bu yazıp çizmenin titreşimidir; mevcudat gaybdan şehadete, ilimden kudrete geçer.", "q": ["imla", "harekat", "gecis", "zerrat"], "n": ["icad", "icad2"], "v": ["imam", "kitab", "mahv", "f_imla", "f_istinsah", "f_kitabet"], "kam": "genel"}, {"id": "k5", "ad": "Zamanın sahifesi", "alt": "Levh-i Mahv-İsbat: yazılır, bozulur", "hukum": "Levh-i Mahfuz sabittir. Mümkinat dairesinde onun mütebeddil defteri Levh-i Mahv-İsbat'tır; yazılan bozulur, bozulan yeniden yazılır. Zaman denilen nehrin hakikati bu sahife ve mürekkeptir.", "q": ["mahv", "zaman", "muallak"], "n": ["zaman"], "v": ["mahv", "mahfuz"], "kam": "serit"}, {"id": "k6", "ad": "Evvel, Âhir, Zâhir, Bâtın", "alt": "Ağacın dört yüzü, iki defter", "hukum": "Evvel ve Âhir isimleri ağacın başına ve sonuna, asıl çekirdeğe ve meyvedeki çekirdeğe bakar; bunlar İmam-ı Mübin'e işaret eder. Zâhir ve Bâtın isimleri ağacın elbisesine ve iç makinesine bakar; bunlar Kitab-ı Mübin'e işaret eder.", "q": ["cekirdek", "secere"], "a": ["esma", "agac"], "n": ["agac", "ozet"], "v": ["evvel", "ahir", "zahir", "batin", "imam", "kitab", "f_mebde", "f_nesil"], "kam": "agac"}, {"id": "k7", "ad": "Önce ve sonra yazılış", "alt": "Hıfz ve beka", "hukum": "Her şey vücudundan önce çekirdekte, vücudundan sonra meyvede ve hâfızada yazılıdır. Meyveler iki defterden, hâfızalar Levh-i Mahfuz'dan haber verir. Giden her şey bir surî vücudu terk eder; İmam-ı Mübin, Kitab-ı Mübin ve Levh-i Mahfuz gibi vücud-u ilmî dairelerinde bâki vücudlar bırakır. Bu hıfz ism-i Hafîz'in cilvesidir: karışık tohumlar, Kitab-ı Mübin'in mistarı üstünde yazılan kâinat kitabında, asıllarından aldıkları irsiyeti hatasız muhafaza eder; bu küçük hafîziyet, haşirdeki büyük hafîziyete işarettir.", "q": ["once", "sonra", "divan", "levhalar", "hafiz_ism", "hafiz_tohum", "beka", "surilmi", "defterler"], "n": ["hafiz2", "yaskuru"], "v": ["evvel", "ahir", "hafiza", "mahfuz", "f_hifz", "f_defter"], "kam": "genel"}, {"id": "k8", "ad": "Nizam ve mizan", "alt": "İki defterden iki bâb", "hukum": "Kâinatta hiçbir şey nizam ve mizan dairesinden hariç değildir. Nizam ile mizan, İmam-ı Mübin ve Kitab-ı Mübin'den iki bâbdır; o iki defter de ilim ve emrin, kudret ve iradenin iki ünvanıdır. Her şeyin sureti, kudret ve iradenin defter-i ekberine göre biçilir, dikilir, giydirilir.", "q": ["nizam_mizan", "giydir", "mistar_kainat"], "a": ["bab"], "n": [], "v": ["imam", "kitab", "zahir"], "kam": "genel"}, {"id": "k9", "ad": "Tezkere", "alt": "Düsturlar lezzet ve ihtiyaçla dercedilir", "hukum": "Kitab-ı Mübin'in düsturları her canlıya, onun anlayacağı kadar, lezzet ve ihtiyaç içinde icmalen yazılır. Canlı düsturu bilmeden, lezzeti takip ederken vazifesini görür.", "q": ["icmal", "tezkere"], "n": ["sinek"], "v": ["kitab", "batin", "f_kitabet"], "kam": "agac"}, {"id": "k10", "ad": "İnsan fihristesi", "alt": "Hâfıza küçük bir Levh-i Mahfuz", "hukum": "İnsan âlemin fihristesidir: kuvve-i hâfızası Levh-i Mahfuz'un, kuvve-i hayaliyesi âlem-i misalin delili ve nümunesidir. Amelleri İmam-ı Mübin'de yazılır; hâfızasındaki küçük sened, muhasebe vaktinde hatırlatmak için eline verilmiştir.", "q": ["hafiza", "hayal", "kucuk_levh", "sened", "amal"], "a": ["hafiza_ar"], "n": ["hafiz", "sahife"], "v": ["hafiza", "mahfuz", "imam", "f_hifz"], "kam": "genel", "olcek": "insan"}, {"id": "k11", "ad": "İki kitap", "alt": "Tekvinî kitap ve tenzilî kitap", "hukum": "Kâinat, Kitab-ı Mübin'in mistarı üstünde yazılan büyük bir kitaptır; Kur'an-ı Hakîm de büyük Kitab-ı Mübin'in bir nüshası olarak anılır. Risale-i Nur'da Kitab-ı Mübin birçok yerde doğrudan Kur'an'ın adıdır. Her şey Kur'an'da bulunur, fakat derece derece: çekirdek, nüve, icmal, düstur, alamet hâlinde.", "q": ["nusha", "derece", "mistar_kainat", "ayetin_ayeti"], "a": ["enam"], "n": ["kuran", "yaskuru"], "v": ["kitab", "mahfuz"], "kam": "genel"}, {"id": "k12", "ad": "Kelâm, hava ve ruh", "alt": "Emir ile iradenin birleştiği yer", "hukum": "İmam-ı Mübin ilim ve emre, Kitab-ı Mübin kudret ve iradeye bakar; emir ile irade iki defterin birleştiği yerdir. Kelâm bu yerin kaynağıdır: emir ve nehiy olunca irade ve kudreti, Kur'an lafızlarında ilim, kudret ve iradeyi tazammun eder. Hava bu yerin âfâktaki arşıdır: emir ve iradenin tahtı, kalem-i kudret ve kaderin yazar bozar sahifesidir. Ruh bu yerin enfüsteki neticesidir: âlem-i emirden ve sıfat-ı iradeden gelen bir kanuna kudret vücud giydirmiştir. Kelâm söyler, hava taşır, ruh alır ve yaşar. Üçünü bir sıraya dizip emir-irade eksenine bağlamak derleyenin okumasıdır.", "q": ["kelam_emir", "kelam_kuran", "emr_tekvini", "hava_ars", "hava_levh", "dort_ars", "ruh_kanun", "ruh_kardes"], "n": [], "v": ["imam", "kitab", "mahv", "f_imla", "f_istinsah", "f_kitabet"], "kam": "ust"}], "adim": [{"ad": "İmam-ı Mübin'de program", "ac": "Ağacın bütün hayatı, asıl çekirdeğinde bir program ve fihriste olarak yazılı. Çekirdek, kader defterinden haber veriyor; bu, kaderin nazarî cihetidir.", "q": ["secere", "once"], "v": ["imam", "evvel", "f_mebde"], "kam": "imam", "b": 0}, {"ad": "Kitab-ı Mübin'de kanun", "ac": "Kudret ve iradenin defter-i ekberinde, her şeyin suretini, miktarını ve şeklini tayin eden kanunlar ve düsturlar bulunuyor.", "q": ["giydir"], "v": ["kitab", "evvel"], "kam": "kitab", "b": 0}, {"ad": "İmlâ ve istinsah", "ac": "İmam-ı Mübin imlâ ediyor, Kitab-ı Mübin'den istinsah olunuyor.", "q": ["imla", "harekat"], "v": ["imam", "kitab", "f_imla", "f_istinsah", "mahv", "evvel"], "kam": "ust", "b": 0}, {"ad": "Zamanın sahifesinde kitabet", "ac": "Kudret, Levh-i Mahv-İsbat'ta yazıp çiziyor; zerreler bu yazının harekâtıyla titreşiyor. Bu akış zamanın hakikati.", "q": ["zaman", "gecis"], "v": ["mahv", "f_kitabet", "evvel", "zahir"], "kam": "serit", "b": 0.22}, {"ad": "Âlem-i şehadette vücud", "ac": "Ağaç vücuda geliyor: zahiri bir elbise gibi biçilip giydiriliyor, bâtını bir makine gibi işliyor.", "q": ["bedihi", "icmal"], "v": ["zahir", "batin", "evvel", "f_kitabet"], "kam": "agac", "b": 0.8}, {"ad": "Hıfz ve yeni program", "ac": "Meyvedeki çekirdek yeni ağacın fihristesini taşıyor. Meyveler iki defterden, hâfızalar Levh-i Mahfuz'dan haber veriyor. Giden ağaç, ilmî dairelerde bâki vücudlar bırakıyor.", "q": ["sonra", "beka"], "v": ["ahir", "hafiza", "zahir", "mahfuz", "f_hifz", "f_nesil", "imam"], "kam": "genel", "b": 1}], "kavram": [{"ad": "İlim ve emir", "taraf": "imam", "r": "S:548"}, {"ad": "Kader (nazarî)", "taraf": "imam", "r": "S:469"}, {"ad": "Âlem-i gayb", "taraf": "imam", "r": "S:548"}, {"ad": "Mazi ve müstakbel", "taraf": "imam", "r": "S:548"}, {"ad": "Asıl, nesil, kök, tohum", "taraf": "imam", "r": "S:548"}, {"ad": "Evvel ve Âhir isimleri", "taraf": "imam", "r": "L:301"}, {"ad": "Çekirdek: program, fihriste, sandukça", "taraf": "imam", "r": "S:469 · S:548"}, {"ad": "Kanun: emirden (derleyenin eşleştirmesi)", "taraf": "imam", "r": "Ms:59"}, {"ad": "Kader: mühendis ve mistar", "taraf": "imam", "r": "Ms:34 · S:470"}, {"ad": "Amellerin yazılışı", "taraf": "imam", "r": "Ms:187"}, {"ad": "Kudret ve irade", "taraf": "kitab", "r": "S:548"}, {"ad": "Kader (bedihî)", "taraf": "kitab", "r": "S:469"}, {"ad": "Âlem-i şehadet, zaman-ı hazır", "taraf": "kitab", "r": "S:548"}, {"ad": "Suret, miktar, şekil: biçilir, dikilir, giydirilir", "taraf": "kitab", "r": "S:548"}, {"ad": "Zâhir ve Bâtın isimleri", "taraf": "kitab", "r": "L:301"}, {"ad": "Ağacın hullesi ve makinesi", "taraf": "kitab", "r": "L:301"}, {"ad": "Namus: iradeden (derleyenin eşleştirmesi)", "taraf": "kitab", "r": "Ms:59"}, {"ad": "Kudret: usta ve masdar", "taraf": "kitab", "r": "Ms:34 · S:470"}, {"ad": "Tezkere: lezzet ve ihtiyaç", "taraf": "kitab", "r": "L:126"}, {"ad": "Nizam ve mizan: iki bâb", "taraf": "iki", "r": "L:300 · L:125"}, {"ad": "İlm-i ezelînin ünvanları", "taraf": "iki", "r": "M:295"}, {"ad": "Levh-i Mahfuz'un defterleri", "taraf": "iki", "r": "L:372"}, {"ad": "İsm-i Hafîz: tohumda irsiyetin hıfzı", "taraf": "mahfuz", "r": "L:137 · L:138"}, {"ad": "Evamir-i tekviniye", "taraf": "iki", "r": "S:469 · S:548"}, {"ad": "Kelâm: ilim, irade ve kudreti tazammun eder", "taraf": "iki", "r": "Ms:234 · S:433 · L:125"}, {"ad": "Ruh: âlem-i emirden, sıfat-ı iradeden; kudret vücud giydirir", "taraf": "iki", "r": "M:470 · S:518"}, {"ad": "Hava: emir ve iradenin arşı, yazar bozar sahife", "taraf": "mahv", "r": "S:162 · M:296"}, {"ad": "Levh-i Mahv-İsbat: zamanın sahife-i misaliyesi", "taraf": "mahv", "r": "S:548"}, {"ad": "Zaman: kitabet-i kudretin sahifesi ve mürekkebi", "taraf": "mahv", "r": "S:548"}, {"ad": "Zerrelerin harekâtı ve ihtizazatı", "taraf": "mahv", "r": "S:549"}, {"ad": "Ecel-i muallak", "taraf": "mahv", "r": "L:104"}, {"ad": "Levh-i Mahfuz-u A'zam: sabit ve daim", "taraf": "mahfuz", "r": "S:548"}, {"ad": "Kader kaleminin sahifesi", "taraf": "mahfuz", "r": "S:164"}, {"ad": "Kuvve-i hâfıza: küçük Levh-i Mahfuz", "taraf": "mahfuz", "r": "L:83 · S:53"}, {"ad": "Meyveler ve hâfızalar: vücuddan sonra yazılış", "taraf": "mahfuz", "r": "S:470"}, {"ad": "Kuvve-i hayaliye: âlem-i misalin nümunesi", "taraf": "mahfuz", "r": "L:355"}, {"ad": "Vücud-u ilmî: bâki vücudlar", "taraf": "mahfuz", "r": "M:295 · S:462"}, {"ad": "Kâinat: Kitab-ı Mübin'in mistarı üstünde yazılan kitap", "taraf": "tenzil", "r": "L:137"}, {"ad": "Kur'an: büyük Kitab-ı Mübin'in nüshası", "taraf": "tenzil", "r": "M:233"}, {"ad": "Kitab-ı Mübin: bir kavle göre Kur'an", "taraf": "tenzil", "r": "S:252"}, {"ad": "Risale-i Nur: âyetlerin âyetleri", "taraf": "tenzil", "r": "Ş:709"}, {"ad": "Tabiat: Levh-i Mahfuz'un cilve-i aksi, münfail mistar (masdar değil)", "taraf": "uyari", "r": "S:164 · S:548"}], "nisan": "Beş Nişan çalışmasındaki dört isim (Ş:34: Evvel'in sikkesi, Âhir'in hâtemi, Zâhir'in mührü, Bâtın'ın turrası) L:301 ile birleşince: sikke ve hâtem İmam-ı Mübin yönüne (Evvel-Âhir), mühür ve turra Kitab-ı Mübin yönüne (Zâhir-Bâtın) düşer. Bu eşleştirme derleyenin okumasıdır.", "dikkat": [{"ad": "Kitab-ı Mübin'i kudretin kendisi sanmak", "ac": "Metin ayrımı \"ziyade\" kaydıyla yapar: İmam-ı Mübin ilim ve emre, Kitab-ı Mübin kudret ve iradeye daha çok bakar. Fakat ikisi de ilm-i ezelînin ünvanıdır ve ikisi de kader tecellisidir. Kitab-ı Mübin kudretin kendisi değil; kudret ve iradenin kanunlarının defteridir.", "q": ["tefsir", "kitab_tarif", "beka"], "n": ["ikisi", "film2"]}, {"ad": "Film temsili", "ac": "Kullanıcının notundaki uyarı: makaradaki filmi İmam-ı Mübin, ekrana yansıyanı Kitab-ı Mübin saymak yanıltır; vücud-u haricîye çıkarmak kudretin işidir, Kitab-ı Mübin ise yine ilim nevinden bir defterdir.", "q": [], "n": ["film"]}, {"ad": "Levh-i Mahv-İsbat'ı Levh-i Mahfuz sanmak", "ac": "Biri mümkinat dairesinde mütebeddil bir defter ve yazar bozar tahtasıdır; öbürü sabit ve daimdir. Ecel-i muallak gibi mukadderat birincide yazılır.", "q": ["mahv", "muallak"], "n": ["zaman"]}, {"ad": "Kanunu ve tabiatı icracı sanmak", "ac": "Kanun ve namus ünvandır; tabiat, Levh-i Mahfuz'un eşyadaki aksidir. Yazan ve yapan kudrettir.", "q": ["tabiat", "tabiat2"], "n": ["icraci", "tabiat"]}, {"ad": "\"Kitab-ı Mübin yalnız Kur'an'dır\" demek", "ac": "Risale-i Nur bunu \"bir kavle göre\" kaydıyla nakleder ve birçok yerde Kur'an'ı bu adla anar; Otuzuncu Söz'ün tarifinde ise Kitab-ı Mübin kudret ve iradenin defteridir. İki mana birbirini nefyetmez: Kur'an, büyük Kitab-ı Mübin'in bir nüshasıdır.", "q": ["derece", "nusha"], "n": ["kuran"]}], "olcek": {"agac": "Ağaç", "insan": "İnsan", "arz": "Arz", "kainat": "Kâinat"}};
+var NAZIM="https://claude.ai/artifact/QXs4nc4hVC2G9LRnmpmP77#metin-";
+var SLUG={S:'soz',M:'mek',L:'lem','Ş':'sua',B:'bar',K:'kas',E:'emi1',Em:'emi2',Ms:'mes','İ':'isa',T:'tar',Mu:'muh'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ref(r){ var m=/^(\S+?):(\d+)$/.exec(r); if(!m||!SLUG[m[1]]) return '<span class="ref">'+esc(r)+'</span>'; return '<a class="ref" href="'+NAZIM+SLUG[m[1]]+'-'+m[2]+'" target="_blank" rel="noopener" title="Orijinal Metin\'de aç">'+esc(r)+'</a>'; }
+function ik(k){ var q=D.q[k]; return '<p><span class="rn">'+esc(q.t)+'</span> '+ref(q.r)+'</p>'; }
+function ar(k){ var a=D.ar[k]; return '<p><span class="arb" lang="ar">'+esc(a.ar)+'</span> '+ref(a.r)+'</p><p class="meal">'+esc(a.meal)+'</p>'; }
+function not(k){ var n=D.not[k]; return '<div class="not"><b>Kullanıcının notu · '+esc(n.k)+'</b>'+esc(n.t)+'</div>'; }
+
+/* üst: âyetler, kıyas */
+document.getElementById('ayetler').innerHTML='<div class="parsomen">'+ar('yasin')+'</div><div class="parsomen">'+ar('enam')+'</div>';
+document.getElementById('kiyas').innerHTML=ar('kiyas');
+
+/* panel */
+var panel=document.getElementById('panel');
+function panelGoster(x,tur){
+  var h='<p class="alt">'+esc(tur)+'</p><h2>'+esc(x.ad)+'</h2>';
+  if(x.alt) h+='<p class="alt" style="text-transform:none;letter-spacing:0;font-size:13px">'+esc(x.alt)+'</p>';
+  h+='<p class="hukum">'+esc(x.hukum||x.ac)+'</p>';
+  var dl=(x.a||[]).map(ar).concat((x.q||[]).map(ik));
+  if(dl.length) h+='<div class="parsomen">'+dl.join('')+'</div>';
+  (x.n||[]).forEach(function(k){ h+=not(k); });
+  panel.innerHTML=h;
+}
+var GIRIS={ad:'Sistem',hukum:'Levh-i Mahfuz sabit ve daimdir; İmam-ı Mübin ile Kitab-ı Mübin onun iki defteridir. İmam-ı Mübin ilim ve emrin, gaybın, mazi ve müstakbelin, asıl ve neslin defteri; Kitab-ı Mübin kudret ve iradenin, şehadetin, zaman-ı hazırın defteridir. Kudret, İmam-ı Mübin\'in imlâsıyla, Kitab-ı Mübin\'den istinsah ederek, Levh-i Mahv-İsbat denilen zamanın sahifesinde yazar.',q:['tefsir','imam_tarif','kitab_tarif','imla','defterler','kisa'],n:['ozet']};
+panelGoster(GIRIS,'Genel');
+
+/* listeler */
+var kanunListe=document.getElementById('kanunListe');
+var NOKTA=[['mahfuz','var(--altin)'],['imam','var(--imam)'],['kitab','var(--kitab)'],['mahv','var(--mahv)'],['zahir','var(--sehadet)'],['evvel','var(--sehadet)'],['hafiza','var(--sehadet)']];
+function noktalar(v){ var g={},h=''; NOKTA.forEach(function(n){ if(v.indexOf(n[0])>=0&&!g[n[1]]){ g[n[1]]=1; h+='<i style="--r:'+n[1]+'"></i>'; } }); return h?'<span class="nk" aria-hidden="true">'+h+'</span>':''; }
+kanunListe.innerHTML=D.kanun.map(function(k,i){ return '<button type="button" class="kn" data-i="'+i+'" data-no="'+(i+1)+'" aria-current="false"><span class="no">KANUN '+(i+1)+'</span><b>'+esc(k.ad)+'</b><span class="a">'+esc(k.alt)+'</span>'+noktalar(k.v||[])+'</button>'; }).join('');
+var adimListe=document.getElementById('adimListe');
+adimListe.innerHTML=D.adim.map(function(a,i){ return '<button type="button" class="ad" data-i="'+i+'" aria-current="false"><i>ADIM '+(i+1)+'</i><b>'+esc(a.ad)+'</b><span>'+esc(a.ac)+'</span></button>'; }).join('');
+var TARAF=[['imam','İmam-ı Mübin cihetinde','var(--imam)'],['kitab','Kitab-ı Mübin cihetinde','var(--kitab)'],['iki','İki defterde birden','var(--altin)'],['mahv','Levh-i Mahv-İsbat: zaman','var(--mahv)'],['mahfuz','Levh-i Mahfuz: sabit defter ve hıfz','var(--altin2)'],['tenzil','Tekvinî ve tenzilî kitap','#d9a3ff'],['uyari','Yanlış ad','#f3b4a6']];
+document.getElementById('kavramKap').innerHTML=TARAF.map(function(t){ var L=D.kavram.filter(function(k){return k.taraf===t[0]}); if(!L.length) return '';
+  return '<div class="kol" style="--r:'+t[2]+'"><h3>'+esc(t[1])+'</h3><ul>'+L.map(function(k){ return '<li><span>'+esc(k.ad)+'</span><span class="r">'+k.r.split(' · ').map(ref).join(' ')+'</span></li>'; }).join('')+'</ul></div>'; }).join('');
+document.getElementById('nisan').textContent=D.nisan;
+document.getElementById('notKap').innerHTML=Object.keys(D.not).map(not).join('');
+document.getElementById('dikkatKap').innerHTML=D.dikkat.map(function(d){ return '<div class="dk"><b>'+esc(d.ad)+'</b><p>'+esc(d.ac)+'</p>'+((d.q.length||d.n.length)?'<div class="parsomen" style="font-size:16px">'+d.q.map(ik).join('')+'</div>':'')+d.n.map(not).join('')+'</div>'; }).join('');
+document.getElementById('dikkatKap').querySelectorAll('.parsomen').forEach(function(p){ if(!p.textContent.trim()) p.remove(); });
+
+/* ================= ÜÇ BOYUT ================= */
+var kap=document.getElementById('sahne'), altyazi=document.getElementById('altyazi'), ipucu=document.getElementById('ipucu');
+var HAREKETSIZ=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SAHNE=null;
+function sec(x,tur){ kap.parentNode.classList.add('od'); panelGoster(x,tur); if(ipucu) ipucu.style.opacity=0; lejantIsaretle(null); if(SAHNE) SAHNE.vurgula(x.v||[],x.kam,x.olcek,x.b); }
+function kaydirSahne(){ var r=kap.getBoundingClientRect(); if(r.top<-r.height*.3||r.bottom>innerHeight+r.height*.3) kap.scrollIntoView({behavior:HAREKETSIZ?'auto':'smooth',block:(innerWidth<1050||r.height>innerHeight*.8)?'start':'center'}); }
+kanunListe.addEventListener('click',function(e){ var b=e.target.closest('.kn'); if(!b) return; durdur(); altyazi.hidden=true; adimListe.querySelectorAll('.ad').forEach(function(x){x.setAttribute('aria-current','false')}); kanunListe.querySelectorAll('.kn').forEach(function(x){x.setAttribute('aria-current',x===b)}); var k=D.kanun[+b.dataset.i]; sec(k,'Kanun '+(+b.dataset.i+1)); kaydirSahne(); });
+adimListe.addEventListener('click',function(e){ var b=e.target.closest('.ad'); if(!b) return; durdur(); adimGoster(+b.dataset.i,false); kaydirSahne(); });
+function adimGoster(i,akar){ kanunListe.querySelectorAll('.kn').forEach(function(x){x.setAttribute('aria-current','false')}); adimListe.querySelectorAll('.ad').forEach(function(x){x.setAttribute('aria-current',+x.dataset.i===i)}); var a=D.adim[i]; sec(a,'Adım '+(i+1));
+  altyazi.hidden=false; altyazi.className='altyazi'; altyazi.innerHTML='<b>'+(i+1)+' / '+D.adim.length+'</b>'+esc(a.ad)+'<i></i>'; if(akar&&!HAREKETSIZ){ void altyazi.offsetWidth; altyazi.className='altyazi akar'; } }
+var oynaB=document.getElementById('oyna'), zam=null, ai=0;
+function durdur(){ if(zam){ clearInterval(zam); zam=null; } altyazi.className='altyazi'; oynaB.setAttribute('aria-pressed','false'); oynaB.textContent='▶ İşleyişi oynat'; }
+oynaB.addEventListener('click',function(){ if(zam){ durdur(); return; } ai=0; adimGoster(0,true); oynaB.setAttribute('aria-pressed','true'); oynaB.textContent='■ Durdur'; zam=setInterval(function(){ ai++; if(ai>=D.adim.length){ durdur(); return; } adimGoster(ai,true); },7000); });
+function genelGorunum(){ kap.parentNode.classList.remove('od'); durdur(); altyazi.hidden=true; lejantIsaretle(null); kanunListe.querySelectorAll('.kn').forEach(function(x){x.setAttribute('aria-current','false')}); adimListe.querySelectorAll('.ad').forEach(function(x){x.setAttribute('aria-current','false')}); panelGoster(GIRIS,'Genel'); if(SAHNE) SAHNE.vurgula([],'genel'); }
+document.getElementById('genel').addEventListener('click',genelGorunum);
+var olcekKap=document.getElementById('olcekler');
+olcekKap.innerHTML=Object.keys(D.olcek).map(function(k){ return '<button type="button" class="cip" data-o="'+k+'" aria-pressed="'+(k==='agac')+'">'+esc(D.olcek[k])+'</button>'; }).join('');
+olcekKap.addEventListener('click',function(e){ var b=e.target.closest('.cip'); if(b&&SAHNE){ SAHNE.olcek(b.dataset.o); olcekIsaretle(b.dataset.o); } });
+function olcekIsaretle(o){ olcekKap.querySelectorAll('.cip').forEach(function(x){ x.setAttribute('aria-pressed',x.dataset.o===o); }); }
+
+/* sahne anahtarı (lejant) */
+var LEJ=[["mahfuz","Levh-i Mahfuz","var(--altin)",["mahfuz","f_defter"]],["imam","İmam-ı Mübin","var(--imam)",["imam","evvel","ahir","f_mebde","f_nesil"]],["kitab","Kitab-ı Mübin","var(--kitab)",["kitab","zahir","batin"]],["mahv","Levh-i Mahv-İsbat","var(--mahv)",["mahv","f_kitabet"]],["zemin","Âlem-i şehadet","var(--sehadet)",["zahir","batin","evvel","ahir","hafiza"]],null,
+  ["f_imla","imlâ","var(--imam)",["f_imla","imam","mahv"]],["f_istinsah","istinsah","var(--kitab)",["f_istinsah","kitab","mahv"]],["f_kitabet","kitabet","var(--altin2)",["f_kitabet","mahv","zahir","batin"]],["f_hifz","hıfz","var(--altin)",["f_hifz","hafiza","mahfuz"]],["f_nesil","nesil","var(--imam)",["f_nesil","ahir","imam"]]];
+var lejant=document.getElementById('lejant');
+lejant.innerHTML=LEJ.map(function(l,i){ return l?'<button type="button" class="lj'+(l[0].indexOf('f_')===0?' ak':'')+'" data-i="'+i+'" style="--r:'+l[2]+'" aria-pressed="false">'+esc(l[1])+'</button>':'<span class="ay" aria-hidden="true"></span>'; }).join('');
+function lejantIsaretle(b){ lejant.querySelectorAll('.lj').forEach(function(x){ x.setAttribute('aria-pressed',x===b); }); }
+lejant.addEventListener('click',function(e){ var b=e.target.closest('.lj'); if(!b) return; if(b.getAttribute('aria-pressed')==='true'){ genelGorunum(); return; } durdur(); altyazi.hidden=true; kanunListe.querySelectorAll('.kn').forEach(function(x){x.setAttribute('aria-current','false')}); adimListe.querySelectorAll('.ad').forEach(function(x){x.setAttribute('aria-current','false')}); lejantIsaretle(b); if(SAHNE) SAHNE.vurgula(LEJ[+b.dataset.i][3],'genel'); });
+
+/* ---------- WebGL yoksa: iki boyutlu şema ---------- */
+function ikiBoyut(){
+  var A="#e8c46a",I="#7f9cff",Kt="#43c79a",M="#cfd7ea",Y="#8fbf6a";
+  function ok(k,d,r,kesik){ return '<path data-k="'+k+'" d="'+d+'" fill="none" stroke="'+r+'" stroke-width="2.5" '+(kesik?'stroke-dasharray="3 7" ':'')+'stroke-linecap="round" marker-end="url(#ok)"/>'; }
+  function defter(x,r,ad,alt,k){ return '<g data-k="'+k+'"><path d="M'+(x-64)+' 172 Q'+(x-32)+' 158 '+x+' 174 Q'+(x+32)+' 158 '+(x+64)+' 172 V250 Q'+(x+32)+' 236 '+x+' 252 Q'+(x-32)+' 236 '+(x-64)+' 250Z" fill="#f2e7c9" stroke="'+r+'" stroke-width="5" stroke-linejoin="round"/><path d="M'+x+' 174V252" stroke="'+r+'" stroke-width="3"/>'+[188,202,216,230].map(function(y){ return '<path d="M'+(x-52)+' '+y+'h40M'+(x+12)+' '+y+'h40" stroke="'+r+'" stroke-width="2.5" opacity=".6"/>'; }).join('')+'<text x="'+x+'" y="146" fill="'+r+'">'+ad+'</text><text class="k" x="'+x+'" y="278" fill="'+r+'">'+alt+'</text></g>'; }
+  var h='<svg class="iki" viewBox="0 0 800 640" role="img" aria-label="Sistem şeması"><defs><marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9e2cf"/></marker><radialGradient id="mg"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#e8c46a"/><stop offset="1" stop-color="#3a2a0a"/></radialGradient><radialGradient id="zg"><stop offset="0" stop-color="#2e6e4a"/><stop offset="1" stop-color="#0c2219"/></radialGradient></defs>'
+   +'<g data-k="mahfuz"><ellipse cx="400" cy="84" rx="150" ry="42" fill="url(#mg)" stroke="'+A+'" stroke-width="5"/><ellipse cx="400" cy="84" rx="104" ry="28" fill="none" stroke="#f7e2a8" stroke-width="1.5" opacity=".8"/><ellipse cx="400" cy="84" rx="56" ry="15" fill="none" stroke="#f7e2a8" stroke-width="1.5" opacity=".8"/><text x="400" y="30" fill="#f7e2a8">Levh-i Mahfuz-u A&#39;zam · sabit ve daim</text></g>'
+   +defter(150,I,'İmam-ı Mübin','kader defteri','imam')+defter(650,Kt,'Kitab-ı Mübin','kudret defteri','kitab')
+   +ok('f_defter','M270 104 Q200 110 168 150',A)+ok('f_defter','M530 104 Q600 110 632 150',A)
+   +'<g data-k="mahv"><path d="M30 336 C170 296 290 372 400 336 S630 300 770 336" fill="none" stroke="'+M+'" stroke-width="40" stroke-linecap="round" opacity=".28"/><path d="M60 334 C180 300 290 368 400 334 S620 302 740 334" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 9 4 9 22 12" opacity=".8"/><text x="400" y="300" fill="'+M+'">Levh-i Mahv-İsbat · zamanın sahifesi</text></g>'
+   +ok('f_imla','M150 286 Q170 330 262 326',I)+ok('f_istinsah','M650 286 Q630 330 538 326',Kt)
+   +'<text class="k" data-k="f_imla" x="176" y="350" fill="'+I+'">imlâ</text><text class="k" data-k="f_istinsah" x="624" y="350" fill="'+Kt+'">istinsah</text>'
+   +ok('f_kitabet','M400 360 V412','#f7e2a8')+'<text class="k" data-k="f_kitabet" x="446" y="392" fill="#f7e2a8">kitabet</text>'
+   +'<g><ellipse cx="400" cy="580" rx="270" ry="44" fill="url(#zg)" stroke="'+Y+'" stroke-opacity=".5"/><text x="400" y="632" fill="'+Y+'">Âlem-i şehadet · <tspan id="ikiOlcek">Ağaç</tspan></text></g>'
+   +'<g data-k="zahir"><path d="M392 575 Q396 520 388 480 L412 480 Q404 520 410 575Z" fill="#7a5a33"/><circle cx="400" cy="462" r="48" fill="#3f8f4c"/><circle cx="360" cy="478" r="30" fill="#4fa55a"/><circle cx="440" cy="478" r="30" fill="#357f44"/></g>'
+   +'<path data-k="batin" d="M400 572 V470 M400 500 L372 476 M400 492 L430 470" fill="none" stroke="#6ff0e0" stroke-width="3" stroke-linecap="round"/>'
+   +'<g data-k="ahir hafiza"><circle cx="446" cy="492" r="9" fill="#d8574a"/><circle cx="446" cy="492" r="3.5" fill="#bcd0ff"/><circle cx="358" cy="494" r="9" fill="#d8574a"/><circle cx="358" cy="494" r="3.5" fill="#bcd0ff"/><text class="k" x="508" y="498" fill="'+I+'">Âhir</text></g>'
+   +'<g data-k="evvel"><ellipse cx="400" cy="582" rx="12" ry="8" fill="'+I+'" stroke="#fff" stroke-width="1.5"/><text class="k" x="452" y="590" fill="'+I+'">Evvel</text></g>'
+   +ok('f_mebde','M386 582 Q120 560 124 296',I,true)+ok('f_nesil','M350 490 Q230 430 176 292',I,true)+ok('f_hifz','M452 484 Q560 330 478 128',A)
+   +'<text class="k" data-k="f_nesil" x="246" y="420" fill="'+I+'">nesil</text><text class="k" data-k="f_hifz" x="560" y="250" fill="'+A+'">hıfz</text></svg>';
+  kap.insertAdjacentHTML('afterbegin',h);
+  kap.insertAdjacentHTML('beforeend','<div class="hata">Bu cihazda üç boyutlu çizim açılamadı; aynı sistem düz şema olarak gösteriliyor.</div>');
+  if(ipucu) ipucu.style.display='none';
+  var svg=kap.querySelector('.iki');
+  SAHNE={vurgula:function(v){ v=v||[]; svg.querySelectorAll('[data-k]').forEach(function(x){ var on=!v.length||x.getAttribute('data-k').split(' ').some(function(k){ return v.indexOf(k)>=0; }); x.style.opacity=on?1:.16; }); },
+         olcek:function(o){ document.getElementById('ikiOlcek').textContent=D.olcek[o]; }};
+}
+
+/* ---------- üç boyut ---------- */
+function ucBoyut(){
+if(!window.THREE||!THREE.OrbitControls) return false;
+var R; try{ R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}); if(!R.getContext()) throw 0; }catch(e){ return false; }
+var KUCUK=Math.min(innerWidth,screen.width||9999)<700;
+R.setPixelRatio(Math.min(KUCUK?1.75:2,devicePixelRatio||1)); R.setClearColor(0x000000,0); R.shadowMap.enabled=!KUCUK; R.shadowMap.type=THREE.PCFSoftShadowMap; kap.insertBefore(R.domElement,kap.firstChild);
+var S=new THREE.Scene(), K=new THREE.PerspectiveCamera(44,4/3,.1,600);
+var C=new THREE.OrbitControls(K,R.domElement); C.enableDamping=true; C.dampingFactor=.08; C.enablePan=false; C.minDistance=9; C.maxDistance=70; C.minAzimuthAngle=-1.25; C.maxAzimuthAngle=1.25; C.minPolarAngle=.35; C.maxPolarAngle=1.5; C.enableZoom=false;
+C.target.set(0,9.9,0); K.position.set(0,13.4,34);
+S.add(new THREE.HemisphereLight(0xe6fbff,0x1d5a52,.82));
+var gun=new THREE.DirectionalLight(0xfff2e0,.8); gun.position.set(-11,27,17); gun.target.position.set(0,5,0); S.add(gun,gun.target); gun.castShadow=true; gun.shadow.mapSize.set(2048,2048); gun.shadow.bias=-.0008; gun.shadow.normalBias=.04; Object.assign(gun.shadow.camera,{left:-15,right:15,top:17,bottom:-15,near:2,far:70});
+var l2=new THREE.PointLight(0xa9c6ff,.35,22); l2.position.set(-9,13,6); S.add(l2);
+var l3=new THREE.PointLight(0x8ff0c4,.35,22); l3.position.set(9,13,6); S.add(l3);
+(function(){ var e=new THREE.Scene(); e.background=new THREE.Color(0x3d8f9f); function k(c,x,y,z,a,b){ var m=new THREE.Mesh(new THREE.PlaneGeometry(a,b),new THREE.MeshBasicMaterial({color:c,side:2})); m.position.set(x,y,z); m.lookAt(0,0,0); e.add(m); } k(0xffffff,0,8,3,11,4); k(0xd5f4fa,-8,2,5,4,9); k(0xffcdb8,8,1,4,3,8); var p=new THREE.PMREMGenerator(R); S.environment=p.fromScene(e,.03).texture; p.dispose(); })();
+function golge(o){ o.traverse(function(x){ if(x.isMesh&&x.material&&x.material.isMeshStandardMaterial&&!(x.material.opacity<.9)){ x.castShadow=true; x.receiveShadow=true; x.material.envMapIntensity=.3; } }); }
+var RENK={imam:0x7fa4ff,kitab:0x3fd1a0,mahfuz:0xffc65c,mahv:0xeaf4f5,sehadet:0xa5dd86,evvel:0x8fb0ff,ahir:0xc6d8ff,zahir:0x6cc27a,batin:0x7ff5e6,hafiza:0xffe2a0};
+var ARF='"Amiri","Traditional Arabic","Scheherazade New",serif';
+function kis(x){ return x<0?0:(x>1?1:x); }
+function yum(x){ x=kis(x); return x*x*(3-2*x); }
+function rasgele(t){ var s=t; return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function tuval(w,h){ var c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
+var yeniden=[];   /* yazı tipi yüklenince yeniden çizilecek dokular */
+function doku(w,h,ciz){ var c=tuval(w,h), t=new THREE.CanvasTexture(c); t.anisotropy=4; function f(){ var x=c.getContext('2d'); x.clearRect(0,0,w,h); ciz(x,w,h); t.needsUpdate=true; } f(); yeniden.push(f); return t; }
+var isikT=doku(128,128,function(x){ var g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.22,'rgba(255,255,255,.6)'); g.addColorStop(.55,'rgba(255,255,255,.14)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); }); yeniden.pop();
+function isik(renk,boy,op,onde){ var s=new THREE.Sprite(new THREE.SpriteMaterial({map:isikT,color:renk,transparent:true,opacity:op==null?.6:op,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:!onde})); s.scale.set(boy,boy,1); if(onde) s.renderOrder=6; return s; }
+function yol(a,b,c){ return new THREE.QuadraticBezierCurve3(a,c,b); }
+function V(x,y,z){ return new THREE.Vector3(x,y,z); }
+
+/* kayıt: vurgu için parçalar */
+var KAYIT={}, DUSUK=.12;
+function kaydet(ad,o){ if(!o.userData.kayitli){ o.traverse(function(x){ if(x.material&&!x.userData.anim){ x.material=x.material.clone(); x.material.userData.asil=x.material.opacity; x.material.userData.tr0=x.material.transparent; } }); o.userData.kayitli=true; o.userData.dim=1; o.userData.dimH=1; } (KAYIT[ad]=KAYIT[ad]||[]).push(o); return o; }
+function dimUygula(o){ var k=o.userData.dim; o.traverse(function(x){ var m=x.material; if(!m||x.userData.anim||m.userData.asil==null) return; m.opacity=m.userData.asil*k; var tr=k<.995||m.userData.tr0; if(m.transparent!==tr){ m.transparent=tr; m.needsUpdate=true; } }); }
+function dimIsle(){ for(var ad in KAYIT){ var L=KAYIT[ad]; for(var i=0;i<L.length;i++){ var d=L[i].userData; if(d.dim===d.dimH) continue; if(HAREKETSIZ||Math.abs(d.dim-d.dimH)<.006) d.dim=d.dimH; else d.dim+=(d.dimH-d.dim)*.13; dimUygula(L[i]); } } }
+
+/* etiketler */
+var etk=[];
+function etiket(metin,alt,renk,pos,anahtar,onc,sinif){ var el=document.createElement('div'); el.className='etk'+(sinif?' '+sinif:''); el.style.color=renk; el.innerHTML=esc(metin)+(alt?'<small>'+esc(alt)+'</small>':''); kap.appendChild(el); var o={el:el,p:pos,a:anahtar,o:onc==null?2:onc,w:el.offsetWidth,h:el.offsetHeight,op:1,gor:true,esik:{zahir:.5,batin:.55,hafiza:.6,ahir:.9}[anahtar]||0}; etk.push(o); return o; }
+function etkOlc(){ etk.forEach(function(e){ var d=e.el.style.display; e.el.style.display='block'; e.w=e.el.offsetWidth; e.h=e.el.offsetHeight; e.el.style.display=d; }); }
+
+/* arka ışık */
+[[-20,15,-24,0x1f8fa6,50,.2],[20,13,-24,0x1f9f8e,50,.18],[0,22,-20,0xffb35c,34,.12]].forEach(function(b){ var s=isik(b[3],b[4],b[5]); s.position.set(b[0],b[1],b[2]); S.add(s); });
+
+/* ---- Levh-i Mahfuz-u A'zam: sabit altın levha ---- */
+var mahfuz=new THREE.Group(); mahfuz.position.set(0,19.3,-1.2); S.add(mahfuz);
+var mahfuzT=doku(1024,1024,function(x){ var m=512,rn=rasgele(11),i,a;
+  var g=x.createRadialGradient(m,m,10,m,m,m); g.addColorStop(0,'#fffbe8'); g.addColorStop(.1,'#f3d688'); g.addColorStop(.3,'#dba84a'); g.addColorStop(.62,'#b47f2c'); g.addColorStop(1,'#8c5f1e'); x.fillStyle=g; x.beginPath(); x.arc(m,m,m,0,6.3); x.fill();
+  x.strokeStyle='rgba(255,236,178,.9)'; x.lineCap='round';
+  [[500,7],[474,2.5],[336,3],[214,2.5],[120,2]].forEach(function(r){ x.lineWidth=r[1]; x.beginPath(); x.arc(m,m,r[0],0,6.3); x.stroke(); });
+  function yildiz(r1,r2,n,d,w){ x.lineWidth=w; x.beginPath(); for(var i=0;i<=2*n;i++){ var a=d+i*Math.PI/n,r=i%2?r2:r1; x.lineTo(m+Math.cos(a)*r,m+Math.sin(a)*r); } x.closePath(); x.stroke(); }
+  yildiz(330,236,16,0,3); yildiz(330,236,16,Math.PI/16,1.5); yildiz(210,128,8,Math.PI/8,3); yildiz(116,62,8,0,2.5);
+  x.strokeStyle='rgba(255,240,196,.82)'; x.lineWidth=5.5;
+  for(var r=356;r<=458;r+=20.4){ a=rn()*.2; while(a<6.25){ var l=.025+rn()*.085; x.beginPath(); x.arc(m,m,r,a,Math.min(a+l,6.27)); x.stroke(); a+=l+.022+rn()*.03; } }
+  x.fillStyle='rgba(255,236,178,.9)'; for(i=0;i<48;i++){ a=i/48*6.283; x.beginPath(); x.arc(m+Math.cos(a)*487,m+Math.sin(a)*487,3.2,0,6.3); x.fill(); } }); yeniden.pop();
+(function(){ var egim=new THREE.Group(); egim.rotation.x=-.92; mahfuz.add(egim);
+  egim.add(new THREE.Mesh(new THREE.CircleGeometry(5.05,96),new THREE.MeshBasicMaterial({map:mahfuzT,side:THREE.DoubleSide})));
+  var cem=new THREE.Mesh(new THREE.TorusGeometry(5.1,.13,14,128),new THREE.MeshStandardMaterial({color:0xe8c46a,metalness:.85,roughness:.28,emissive:0x8a6414,emissiveIntensity:.9})); egim.add(cem);
+  var dis=new THREE.Mesh(new THREE.RingGeometry(5.5,5.56,128),new THREE.MeshBasicMaterial({color:0xf7e2a8,side:THREE.DoubleSide,transparent:true,opacity:.5})); egim.add(dis);
+  var dis2=new THREE.Mesh(new THREE.RingGeometry(5.95,5.98,128),new THREE.MeshBasicMaterial({color:0xf7e2a8,side:THREE.DoubleSide,transparent:true,opacity:.25})); egim.add(dis2); })();
+var HALE={};
+function hale(ad,kok,renk,boy,op,pos){ var s=isik(renk,boy,op); s.userData.anim=true; if(pos) s.position.copy(pos); kok.add(s); HALE[ad]={s:s,op:op,kok:kok,faz:Object.keys(HALE).length*1.7}; }
+hale('mahfuz',mahfuz,0xffd27a,21,.42,V(0,0,-1.5));
+kaydet('mahfuz',mahfuz);
+etiket("Levh-i Mahfuz-u A'zam",'sabit ve daim','var(--altin2)',V(0,23.2,-4.6),'mahfuz',3);
+
+/* ---- iki defter ---- */
+function sayfaDoku(murekkep,ayet,cizim){ return doku(512,704,function(x,w,h){ var rn=rasgele(cizim?23:41),i,y;
+  var g=x.createLinearGradient(0,0,w,0); if(ayet){ g.addColorStop(0,'#cdbb90'); g.addColorStop(.2,'#f1e4c2'); g.addColorStop(1,'#f8efd6'); } else { g.addColorStop(0,'#f8efd6'); g.addColorStop(.8,'#f1e4c2'); g.addColorStop(1,'#cdbb90'); }
+  x.fillStyle=g; x.fillRect(0,0,w,h); x.strokeStyle=murekkep; x.fillStyle=murekkep; x.lineCap='round';
+  x.globalAlpha=.75; x.lineWidth=5; x.strokeRect(26,26,w-52,h-52); x.lineWidth=1.5; x.strokeRect(38,38,w-76,h-76); x.globalAlpha=1;
+  function satirlar(y0,y1){ x.globalAlpha=.6; x.lineWidth=7; for(y=y0;y<=y1;y+=42){ var a=70; while(a<w-80){ var l=18+rn()*70; if(a+l>w-70) l=w-70-a; x.beginPath(); x.moveTo(w-a,y); x.lineTo(w-a-l,y+(rn()-.5)*5); x.stroke(); a+=l+16+rn()*12; } } x.globalAlpha=1; }
+  if(ayet){ x.font='700 66px '+ARF; x.textAlign='center'; x.textBaseline='middle'; try{ x.direction='rtl'; }catch(e){}
+    var k=ayet.split(' '),L=[],c=''; k.forEach(function(s){ var d=c?c+' '+s:s; if(x.measureText(d).width>w-110&&c){ L.push(c); c=s; } else c=d; }); if(c) L.push(c);
+    L.forEach(function(s,i){ x.fillText(s,w/2,128+i*104); }); var alt=128+L.length*104-30;
+    x.lineWidth=2; x.beginPath(); x.moveTo(110,alt); x.lineTo(w-110,alt); x.stroke(); x.beginPath(); x.arc(w/2,alt,7,0,6.3); x.fill(); satirlar(alt+50,h-70);
+  } else if(cizim==='program'){ /* şecere: asıldan dallara program ve fihriste */
+    x.lineWidth=5; var kok=[w/2,560]; x.beginPath(); x.arc(kok[0],kok[1],15,0,6.3); x.fill();
+    [[-150,400],[0,380],[150,400]].forEach(function(d,j){ var ax=w/2+d[0], ay=d[1]; x.beginPath(); x.moveTo(kok[0],kok[1]); x.quadraticCurveTo(kok[0],ay+60,ax,ay); x.stroke(); x.beginPath(); x.arc(ax,ay,10,0,6.3); x.fill();
+      [[-46,-110],[0,-130],[46,-110]].forEach(function(e){ x.lineWidth=3; x.beginPath(); x.moveTo(ax,ay); x.quadraticCurveTo(ax,ay-60,ax+e[0],ay+e[1]); x.stroke(); x.beginPath(); x.arc(ax+e[0],ay+e[1],6,0,6.3); x.fill(); x.lineWidth=5; }); });
+    satirlar(80,206); x.globalAlpha=.6; x.lineWidth=6; for(i=0;i<3;i++){ x.beginPath(); x.moveTo(150,610+i*18); x.lineTo(w-150,610+i*18); x.stroke(); } x.globalAlpha=1;
+  } else { /* mistar: ölçü çizgileri, miktar ve şekil */
+    x.lineWidth=3; for(i=0;i<5;i++){ y=96+i*34; x.globalAlpha=.4; x.beginPath(); x.moveTo(64,y); x.lineTo(w-64,y); x.stroke(); } x.globalAlpha=1;
+    x.lineWidth=4; x.beginPath(); x.moveTo(70,300); x.lineTo(w-70,300); x.stroke(); for(i=0;i<=24;i++){ var tx=70+i*(w-140)/24; x.beginPath(); x.moveTo(tx,300); x.lineTo(tx,300-(i%4?12:26)); x.stroke(); }
+    x.lineWidth=5; x.beginPath(); x.arc(150,420,58,0,6.3); x.stroke(); x.strokeRect(266,366,108,108); x.beginPath(); x.moveTo(430,474); x.lineTo(470,362); x.lineTo(486,474); x.closePath(); x.stroke();
+    x.lineWidth=2; x.beginPath(); x.moveTo(150,420); x.lineTo(208,420); x.moveTo(92,500); x.lineTo(208,500); x.moveTo(266,500); x.lineTo(374,500); x.stroke(); satirlar(552,640); } }); }
+function defter(renk,murekkep,ayet,cizim){ var g=new THREE.Group(), ic=new THREE.Group(); g.add(ic); ic.scale.setScalar(1.22);
+  var kapak=new THREE.MeshStandardMaterial({color:renk,metalness:.35,roughness:.42,emissive:renk,emissiveIntensity:.08});
+  var kagit=new THREE.MeshStandardMaterial({color:0xe9dcb6,roughness:.9,emissive:0x5a4e30,emissiveIntensity:.5});
+  [-1,1].forEach(function(yon){ var yari=new THREE.Group(); yari.rotation.y=-yon*.2; ic.add(yari);
+    var k=new THREE.Mesh(new THREE.BoxGeometry(2.78,3.74,.1),kapak); k.position.set(yon*1.41,0,-.2); yari.add(k);
+    var b=new THREE.Mesh(new THREE.BoxGeometry(2.52,3.42,.18),kagit); b.position.set(yon*1.3,0,-.07); yari.add(b);
+    var sg=new THREE.PlaneGeometry(2.5,3.4,14,1), p=sg.attributes.position; for(var i=0;i<p.count;i++){ var u=(p.getX(i)+1.25)/2.5; if(yon<0) u=1-u; p.setX(i,yon*u*2.5); p.setZ(i,.04+.36*Math.sin(Math.PI*Math.pow(u,.62))*(1-.3*u)); } sg.computeVertexNormals();
+    var t=sayfaDoku(murekkep,yon>0?ayet:null,cizim);
+    yari.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}))); });
+  var sirt=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,3.74,12),kapak); sirt.position.z=-.24; ic.add(sirt);
+  var serit=new THREE.Mesh(new THREE.BoxGeometry(.13,1.1,.02),new THREE.MeshStandardMaterial({color:0xe8c46a,emissive:0x8a6414,metalness:.6,roughness:.4})); serit.position.set(.2,-2.2,.05); ic.add(serit);
+  var toz=[]; for(var i=0;i<(KUCUK?5:8);i++){ var s=isik(renk,.34,.9); s.userData={anim:true,f:i/8,x:(i%2?1:-1)*(.5+((i*37)%10)/6),z:.6+((i*13)%7)/9}; g.add(s); toz.push(s); }
+  g.userData.toz=toz; return g; }
+/* âyet sağ sayfada (Arapça sağdan başlar), şema sol sayfada */
+var imam=defter(RENK.imam,'#24347a',D.ar.yasin.ar,'program'); imam.position.set(-10.7,13.9,0); imam.rotation.set(-.2,.44,0); S.add(imam); golge(imam);
+var kit=defter(RENK.kitab,'#0f5a44',D.ar.enam.ar,'mistar'); kit.position.set(10.7,13.9,0); kit.rotation.set(-.2,-.44,0); S.add(kit); golge(kit);
+hale('imam',imam,RENK.imam,13,.3,V(0,0,-1.6)); hale('kitab',kit,RENK.kitab,13,.3,V(0,0,-1.6));
+kaydet('imam',imam); kaydet('kitab',kit);
+etiket('İmam-ı Mübin','kader defteri','var(--imam)',V(-10.7,16.9,0),'imam',3);
+etiket('Kitab-ı Mübin','kudret defteri','var(--kitab)',V(10.7,16.9,0),'kitab',3);
+
+/* ---- akışlar ---- */
+var AKIS={};
+function akis(ad,egri,renk,adet,kesik){ var g=new THREE.Group();
+  var tup=new THREE.Mesh(new THREE.TubeGeometry(egri,44,kesik?.022:.034,5,false),new THREE.MeshBasicMaterial({color:renk,transparent:true,opacity:kesik?.3:.42,depthWrite:false})); g.add(tup);
+  var uc=new THREE.Mesh(new THREE.ConeGeometry(.17,.5,10),new THREE.MeshBasicMaterial({color:renk,transparent:true,opacity:.95})); uc.position.copy(egri.getPoint(.985)); uc.quaternion.setFromUnitVectors(V(0,1,0),egri.getTangent(.985).normalize()); g.add(uc);
+  var p=[]; for(var i=0;i<adet;i++){ var s=isik(renk,.7,.95); s.userData={anim:true,f:i/adet}; s.position.copy(egri.getPoint(i/adet)); g.add(s); p.push(s); }
+  g.userData.egri=egri; g.userData.p=p; g.userData.tup=tup; g.userData.uc=uc; S.add(g); kaydet(ad,g); (AKIS[ad]=AKIS[ad]||[]).push(g); return g; }
+akis('f_defter',yol(V(-3.9,18.1,1.4),V(-9.9,16.6,.5),V(-8.4,18.9,1)),RENK.mahfuz,4);
+akis('f_defter',yol(V(3.9,18.1,1.4),V(9.9,16.6,.5),V(8.4,18.9,1)),RENK.mahfuz,4);
+
+/* ---- Levh-i Mahv-İsbat: zamanın sahifesi ---- */
+var serit=new THREE.Group(); serit.position.set(0,9.7,0); serit.rotation.x=-.42; S.add(serit);
+var SW=31, SH=2.7;
+function dalga(x,t){ return Math.sin(x*.36+t*1.05)*.44+Math.sin(x*.15-t*.55)*.26; }
+var seritT=doku(1024,128,function(x,w,h){ var g=x.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(207,215,234,0)'); g.addColorStop(.14,'rgba(207,215,234,.5)'); g.addColorStop(.5,'rgba(232,238,252,.72)'); g.addColorStop(.86,'rgba(207,215,234,.5)'); g.addColorStop(1,'rgba(207,215,234,0)'); x.fillStyle=g; x.fillRect(0,0,w,h);
+  x.globalCompositeOperation='source-atop'; x.fillStyle='rgba(255,255,255,.95)'; x.fillRect(0,0,w,5); x.fillRect(0,h-5,w,5); x.fillStyle='rgba(255,255,255,.22)'; [34,64,94].forEach(function(y){ x.fillRect(0,y,w,1.5); }); x.globalCompositeOperation='source-over'; }); yeniden.pop();
+var sg=new THREE.PlaneGeometry(SW,SH,110,6);
+var seritM=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({map:seritT,transparent:true,opacity:.62,side:THREE.DoubleSide,depthWrite:false})); serit.add(seritM);
+var HARF=['ا','ب','ج','د','ه','و','ز','ح','ط','ي','ك','ل','م','ن','س','ع','ف','ص','ق','ر','ش','ت','كن','هو'];
+var harfT=HARF.map(function(h){ return doku(128,128,function(x){ x.font='700 '+(h.length>1?70:88)+'px '+ARF; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff'; x.shadowColor='rgba(255,255,255,.9)'; x.shadowBlur=10; x.fillText(h,64,58); }); });
+var harfler=[], hg=new THREE.PlaneGeometry(.92,.92);
+(function(){ var n=KUCUK?34:48, rn=rasgele(5); for(var i=0;i<n;i++){ var m=new THREE.Mesh(hg,new THREE.MeshBasicMaterial({map:harfT[i%harfT.length],transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})); m.userData={anim:true,x:-12.5+25*((i+rn()*.6)/n),y:(i%3-1)*.78+(rn()-.5)*.2,b:.8+rn()*.45}; m.renderOrder=3; serit.add(m); harfler.push(m); } })();
+var yazan=isik(0xfff0c0,2.4,.0); yazan.userData.anim=true; serit.add(yazan);   /* yazılan yerin parıltısı */
+kaydet('mahv',serit);
+etiket('Levh-i Mahv-İsbat','zamanın sahifesi','var(--mahv)',V(0,11.9,-1),'mahv',3);
+var eI=yol(V(-9.3,11.5,1),V(-5.2,9.95,.9),V(-8.9,9.6,1.9)), eK=yol(V(9.3,11.5,1),V(5.2,9.95,.9),V(8.9,9.6,1.9));
+akis('f_imla',eI,RENK.imam,7); akis('f_istinsah',eK,RENK.kitab,7);
+etiket('imlâ','','var(--imam)',V(-9.3,9.5,1.9),'f_imla',1,'ak');
+etiket('istinsah','','var(--kitab)',V(9.5,9.5,1.9),'f_istinsah',1,'ak');
+
+/* ---- âlem-i şehadet zemini ---- */
+var zeminT=doku(512,512,function(x){ var g=x.createRadialGradient(256,256,0,256,256,256); g.addColorStop(0,'rgba(52,122,84,.9)'); g.addColorStop(.45,'rgba(26,74,54,.86)'); g.addColorStop(.82,'rgba(12,40,34,.7)'); g.addColorStop(1,'rgba(8,24,24,0)'); x.fillStyle=g; x.fillRect(0,0,512,512);
+  x.strokeStyle='rgba(160,214,150,.2)'; x.lineWidth=1.5; [60,112,164,214].forEach(function(r){ x.beginPath(); x.arc(256,256,r,0,6.3); x.stroke(); }); for(var i=0;i<24;i++){ var a=i/24*6.283; x.beginPath(); x.moveTo(256+Math.cos(a)*60,256+Math.sin(a)*60); x.lineTo(256+Math.cos(a)*214,256+Math.sin(a)*214); x.globalAlpha=.5; x.stroke(); x.globalAlpha=1; } }); yeniden.pop();
+var zemin=new THREE.Mesh(new THREE.CylinderGeometry(11,11.3,.6,96),new THREE.MeshStandardMaterial({color:0x2b6b4e,roughness:.95,envMapIntensity:.2})); zemin.position.y=-.3; S.add(zemin);
+var zalt=new THREE.Mesh(new THREE.CylinderGeometry(11.6,11.8,.4,96),new THREE.MeshStandardMaterial({color:0xb3a07a,roughness:.9,envMapIntensity:.2})); zalt.position.y=-.55; S.add(zalt);
+var zk=new THREE.Mesh(new THREE.TorusGeometry(11.02,.07,8,128),new THREE.MeshStandardMaterial({color:0xffc65c,metalness:.5,roughness:.35})); zk.rotation.x=Math.PI/2; zk.position.y=.02; S.add(zk);
+[zemin,zalt].forEach(function(x){ x.receiveShadow=true; });
+etiket('Âlem-i şehadet','vücud-u haricî','var(--sehadet)',V(-8.2,.5,6.4),'zemin',2);
+
+/* ---- ölçekler ---- */
+var OLCEK={}, aktif=null;
+function fib(n,r){ var o=[],g=Math.PI*(3-Math.sqrt(5)); for(var i=0;i<n;i++){ var y=1-(i/(n-1))*2,rr=Math.sqrt(1-y*y),t=g*i; o.push(V(Math.cos(t)*rr*r,y*r,Math.sin(t)*rr*r)); } return o; }
+function dalGeo(nok,r0,r1,seg,us){ var egri=new THREE.CatmullRomCurve3(nok), rad=7, g=new THREE.TubeGeometry(egri,seg,1,rad,false), p=g.attributes.position, c=new THREE.Vector3(), v=new THREE.Vector3();
+  for(var i=0;i<p.count;i++){ var u=Math.floor(i/(rad+1))/seg; egri.getPointAt(u,c); v.fromBufferAttribute(p,i).sub(c).multiplyScalar(r1+(r0-r1)*Math.pow(1-u,us||1)).add(c); p.setXYZ(i,v.x,v.y,v.z); } g.computeVertexNormals(); return {g:g,egri:egri}; }
+function genelBuyut(buyur,ah){ return function(b){ var s=yum(b); buyur.scale.setScalar(Math.max(.0001,s)); buyur.visible=s>.003; if(ah){ var s3=yum((b-.7)/.3); ah.scale.setScalar(Math.max(.0001,s3)); ah.visible=s3>.003; } }; }
+
+function agacKur(){
+  var g=new THREE.Group(), buyur=new THREE.Group(), zh=new THREE.Group(), bt=new THREE.Group(), ah=new THREE.Group(), ev=new THREE.Group(), rn=rasgele(19);
+  var kabuk=new THREE.MeshStandardMaterial({color:0xa87648,roughness:.9,emissive:0x2c1a0a,emissiveIntensity:.5});
+  var ozM=new THREE.MeshBasicMaterial({color:RENK.batin,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false});
+  var ozYol=[];
+  function dal(nok,r0,r1,us,oz){ var d=dalGeo(nok,r0,r1,14,us); zh.add(new THREE.Mesh(d.g,kabuk)); if(oz){ var m=new THREE.Mesh(new THREE.TubeGeometry(d.egri,16,.04,5,false),ozM); m.renderOrder=5; bt.add(m); ozYol.push(d.egri); } return d.egri; }
+  dal([V(0,-.1,0),V(.14,1.1,.06),V(-.1,2.3,-.06),V(.05,3.5,.03)],.62,.3,1.9,true);
+  var uclar=[];
+  for(var i=0;i<6;i++){ var a=i/6*6.283+.4+(rn()-.5)*.4, r=i===5?0.25:2.2+rn()*.6, y=i===5?6.9:5.1+rn()*.9, uc=V(Math.cos(a)*r,y,Math.sin(a)*r);
+    var e=dal([V(.05,3.3,.03),V(Math.cos(a)*r*.35,4.1+rn()*.2,Math.sin(a)*r*.35),V(Math.cos(a)*r*.75,4.7+(y-5)*.5,Math.sin(a)*r*.75),uc],.27,.07,1,true); uclar.push(uc);
+    for(var j=0;j<2;j++){ var bs=e.getPointAt(.5+j*.18), a2=a+(j?1:-1)*(.7+rn()*.4), u2=bs.clone().add(V(Math.cos(a2)*(1.1+rn()*.5),.7+rn()*.7,Math.sin(a2)*(1.1+rn()*.5))); dal([bs,bs.clone().lerp(u2,.5).add(V(0,.18,0)),u2],.09,.03,1,false); uclar.push(u2); } }
+  for(var i=0;i<5;i++){ var a=i/5*6.283+.3; dal([V(0,.25,0),V(Math.cos(a)*.7,.12,Math.sin(a)*.7),V(Math.cos(a)*1.7,-.02,Math.sin(a)*1.7)],.2,.03,1.3,false); }
+  /* yapraklar: hulle */
+  var sh=new THREE.Shape(); sh.moveTo(0,0); sh.bezierCurveTo(.1,.2,.4,.17,.58,0); sh.bezierCurveTo(.4,-.17,.1,-.2,0,0);
+  var adet=KUCUK?36:56, yap=new THREE.InstancedMesh(new THREE.ShapeGeometry(sh,5),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,side:THREE.DoubleSide,emissive:0x123f22,emissiveIntensity:.5}),uclar.length*adet), o=new THREE.Object3D(), col=new THREE.Color(), n=0;
+  uclar.forEach(function(u){ for(var k=0;k<adet;k++){ var rr=.35+Math.pow(rn(),.6)*.95, t=rn()*6.283, f=Math.acos(2*rn()-1); o.position.set(u.x+rr*Math.sin(f)*Math.cos(t),u.y+rr*Math.cos(f)*.8+.1,u.z+rr*Math.sin(f)*Math.sin(t)); o.rotation.set(rn()*6.283,rn()*6.283,rn()*6.283); o.scale.setScalar(.7+rn()*.7); o.updateMatrix(); yap.setMatrixAt(n,o.matrix); col.setHSL(.26+rn()*.1,.45+rn()*.2,.2+rn()*.2); yap.setColorAt(n,col); n++; } });
+  yap.instanceMatrix.needsUpdate=true; if(yap.instanceColor) yap.instanceColor.needsUpdate=true;
+  var yapP=new THREE.Group(); yapP.position.y=4.5; yap.position.y=-4.5; yapP.add(yap); zh.add(yapP);
+  /* bâtın: iç makine, öz suyu */
+  var ozP=[]; for(var i=0;i<(KUCUK?8:14);i++){ var s=isik(RENK.batin,.42,.95,true); s.userData={anim:true,f:rn(),e:ozYol[i%ozYol.length],h:.25+rn()*.2}; bt.add(s); ozP.push(s); }
+  /* meyveler: âhir */
+  var meyP=new THREE.Group(); meyP.position.y=4.5; ah.position.y=-4.5; meyP.add(ah); var meyveler=[];
+  var mm=new THREE.MeshStandardMaterial({color:0xe04a36,roughness:.35,emissive:0x7a1c0c,emissiveIntensity:.8});
+  uclar.forEach(function(u,i){ if(i%2&&i!==5) return; var yon=V(u.x,0,u.z); if(yon.length()<.5) yon.set(.6,0,.9); yon.normalize(); var p=u.clone().add(yon.multiplyScalar(.95)).add(V(0,-.75,0));
+    var m=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),mm); m.position.copy(p); ah.add(m); var c=isik(RENK.ahir,.5,.9,true); c.position.copy(p); ah.add(c); meyveler.push(p.clone()); });
+  meyveler.sort(function(a,b){ return b.z-a.z; });
+  /* evvel: asıl çekirdek */
+  var tohum=new THREE.Mesh(new THREE.SphereGeometry(.34,24,16),new THREE.MeshStandardMaterial({color:0xdfe7ff,emissive:RENK.evvel,emissiveIntensity:1.1,roughness:.3})); tohum.scale.set(1,.72,.8); tohum.position.y=.3; ev.add(tohum);
+  var tI=isik(RENK.evvel,2.6,.95,true); tI.position.y=.3; ev.add(tI);
+  buyur.add(zh); buyur.add(bt); buyur.add(meyP); g.add(buyur); g.add(ev);
+  var sagM=meyveler.filter(function(p){ return p.x>0; })[0]||meyveler[0], solM=meyveler.filter(function(p){ return p.x<0; })[0]||meyveler[1];
+  return {g:g, p:{zahir:zh,batin:bt,ahir:ah,evvel:ev,hafiza:ah}, ozP:ozP, tepe:7.9,
+    buyut:function(b){ var s1=yum(b/.62), s2=yum((b-.3)/.45), s3=yum((b-.74)/.26); buyur.scale.setScalar(Math.max(.0001,s1)); buyur.visible=s1>.003; yapP.scale.setScalar(Math.max(.0001,s2)); meyP.scale.setScalar(Math.max(.0001,s3)); meyP.visible=s3>.003; },
+    nok:{evvel:V(0,.3,0),ahir:solM,ust:V(0,7.9,0),hafiza:sagM},
+    et:[['Evvel','asıl çekirdek','var(--imam)',V(2.6,.5,2.6),'evvel'],['Âhir','meyvedeki çekirdek','var(--imam)',sagM.clone().add(V(1.6,.4,.6)),'ahir'],['Zâhir','hulle','#9bdc9b',V(-3.9,6.6,.6),'zahir'],['Bâtın','makine','var(--kitab)',V(-2.1,2.3,1.6),'batin']]};
+}
+function insanKur(){
+  var g=new THREE.Group(), buyur=new THREE.Group(), zh=new THREE.Group(), bt=new THREE.Group(), ah=new THREE.Group(), ev=new THREE.Group(), hf=new THREE.Group(), bas=null;
+  var prof=[[0,0],[.66,0],[.62,.25],[.44,1.5],[.52,2.05],[.5,2.3],[.2,2.5],[.17,2.66]].map(function(p){ return new THREE.Vector2(p[0],p[1]); }), lg=new THREE.LatheGeometry(prof,28), kg=new THREE.SphereGeometry(.36,24,18);
+  function insan(x,z,s,renk,op,em){ var f=new THREE.Group(), m=new THREE.MeshStandardMaterial({color:renk,roughness:.55,transparent:op<1,opacity:op,emissive:em||0x000000,emissiveIntensity:.8,depthWrite:op>=1});
+    f.add(new THREE.Mesh(lg,m)); var b=new THREE.Mesh(kg,m); b.position.y=2.98; f.add(b); f.position.set(x,0,z); f.scale.setScalar(s); return f; }
+  var gogus=[];
+  for(var i=0;i<7;i++){ var d=i-3, x=d*2.75, z=-Math.abs(d)*1.15, s=d===0?1.62:1.3-Math.abs(d)*.11;
+    if(d<0){ ev.add(insan(x,z,s,0x90a8ff,.62-(-d-1)*.16,0x2a3c9a)); var e=isik(RENK.evvel,2.4-(-d)*.3,.5); e.position.set(x,1.7*s,z); ev.add(e); }
+    else if(d>0){ ah.add(insan(x,z,s,0xcfdcff,.6-(d-1)*.16,0x4a5cae)); var a=isik(RENK.ahir,2.4-d*.3,.45); a.position.set(x,1.7*s,z); ah.add(a); }
+    else { zh.add(insan(x,z,s,0xe0c9a2,1,0x2e2416)); bas=V(x,2.98*s,z); }
+    gogus.push(V(x,1.75*s,z+.1)); }
+  var zincir=new THREE.CatmullRomCurve3(gogus);
+  zh.add(new THREE.Mesh(new THREE.TubeGeometry(zincir,60,.035,5,false),new THREE.MeshBasicMaterial({color:0xcfd7ea,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false})));
+  var hz=isik(RENK.hafiza,1.9,1,true); hz.position.copy(bas); hf.add(hz); var hc=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),new THREE.MeshBasicMaterial({color:0xfff3c4,depthTest:false})); hc.position.copy(bas); hc.renderOrder=7; hf.add(hc);
+  var hy=new THREE.Mesh(new THREE.TorusGeometry(.78,.03,8,64),new THREE.MeshBasicMaterial({color:0xc9b8ff,transparent:true,opacity:.9})); hy.position.copy(bas); hy.scale.setScalar(1.3); hy.rotation.x=1.25; bt.add(hy);
+  var hy2=hy.clone(); hy2.scale.setScalar(1.75); hy2.rotation.set(1.05,.5,0); hy2.material=hy.material.clone(); hy2.material.opacity=.5; bt.add(hy2);
+  var hi=isik(0xb9a6ff,4.2,.4); hi.position.copy(bas).add(V(0,.1,0)); bt.add(hi);
+  buyur.add(zh); buyur.add(bt); buyur.add(hf); g.add(buyur); g.add(ah); g.add(ev);
+  var bb=genelBuyut(buyur);
+  return {g:g, p:{zahir:zh,batin:bt,ahir:ah,evvel:ev,hafiza:hf}, tepe:bas.y+.5,
+    buyut:function(b){ bb(b); var s=yum((b-.6)/.4); ah.scale.setScalar(Math.max(.0001,s)); ah.visible=s>.003; },
+    nok:{evvel:V(-5.5,2.4,-2.3),ahir:V(5.5,2.4,-2.3),ust:V(0,bas.y+.5,0),hafiza:bas.clone()},
+    et:[['Ecdad','asıl · Evvel','var(--imam)',V(-5.6,4.6,-2.3),'evvel'],['Ensal','nesil · Âhir','var(--imam)',V(5.6,4.6,-2.3),'ahir'],['Kuvve-i hâfıza','küçük Levh-i Mahfuz','var(--altin2)',V(0,bas.y+1.15,0),'hafiza'],['Kuvve-i hayaliye','âlem-i misal nümunesi','#c9b8ff',V(0,-1.9,4.6),'batin']]};
+}
+function arzKur(){
+  var g=new THREE.Group(), buyur=new THREE.Group(), zh=new THREE.Group(), bt=new THREE.Group(), ah=new THREE.Group(), ev=new THREE.Group(), my=4.1, rn=rasgele(31);
+  var t=doku(1024,512,function(x,w,h){ var gr=x.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#bfd8ee'); gr.addColorStop(.12,'#2f6fa8'); gr.addColorStop(.5,'#1f5f9c'); gr.addColorStop(.88,'#2f6fa8'); gr.addColorStop(1,'#d8e8f4'); x.fillStyle=gr; x.fillRect(0,0,w,h); var r=rasgele(77);
+    for(var k=0;k<9;k++){ var cx=r()*w, cy=h*(.2+r()*.6), n=16+r()*18; for(var i=0;i<n;i++){ var px=cx+(r()-.5)*190, py=cy+(r()-.5)*120, rr=14+r()*38; x.fillStyle=r()<.3?'#8a8a52':(r()<.5?'#3f8a4a':'#2f7440'); [0,w,-w].forEach(function(d){ x.beginPath(); x.ellipse(px+d,py,rr*1.25,rr*.8,r()*3,0,6.3); x.fill(); }); } }
+    x.fillStyle='rgba(255,255,255,.5)'; for(var i=0;i<46;i++){ var px=r()*w, py=r()*h, l=40+r()*110; x.beginPath(); x.ellipse(px,py,l,5+r()*9,(r()-.5)*.5,0,6.3); x.fill(); }
+    x.fillStyle='rgba(240,248,255,.9)'; x.fillRect(0,0,w,20); x.fillRect(0,h-22,w,22); }); yeniden.pop();
+  var kure=new THREE.Mesh(new THREE.SphereGeometry(3,56,40),new THREE.MeshStandardMaterial({map:t,roughness:.75,emissive:0x0a2540,emissiveIntensity:.7})); kure.position.y=my; kure.rotation.z=.4; zh.add(kure);
+  var hava=new THREE.Mesh(new THREE.SphereGeometry(3.22,40,28),new THREE.MeshBasicMaterial({color:0x6fb6ff,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false})); hava.position.y=my; zh.add(hava);
+  var hI=isik(0x4f9cf0,11,.3); hI.position.set(0,my,-1); zh.add(hI);
+  var oz=isik(0xff9a3a,3.4,.42,true); oz.position.y=my; bt.add(oz); var oz2=isik(0xffe0a0,1.2,.5,true); oz2.position.y=my; bt.add(oz2);
+  var egim=1.25, hal=new THREE.Mesh(new THREE.TorusGeometry(5.3,.028,6,128),new THREE.MeshBasicMaterial({color:0xcfd7ea,transparent:true,opacity:.6})); hal.position.y=my; hal.rotation.x=egim; zh.add(hal);
+  function hn(a){ return V(Math.cos(a)*5.3,my+Math.sin(a)*5.3*Math.cos(egim),Math.sin(a)*5.3*Math.sin(egim)); }
+  var pe=hn(3.5), pa=hn(-.36);
+  [[ev,pe,RENK.evvel],[ah,pa,RENK.ahir]].forEach(function(q){ var s=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),new THREE.MeshBasicMaterial({color:0xffffff})); s.position.copy(q[1]); q[0].add(s); var i=isik(q[2],2.2,.9); i.position.copy(q[1]); q[0].add(i); });
+  for(var i=1;i<6;i++){ var s=isik(0xcfd7ea,.5,.8); s.position.copy(hn(3.5-i*.643)); zh.add(s); }
+  buyur.add(zh); buyur.add(bt); g.add(buyur); g.add(ah); g.add(ev);
+  return {g:g, p:{zahir:zh,batin:bt,ahir:ah,evvel:ev,hafiza:ah}, don:kure, tepe:my+3.2, buyut:genelBuyut(buyur),
+    nok:{evvel:pe.clone(),ahir:pa.clone(),ust:V(0,my+3.1,0),hafiza:pa.clone()},
+    et:[['Mazi','Evvel','var(--imam)',pe.clone().add(V(-.3,.7,0)),'evvel'],['Müstakbel','Âhir','var(--imam)',pa.clone().add(V(.3,.7,0)),'ahir'],['Zâhir','arzın yüzü','#9bdc9b',V(-2.9,my+3.1,.4),'zahir'],['Bâtın','iç işleyiş','var(--kitab)',V(2.2,my-1.6,2.6),'batin']]};
+}
+function kainatKur(){
+  var g=new THREE.Group(), buyur=new THREE.Group(), zh=new THREE.Group(), bt=new THREE.Group(), ah=new THREE.Group(), ev=new THREE.Group(), my=4.2, egim=new THREE.Group(), rn=rasgele(53);
+  egim.position.y=my; egim.rotation.set(.62,0,.1); var don=new THREE.Group(); egim.add(don);
+  var n=KUCUK?1700:3000, p=new Float32Array(n*3), c=new Float32Array(n*3), col=new THREE.Color();
+  for(var i=0;i<n;i++){ var kol=i%3, t=Math.pow(rn(),.75), r=.3+t*6.4, a=kol/3*6.283+t*4.4+(rn()-.5)*(.9-t*.5), y=(rn()-.5)*(1-t)*1.1; p[i*3]=Math.cos(a)*r; p[i*3+1]=y; p[i*3+2]=Math.sin(a)*r;
+    col.setHSL(.1+t*.52+(rn()-.5)*.06,.75,.5+(1-t)*.25); c[i*3]=col.r; c[i*3+1]=col.g; c[i*3+2]=col.b; }
+  var gm=new THREE.BufferGeometry(); gm.setAttribute('position',new THREE.BufferAttribute(p,3)); gm.setAttribute('color',new THREE.BufferAttribute(c,3));
+  don.add(new THREE.Points(gm,new THREE.PointsMaterial({map:isikT,size:.36,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false})));
+  zh.add(egim);
+  var oz=isik(0xffe2a0,5.2,.7); oz.position.y=my; bt.add(oz);
+  var e=isik(0xffffff,1.7,1,true); e.position.y=my; ev.add(e); var e2=isik(RENK.evvel,3.4,.7); e2.position.y=my; ev.add(e2);
+  var cevre=[]; for(var i=0;i<9;i++){ var a=i/9*6.283+.35, v=V(Math.cos(a)*7.1,0,Math.sin(a)*7.1).applyEuler(egim.rotation).add(V(0,my,0)), s=isik(RENK.ahir,1.2,.95); s.position.copy(v); ah.add(s); cevre.push(v); }
+  cevre.sort(function(a,b){ return b.x-a.x; });
+  buyur.add(zh); buyur.add(bt); g.add(buyur); g.add(ah); g.add(ev);
+  var bb=genelBuyut(buyur);
+  return {g:g, p:{zahir:zh,batin:bt,ahir:ah,evvel:ev,hafiza:ah}, donY:don, tepe:my+1.6,
+    buyut:function(b){ bb(b); var s=yum((b-.6)/.4); ah.scale.setScalar(Math.max(.0001,s)); ah.visible=s>.003; },
+    nok:{evvel:V(0,my,0),ahir:cevre[cevre.length-1].clone(),ust:V(0,my+1.6,0),hafiza:cevre[0].clone()},
+    et:[['Evâil','Evvel','var(--imam)',V(0,my+1.2,0),'evvel'],['Âtî','Âhir','var(--imam)',cevre[0].clone().add(V(.2,.9,0)),'ahir'],['Zâhir','kollar','#9bdc9b',V(-4.6,my+2.4,-1),'zahir'],['Bâtın','merkez','var(--kitab)',V(2.4,my-1.9,2.6),'batin']]};
+}
+var KUR={agac:agacKur,insan:insanKur,arz:arzKur,kainat:kainatKur};
+var OZEL=['zahir','batin','ahir','evvel','hafiza','f_kitabet','f_hifz','f_nesil','f_mebde'];
+var suAnki='agac', sonV=[], sonKam='genel', hepsi=true, buyume=1, buyumeH=1, kitabetE=null;
+function olcekKur(o){
+  if(aktif){ S.remove(aktif.g); OZEL.forEach(function(k){ if(k.indexOf('f_')===0) (AKIS[k]||[]).forEach(function(x){ S.remove(x); x.traverse(function(y){ if(y.geometry&&y.type==='Mesh') y.geometry.dispose(); if(y.material) y.material.dispose(); }); }); delete KAYIT[k]; delete AKIS[k]; });
+    etk=etk.filter(function(e){ if(e.olcek){ e.el.remove(); return false; } return true; }); }
+  aktif=(OLCEK[o]=OLCEK[o]||KUR[o]()); S.add(aktif.g);
+  ['zahir','batin','ahir','evvel'].forEach(function(k){ kaydet(k,aktif.p[k]); }); if(aktif.p.hafiza!==aktif.p.ahir) kaydet('hafiza',aktif.p.hafiza); else KAYIT.hafiza=KAYIT.ahir.slice();
+  var n=aktif.nok;
+  kitabetE=yol(V(0,9.25,1.1),n.ust.clone(),V(1.1,(9.25+n.ust.y)/2,2.6)); akis('f_kitabet',kitabetE,0xf7e2a8,6);
+  var eM=yol(n.evvel,V(-10.4,11.5,.5),V(-11.2,2.6,3.2)), eN=yol(n.ahir,V(-9.6,11.6,1.2),V(-8.2,5.2,4.4)), eH=yol(n.hafiza,V(3.5,18.2,1.4),V(7.6,12.6,5.2));
+  akis('f_mebde',eM,RENK.imam,5,true); akis('f_nesil',eN,RENK.ahir,5,true); akis('f_hifz',eH,RENK.hafiza,6);
+  var x; x=etiket('kitabet','','var(--altin2)',kitabetE.getPoint(.42).add(V(1.5,0,0)),'f_kitabet',1,'ak'); x.olcek=true;
+  x=etiket('hıfz','','var(--altin)',eH.getPoint(.62).add(V(.9,0,0)),'f_hifz',0,'ak'); x.olcek=true;
+  x=etiket('nesil','','var(--imam)',eN.getPoint(.55).add(V(-.4,-.5,0)),'f_nesil',0,'ak'); x=etiket('mebde','','var(--imam)',eM.getPoint(.5).add(V(-.6,0,0)),'f_mebde',0,'ak'); x.olcek=true;
+  aktif.et.forEach(function(e){ var x=etiket(e[0],e[1],e[2],e[3],e[4],2); x.olcek=true; });
+  golge(S.children[S.children.length-1]); if(aktif.g) golge(aktif.g); aktif.buyut(buyume); suAnki=o; olcekIsaretle(o); vurgula(sonV,sonKam,null,buyumeH,true);
+}
+var PAY=0, UST=0, KAM={genel:[V(0,13.4,34),V(0,10.1,0)],ust:[V(0,16.6,27),V(0,14,0)],serit:[V(0,10,30),V(0,6.1,0)],agac:[V(6.5,7.2,22),V(0,4.7,0)],imam:[V(-8.5,10.5,28),V(-5.2,7.6,0)],kitab:[V(9,13,25),V(5.6,10.6,0)]};
+var gecis=null, taban=K.position.clone(), salin=!HAREKETSIZ, salinT=0;
+function kamGit(k){ var c=KAM[k]||KAM.genel, en=(kap.clientWidth-PAY)/(kap.clientHeight-UST-(PAY?60:0)), f=en<1.2?(PAY?1.38:1.12)/en:1.15, p=c[1].clone().add(c[0].clone().sub(c[1]).multiplyScalar(f));
+  if(HAREKETSIZ){ K.position.copy(p); C.target.copy(c[1]); gecis=null; return; } gecis={p0:K.position.clone(),t0:C.target.clone(),p1:p,t1:c[1].clone(),s:0}; }
+function vurgula(v,kam,olc,b,sabitKam){
+  sonV=v||[]; sonKam=kam||'genel'; buyumeH=(b==null?1:b); hepsi=!sonV.length;
+  if(olc && olc!==suAnki){ olcekKur(olc); if(!sabitKam) kamGit(sonKam); return; }
+  var ad,i; for(ad in KAYIT) for(i=0;i<KAYIT[ad].length;i++) KAYIT[ad][i].userData.dimH=hepsi?1:DUSUK;
+  if(!hepsi) sonV.forEach(function(k){ (KAYIT[k]||[]).forEach(function(o){ o.userData.dimH=1; }); });
+  etk.forEach(function(e){ var on=hepsi||e.a==='zemin'||sonV.indexOf(e.a)>=0; e.op=on?((e.o===0&&hepsi)?0:1):(e.o<2?0:.28); });
+  if(!sabitKam) kamGit(sonKam);
+}
+SAHNE={vurgula:vurgula,olcek:function(o){ if(o!==suAnki) olcekKur(o); }};
+
+function boyut(){ var w=kap.clientWidth,h=kap.clientHeight; if(!w||!h) return; R.setSize(w,h,false); PAY=innerWidth>1050?434:0; UST=innerWidth>1050?0:46; K.aspect=w/h; K.setViewOffset(w,h,PAY/2,innerWidth>1050?26:-UST/2,w,h); etkOlc(); }
+boyut(); olcekKur('agac'); vurgula([],'genel'); if(gecis){ K.position.copy(gecis.p1); C.target.copy(gecis.t1); gecis=null; } taban.copy(K.position);
+var sonEn=K.aspect;
+function boyut2(){ boyut(); if(Math.abs(K.aspect-sonEn)>.06){ sonEn=K.aspect; kamGit(sonKam); } }
+addEventListener('resize',boyut2); if(window.ResizeObserver) new ResizeObserver(boyut2).observe(kap);
+if(document.fonts&&document.fonts.load){ Promise.all([document.fonts.load('700 66px Amiri','بم'),document.fonts.ready]).then(function(){ yeniden.forEach(function(f){ f(); }); etkOlc(); }).catch(function(){}); }
+var gorunur=true; if(window.IntersectionObserver) new IntersectionObserver(function(e){ gorunur=e[0].isIntersecting; }).observe(kap);
+C.addEventListener('start',function(){ gecis=null; salin=false; if(ipucu) ipucu.style.opacity=0; });
+C.addEventListener('end',function(){ if(!HAREKETSIZ){ taban.copy(K.position); salinT=0; salin=true; } });
+
+(function(){ var c=R.domElement, son=null; c.style.touchAction='pan-y';
+  c.addEventListener('pointerdown',function(e){ C.enabled=e.pointerType==='mouse'; if(!C.enabled){ son=e.clientX; gecis=null; salin=false; if(ipucu) ipucu.style.opacity=0; } },true);
+  c.addEventListener('pointermove',function(e){ if(son==null||e.pointerType==='mouse') return; var d=K.position.clone().sub(C.target), a=Math.atan2(d.x,d.z), y=Math.max(-1.25,Math.min(1.25,a-(e.clientX-son)*.006)); son=e.clientX; d.applyAxisAngle(V(0,1,0),y-a); K.position.copy(C.target).add(d); });
+  ['pointerup','pointercancel'].forEach(function(n){ c.addEventListener(n,function(e){ if(son==null) return; son=null; if(!HAREKETSIZ){ taban.copy(K.position); salinT=0; salin=true; } }); }); })();
+var v3=new THREE.Vector3(), EKSEN=V(0,1,0), saat=new THREE.Clock(), yerler=[];
+function etiketleriDiz(){
+  var w=kap.clientWidth,h=kap.clientHeight,ws=w-PAY,dar=w<520,i,j; yerler.length=0; yerler.push({x:PAY?250:w/2,y:PAY?96:64,w:PAY?500:w,h:PAY?96:64});
+  if(!altyazi.hidden) yerler.push({x:ws/2,y:h-(PAY?70:8),w:altyazi.offsetWidth+10,h:altyazi.offsetHeight+14});
+  var sira=etk.slice().sort(function(a,b){ return b.o-a.o; });
+  for(i=0;i<sira.length;i++){ var e=sira[i]; v3.copy(e.p).project(K);
+    var gor=e.op>0&&buyume>=e.esik&&v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02&&!(dar&&e.o<2&&hepsi);
+    if(gor){ var x=(v3.x*.5+.5)*w, y=(-v3.y*.5+.5)*h, hw=e.w/2;
+      x=Math.max(hw+6,Math.min(ws-hw-6,x)); y=Math.max(e.h+6,Math.min(h-6,y));
+      var dene=[0,-1,1,-2,2], yy=y, tamam=false;
+      for(var d=0;d<dene.length&&!tamam;d++){ yy=y+dene[d]*(e.h+3); if(yy<e.h+4||yy>h-4) continue; tamam=true; for(j=0;j<yerler.length;j++){ var q=yerler[j]; if(Math.abs(q.x-x)<(q.w+e.w)/2+4&&Math.abs((q.y-q.h/2)-(yy-e.h/2))<(q.h+e.h)/2+2){ tamam=false; break; } } }
+      if(!tamam){ if(e.o>=3) yy=y; else gor=false; }
+      if(gor){ yerler.push({x:x,y:yy,w:e.w,h:e.h}); e.el.style.transform='translate('+(x-hw).toFixed(1)+'px,'+(yy-e.h).toFixed(1)+'px)'; } }
+    if(gor!==e.gor){ e.gor=gor; e.el.style.display=gor?'block':'none'; }
+    if(e.op!==e.op0){ e.op0=e.op; e.el.style.opacity=e.op; } }
+}
+function kare(){
+  requestAnimationFrame(kare); if(!gorunur) return;
+  var dt=Math.min(.2,saat.getDelta()), t=HAREKETSIZ?0:saat.elapsedTime, i;
+  if(gecis){ gecis.s=Math.min(1,gecis.s+dt/1.5); var e=gecis.s<.5?4*gecis.s*gecis.s*gecis.s:1-Math.pow(-2*gecis.s+2,3)/2; K.position.lerpVectors(gecis.p0,gecis.p1,e); C.target.lerpVectors(gecis.t0,gecis.t1,e); if(gecis.s>=1){ gecis=null; taban.copy(K.position); salinT=0; salin=!HAREKETSIZ; } }
+  else if(salin){ salinT+=dt; v3.copy(taban).sub(C.target).applyAxisAngle(EKSEN,Math.sin(salinT*.2)*.2).add(C.target); K.position.copy(v3); }
+  if(buyume!==buyumeH){ if(HAREKETSIZ) buyume=buyumeH; else { var fark=buyumeH-buyume, hiz=(fark>0?.13:1.8)*dt; buyume=Math.abs(fark)<=hiz?buyumeH:buyume+(fark>0?hiz:-hiz); } aktif.buyut(buyume);
+    if(kitabetE){ kitabetE.v2.y=.9+(aktif.tepe-.9)*yum(buyume/.62); var kg=AKIS.f_kitabet[0]; kg.userData.tup.visible=kg.userData.uc.visible=buyume>.995; } }
+  dimIsle();
+  for(var hk in HALE){ var H=HALE[hk], on=!hepsi&&sonV.indexOf(hk)>=0; H.s.material.opacity=H.op*H.kok.userData.dim*(on?1.55+.4*Math.sin(t*2.6):1+.1*Math.sin(t*1.2+H.faz)); }
+  /* zamanın sahifesi */
+  var pa=sg.attributes.position, sd=serit.userData.dim, mOn=!hepsi&&sonV.indexOf('mahv')>=0;
+  if(!HAREKETSIZ||!serit.userData.cizildi){ for(i=0;i<pa.count;i++) pa.setZ(i,dalga(pa.getX(i),t)); pa.needsUpdate=true; serit.userData.cizildi=true; }
+  for(i=0;i<harfler.length;i++){ var m=harfler[i], u=m.userData; if(!HAREKETSIZ){ u.x+=dt*(mOn?1.25:.8); if(u.x>12.5){ u.x-=25; m.material.map=harfT[(Math.random()*harfT.length)|0]; } }
+    var k=(u.x+12.5)/25, yaz=kis((k-.04)/.1), sil=kis((k-.74)/.2), z=dalga(u.x,t), eg=Math.cos(u.x*.36+t*1.05)*.158+Math.cos(u.x*.15-t*.55)*.039;
+    m.position.set(u.x,u.y-sil*.25,z+.05+sil*.5); m.rotation.y=-Math.atan(eg); var b=u.b*(1.25-.25*yaz)*(1-sil*.55); m.scale.set(b,b,1);
+    m.material.opacity=yaz*(1-sil)*sd*(mOn?1:.82); var taze=1-kis((k-.08)/.16); m.material.color.setRGB(1,1-.12*taze-.25*sil,1-.5*taze-.1*sil); }
+  yazan.position.set(-11.2,0,dalga(-11.2,t)+.1); yazan.material.opacity=sd*(mOn?.75:.4)*(.8+.2*Math.sin(t*5)); yazan.scale.set(2.2,3.6,1);
+  /* akışlar */
+  for(var ad in AKIS){ var on2=!hepsi&&sonV.indexOf(ad)>=0, L=AKIS[ad]; for(var gi=0;gi<L.length;gi++){ var g=L[gi], gu=g.userData, hz=(on2?.3:.15)*dt;
+      for(i=0;i<gu.p.length;i++){ var s=gu.p[i]; if(!HAREKETSIZ) s.userData.f=(s.userData.f+hz)%1; var f=s.userData.f; gu.egri.getPoint(f,s.position); var a=Math.sin(Math.PI*f); s.material.opacity=(.3+.7*a)*gu.dim*(on2?1:.8); var bb=(on2?1.05:.6)*(.55+.45*a); s.scale.set(bb,bb,1); } } }
+  /* defterlerden yükselen nur zerreleri */
+  [imam,kit].forEach(function(d,di){ if(!HAREKETSIZ) d.position.y=13.9+Math.sin(t*.7+di*2)*.12; var tz=d.userData.toz; for(i=0;i<tz.length;i++){ var s=tz[i], u=s.userData; if(!HAREKETSIZ) u.f=(u.f+dt*.16)%1; s.position.set(u.x+Math.sin(t+u.f*9+i)*.18,-1.2+u.f*4.4,u.z); s.material.opacity=Math.sin(Math.PI*u.f)*.85*d.userData.dim; } });
+  /* ölçeğe özel hareket */
+  if(aktif){ if(aktif.ozP){ var bd=aktif.p.batin.userData.dim; for(i=0;i<aktif.ozP.length;i++){ var s=aktif.ozP[i], u=s.userData; if(!HAREKETSIZ) u.f=(u.f+dt*u.h)%1; u.e.getPointAt(u.f,s.position); s.material.opacity=Math.sin(Math.PI*u.f)*.95*bd; } }
+    if(!HAREKETSIZ){ if(aktif.don) aktif.don.rotation.y+=dt*.12; if(aktif.donY) aktif.donY.rotation.y-=dt*.05; } }
+  C.update(); R.render(S,K); etiketleriDiz();
+}
+requestAnimationFrame(kare);
+return true;
+}
+var ACILDI=false; try{ ACILDI=ucBoyut(); }catch(e){ ACILDI=false; kap.querySelectorAll('canvas,.etk').forEach(function(x){ x.remove(); }); if(window.console) console.warn(e); }
+if(!ACILDI) ikiBoyut();
+})();
+</script>
+</body></html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="tr"><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Misali Altı Makamda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400;1,500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap">
+<style>
+/* Yerleşim: tek sütun okuma metni (~68ch); karşılaştırmalar yatay kaydırılan tablolarda; altı makam aynı iskeletle */
+:root{
+  --bg:#f6f4ef; --yuzey:#fffdf8; --fg:#24221e; --soluk:#6b665c; --cizgi:#ddd7ca;
+  --risale:#B3261E; --vurgu:#2f5d62; --vurgu-zemin:#e6efee; --isaret:#8a6d1f;
+  --govde:"Spectral",Georgia,"Times New Roman",serif;
+  --arap:"Amiri","Traditional Arabic","Scheherazade New",serif;
+  --etiket:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1b1d1c; --yuzey:#232625; --fg:#e8e4da; --soluk:#a39d90; --cizgi:#3a3d3b;
+  --risale:#F5DC8A; --vurgu:#8cc3c2; --vurgu-zemin:#26393a; --isaret:#d9bb6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1d1c; --yuzey:#232625; --fg:#e8e4da; --soluk:#a39d90; --cizgi:#3a3d3b;
+  --risale:#F5DC8A; --vurgu:#8cc3c2; --vurgu-zemin:#26393a; --isaret:#d9bb6b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--govde);font-size:18px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:46rem;margin:0 auto;display:grid;gap:2.2rem}
+h1,h2,h3{font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:2.3rem;letter-spacing:-.01em}
+h2{font-size:1.55rem;padding-top:.6rem;border-top:1px solid var(--cizgi)}
+h3{font-size:1.15rem}
+p{margin:0}
+section{display:grid;gap:1rem}
+.ust{font-family:var(--etiket);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk)}
+.giris{font-size:1.08rem}
+.r{color:var(--risale);font-style:italic}            /* Risale iktibası */
+.ar{font-family:var(--arap);font-style:normal;font-size:1.15em;color:var(--risale);unicode-bidi:isolate}
+.not{color:var(--fg)}                                    /* kullanıcının notu: renksiz, « » içinde */
+.yer{font-family:var(--etiket);font-size:.82rem;color:var(--soluk);white-space:nowrap}
+.tablo{overflow-x:auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.92rem;line-height:1.45}
+th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--cizgi)}
+th{font-family:var(--etiket);font-weight:600;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--soluk);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:600;white-space:nowrap}
+.makam{display:grid;gap:.75rem;padding:1.1rem 1.2rem;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px}
+.makam header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1rem}
+.model{font-family:var(--etiket);font-size:.85rem;color:var(--vurgu);background:var(--vurgu-zemin);padding:.15rem .55rem;border-radius:3px}
+.iktibas{padding-left:1rem;border-left:2px solid var(--cizgi)}
+ul,ol{margin:0;padding-left:1.25rem;display:grid;gap:.45rem}
+.fark{display:grid;gap:.35rem}
+.fark b{font-family:var(--etiket);font-size:.85rem;letter-spacing:.03em;color:var(--vurgu)}
+.zincir{display:grid;gap:.6rem}
+.halka{display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .8rem;align-items:start}
+.halka .no{font-family:var(--etiket);font-weight:600;color:var(--isaret);font-size:1.3rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.halka .ic{min-width:0;display:grid;gap:.25rem}
+.ok{color:var(--soluk);font-family:var(--etiket);font-size:.85rem;padding-left:3rem}
+.karar{display:grid;gap:.8rem}
+.karar li{padding-left:.2rem}
+.etk{font-family:var(--etiket);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--isaret)}
+@media (max-width:520px){body{font-size:17px}h1{font-size:1.8rem}.makam{padding:.9rem}}
+</style>
+
+</head><body>
+<main>
+<header style="display:grid;gap:.8rem">
+  <div class="ust">Temsil karşılaştırması · Sözler, Mektubat, Lem'alar</div>
+  <h1>Model misali altı makamda</h1>
+  <p class="giris">Üstad Bediüzzaman Hazretleri aynı temsili altı yerde kullanıyor: Bir san'atkâr, ücretle tuttuğu bir adamı model yapar, ona murassa' bir elbise giydirir, üstünde keser, biçer, uzatır, kısaltır. Temsil aynı. Ama her yerde <b>model kim</b>, <b>elbise ne</b>, <b>ücret ne</b>, <b>itiraz ne</b> soruları başka cevap alıyor. Aşağıda metinler kelime kelime karşılaştırıldı, oralara yazdığın notlar yan yana kondu, sonra Külliyat'ın tamamında "ruh" ve "istidad" kelimelerinin bu temsille kesiştiği yerler tarandı.</p>
+</header>
+
+<section>
+  <h2>Bir bakışta</h2>
+  <div class="tablo"><table>
+    <thead><tr><th>Yer</th><th>Sual / makam</th><th>Model</th><th>Elbise</th><th>Ücret</th><th>İtiraz</th></tr></thead>
+    <tbody>
+      <tr><td class="k">26. Söz<br><span class="yer">4. Mebhas · S:472</span></td><td>Kader: Musibet şer değil mi?</td><td>"âdi bir miskin adam" → zîhayat</td><td>vücud gömleği (göz, kulak, akıl, kalb, havas ve letaif)</td><td>"bir ücrete mukabil bir saatte"</td><td>zahmet · güzelliği bozmak · merhametsizlik</td></tr>
+      <tr><td class="k">25. Lem'a<br><span class="yer">4. Deva · L:207</span></td><td>Hastalık: Şekva değil şükür</td><td>"miskin bir adam" → "o fakir" → sen, hasta</td><td>cisim gömleği (nuranî duygular)</td><td>"bir saatçik zamanda", ücretli</td><td>zahmet · güzelliği bozmak · merhametsizlik</td></tr>
+      <tr><td class="k">12. Mektub<br><span class="yer">3. Sual · M:44–45</span></td><td>Adalet: Masumlara musibet zulüm mü?</td><td>sen</td><td>vücud (göz, kulak, lisan)</td><td>"bir ücret mukabilinde" + ücret-i uhreviye</td><td>elbiseyi çirkinleştirmek · zahmet</td></tr>
+      <tr><td class="k">2. Lem'a<br><span class="yer">2. Nükte, 1. Vecih · L:9</span></td><td>Münacat-ı Eyyübiye: Şekvaya hak yok</td><td>insan</td><td>vücud libası</td><td>yok (3. Vecih: dünya "ücret yeri değildir")</td><td>yok</td></tr>
+      <tr><td class="k">24. Mektub<br><span class="yer">1. Makam, 1. Remiz · M:284–285</span></td><td>Tasarruf-u rububiyet: Mevcudatın hakkı var mı?</td><td>"herbir nevi mevcudatın mahiyeti"</td><td>duygularla murassa' vücud libası</td><td>"lâyık olduğu bir ücret": kemal, lezzet, feyz</td><td>zahmet · istirahatı bozmak (→ "niçin daha yüksek olmadım")</td></tr>
+      <tr><td class="k">30. Söz<br><span class="yer">2. Maksad, 2. Mebhas · S:551</span></td><td>Zerratın hareketinin hikmeti</td><td>"her birtek ruh" ("model gibi")</td><td>her sene taze cesed</td><td>yok</td><td>yok</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sıra bilerek böyle dizildi: Üstteki dört yerde temsil <b>insanın başına gelen haller</b> için, alttaki iki yerde <b>yaratılışın kendisi</b> için kullanılıyor. Aşağı indikçe model küçülmüyor, derinleşiyor: önce "sen", sonra insan, sonra mahiyet, en sonda ruh.</p>
+</section>
+
+<section>
+  <h2>Altı makam tek tek</h2>
+
+  <article class="makam">
+    <header><h3>26. Söz · Dördüncü Mebhas</h3><span class="model">model: zîhayat</span></header>
+    <p class="iktibas"><span class="r">Gayet zengin, nihayet derecede san'atkâr ve çok san'atlarda mahir bir zât; âsâr-ı san'atını, hem kıymetdar servetini göstermek için âdi bir miskin adamı, modellik vazifesini gördürmek için, bir ücrete mukabil bir saatte murassa', musanna' yaptığı gömleği giydirir…</span> <span class="yer">S:472</span></p>
+    <div class="fark"><b>Bu makama has olan</b>
+      <ul>
+        <li>Temsilin <b>aslı</b> burası. 24. Mektub ile 25. Lem'a açıkça buraya atıf yapıyor (<span class="r">Yirmialtıncı Söz'de denildiği gibi</span>).</li>
+        <li>Temsilden önce bir kaide konuyor: <span class="r">Vücud, hayr-ı mahz; adem, şerr-i mahz</span>. Musibet, hayatı yeknesaklıktan, yani ademden kurtarıyor. Temsil bu kaidenin misali.</li>
+        <li>Muhatab <span class="r">şiddet-i şefkatten şedid bir elemi hisseden nefsim</span>. Onun için üçüncü itiraz <span class="r">merhametsizlik, insafsızlık</span>; şefkatin sorusu.</li>
+        <li>Giydirilenler arasında <span class="r">akıl, kalb gibi havas ve letaif</span> var. Gömlek yalnız beden değil, letaif de.</li>
+        <li>Netice: <span class="r">lemaat-ı hikmet içinde bazı şuaat-ı rahmet ve o şuaat-ı rahmet içinde latif güzellikler</span>. Üç kat iç içe: hikmet, rahmet, güzellik.</li>
+      </ul></div>
+    <div class="fark"><b>Notların</b>
+      <ul class="not">
+        <li>«Adi miskin adam ayine manasında zira esmalar tecelli edecek. Miskin ise ihtiyacı nihayetsiz olmasına bakıyor.»</li>
+        <li>«Modellik vazifesi: esmanın güzelliğini kendi üstünde göstermek.»</li>
+        <li>«Birinci ücret vücud dairesine gelmek… hususi kemal istidadlarımızın inkışaf etmesi… Bir saat mahlukatın ömrüne işaret ediyor.»</li>
+        <li>«Uzaltır kısaltır: süre ile alakalı olabilir.»</li>
+      </ul></div>
+  </article>
+
+  <article class="makam">
+    <header><h3>25. Lem'a · Dördüncü Deva</h3><span class="model">model: sen, hasta</span></header>
+    <p class="iktibas"><span class="r">Senin vücudun ve âza ve cihazatın, senin mülkün değildir. Sen onları yapmamışsın, başka tezgâhlardan satın almamışsın… Sâni'-i Zülcelal sana ey hasta! Göz, kulak, akıl, kalb gibi nuranî duygularla murassa olarak giydirdiği cisim gömleğini…</span> <span class="yer">L:207</span></p>
+    <div class="fark"><b>26. Söz'den farkı</b>
+      <ul>
+        <li>Temsilden <b>önce mülk delili</b> geliyor. 26. Söz'de bu cümle yok.</li>
+        <li>"Vücud gömleği" burada <b>"cisim gömleği"</b>; duygular <b>"nuranî"</b>. Hastanın derdi cisimde, onun için cisim deniyor; duyguların nuranî oluşu da hastalıkta zarar görmeyen tarafı gösteriyor.</li>
+        <li>Temsil içinde "miskin adam" giydirildikten sonra <span class="r">o fakir</span> oluyor. Notun bunu yakalamış: <span class="not">«Giymekle miskin fakir oldu.»</span></li>
+        <li>Yeni ek, marifet: <span class="r">Sen açlıkla onun Rezzak ismini tanıdığın gibi, Şâfî ismini de hastalığınla bil.</span> 26. Söz'de esma "gösterilir", burada hasta tarafından <b>tanınır</b>.</li>
+        <li>Neticeye perde eklenmiş: <span class="r">Eğer perde açılsa… hastalık perdesi arkasında, sevimli güzel manaları bulursun.</span></li>
+      </ul></div>
+  </article>
+
+  <article class="makam">
+    <header><h3>12. Mektub · Üçüncü Sual</h3><span class="model">model: sen</span></header>
+    <p class="iktibas"><span class="r">Hâşâ! Mülk Onundur. Mülkünde istediği gibi tasarruf eder. Hem acaba: San'atkâr bir zât, bir ücret mukabilinde seni bir model yapıp…</span> <span class="yer">M:44–45</span></p>
+    <div class="fark"><b>Bu makama has olan</b>
+      <ul>
+        <li>Sual <span class="r">zulüm değil mi?</span> Yani adalet sorusu. İtiraz da ona göre: <span class="r">Beni güzelleştiren elbiseyi çirkinleştirdin</span>. "Merhametsizlik" itirazı burada yok.</li>
+        <li>Giydirilen duygular <span class="r">göz, kulak, lisan</span>. Akıl ve kalb sayılmıyor, lisan giriyor. Bir münakaşaya cevap olduğu için lisanın sayılması manidar olabilir; bu bir okuma, metin sebebini söylemiyor.</li>
+        <li>Fiiller elbiseden insana geçiyor: <span class="r">seni hasta eder, mübtela eder, aç eder, tok eder, susuz eder</span>.</li>
+        <li>Gaye iki: <span class="r">Mahiyet-i hayatiyeyi kuvvetleştirmek ve cilve-i esmasını göstermek</span>.</li>
+        <li>Ücret iki katlı: başta "bir ücret mukabilinde", sonda <span class="r">ücret-i uhreviyeye kesb-i istihkak eder</span>. Ve hayat <span class="r">kendi mukadderatını yazmasına müteharrik bir kalem olur</span>; 24. Mektub'da ise kalem <span class="r">kalem-i kaza ve kader</span>, Sâni'in elinde.</li>
+      </ul></div>
+    <div class="fark"><b>Notların</b>
+      <ul class="not">
+        <li>«Modele giydirilen elbise vücud elbisesi olduğuna göre, model henüz vücud-u haricîye çıkmamış. Eşyanın mahiyetini model ittihaz etmiş…»</li>
+        <li>«Kısaltması: Esmanın güzelliğini gösterdi, sonra kaldırdı. Uzatması: Başka bir esmanın güzelliğini göstermesi. Biçmesi, kesmesi: Mahiyet nasılsa o mahiyete uygun şartları hazırlaması.»</li>
+      </ul></div>
+  </article>
+
+  <article class="makam">
+    <header><h3>2. Lem'a · İkinci Nükte, Birinci Vecih</h3><span class="model">model: insan</span></header>
+    <p class="iktibas"><span class="r">Cenab-ı Hak, insana giydirdiği vücud libasını san'atına mazhar ediyor. İnsanı bir model yapmış, o vücud libasını o model üstünde keser, biçer, tebdil eder, tağyir eder; muhtelif esmasının cilvesini gösterir. Şâfî ismi hastalığı istediği gibi, Rezzak ismi de açlığı iktiza ediyor.</span> <span class="yer">L:9</span></p>
+    <div class="fark"><b>Bu makama has olan</b>
+      <ul>
+        <li>Temsil yok, <b>yalnız hakikat</b> var. San'atkâr, miskin adam, ücret, itiraz cümlesi atılmış. Sebep belli: Nükte <span class="r">Yirmialtıncı Söz'de sırr-ı kadere dair beyan edildiği gibi</span> diye başlıyor; temsil oraya havale.</li>
+        <li>Fiillere <b>"tağyir"</b> ekleniyor, "uzatır, kısaltır" düşüyor.</li>
+        <li>Esma doğrudan adıyla iktiza ediyor: Şâfî hastalığı, Rezzak açlığı. 25. Lem'a'daki "tanı" emri burada bir iktiza hükmü.</li>
+        <li>Ücret yok, çünkü Üçüncü Vecih'te <span class="r">Şu dâr-ı dünya… lezzet ve ücret ve mükâfat yeri değildir</span>. Ücret ertelenmiş.</li>
+        <li>Arkasından <span class="ar">مَالِكُ الْمُلْكِ يَتَصَرَّفُ فِى مُلْكِهِ كَيْفَ يَشَاءُ</span> geliyor; mülk delili burada temsilden sonra.</li>
+      </ul></div>
+    <div class="fark"><b>Notların</b>
+      <ul class="not">
+        <li>«Kesip biçmesi ruhtaki istidatları açığa çıkaracak, âyinedarlık yaptıracak, kabiliyete çevirecek; daha ziyade ilme bakıyor.»</li>
+        <li>«Bazen de bir cihazını alabilir, tağyir eder; o da yine âyinedarlık içindir.»</li>
+      </ul></div>
+  </article>
+
+  <article class="makam">
+    <header><h3>24. Mektub · Birinci Makam, Birinci Remiz</h3><span class="model">model: mahiyet</span></header>
+    <p class="iktibas"><span class="r">Aynen öyle de: Sâni'-i Zülcelal herbir nevi mevcudatın mahiyetini birer model ittihaz ederek ve nukuş-u esmasıyla kemalât-ı san'atını göstermek için; herbir şey'e hususan zîhayata, duygularla murassa' bir vücud libasını giydirerek, üstünde kalem-i kaza ve kaderle nakışlar yapar…</span> <span class="yer">M:285</span></p>
+    <div class="fark"><b>Bu makama has olan</b>
+      <ul>
+        <li>Temsil burada <b>bütün mevcudata</b> genişliyor: <span class="r">herbir şey'e hususan zîhayata</span>. Madenler bile içeride.</li>
+        <li>Model artık bir şahıs değil, <b>nev'in mahiyeti</b>. Elbise de musibet hali değil, <b>vücudun kendisi</b>.</li>
+        <li>Ücret ilk defa adıyla: <span class="r">ona lâyık bir tarzda bir ücret olarak; bir kemal, bir lezzet, bir feyz veriyor</span>. "Lâyık olduğu" kaydı mahiyete göre ücret demek.</li>
+        <li>İtiraz "niçin bana zahmet" sorusundan <b>"niçin daha yüksek olmadım"</b> sorusuna dönüyor: <span class="r">verilen bütün vücud mertebeleri vukuattır, birer illet ister. Fakat verilmeyen mertebeler imkânattır… Ademler ise, illet istemezler.</span> Maden, nebat, hayvan, insan merdiveni ve minare misali buradan çıkıyor.</li>
+      </ul></div>
+    <div class="fark"><b>Notların</b>
+      <ul class="not">
+        <li>«Model, ilmî vücud manasında. İlmî vücudları model ittihaz etmiş; irade ve kudretiyle onlara vücud-u haricî verecek.»</li>
+        <li>«"Ruhu" demiyor, dikkat! Mahiyeti model yapacak, ruh takacak; ruhu model yapacak, ceset takacak (hattâ cesedi de model yapacak, âlemi yaratacak).»</li>
+        <li>«İtibarî vücuddaki istidatları vermesi uzatmak hükmünde; verdiği musibetlerle tahvil ve tağyir de kısaltmak hükmünde.»</li>
+        <li>«Aynı temsil Hastalar Risalesi'nde de var, 2. Lem'a'da da var; ama onların makamları farklı… 26. Söz'deki misal ise ruha giydirilen ceset manasında.»</li>
+      </ul></div>
+  </article>
+
+  <article class="makam">
+    <header><h3>30. Söz · Zerre bahsi, Birinci Hikmet</h3><span class="model">model: ruh</span></header>
+    <p class="iktibas"><span class="r">Cenab-ı Vâcib-ül Vücud'un tecelliyat-ı icadiyesini tecdid ve tazelendirmek için her birtek ruhu model gibi ederek, her sene mu'cizat-ı kudretinden taze birer cesed giydirmek ve her birtek kitabdan ayrı ayrı bin muhtelif kitabı, hikmetiyle istinsah etmek…</span> <span class="yer">S:551</span></p>
+    <div class="fark"><b>Bu makama has olan</b>
+      <ul>
+        <li>Külliyat'ta <b>ruhun açıkça model</b> denildiği tek yer burası, o da <span class="r">model gibi</span> kaydıyla.</li>
+        <li>Ortada musibet, ücret, itiraz yok. Mesele zerrelerin hareketi: Ruh sabit kalıyor, cesed <span class="r">her sene</span> yenileniyor.</li>
+        <li>Yanındaki iki benzetme aynı manayı söylüyor: <span class="r">birtek kitabdan… bin muhtelif kitab</span>, <span class="r">birtek hakikatı başka başka surette göstermek</span>. Model sabit asıl, elbise değişen nüsha.</li>
+        <li>Burada senin notun yok. 24. Mektub'daki «ruhu model yapacak, ceset takacak» cümlen bu paragrafın tam karşılığı; oraya bir atıf düşülebilir.</li>
+      </ul></div>
+  </article>
+</section>
+
+<section>
+  <h2>Kelime kelime</h2>
+  <div class="tablo"><table>
+    <thead><tr><th></th><th>26. Söz</th><th>25. Lem'a</th><th>12. Mektub</th><th>2. Lem'a</th><th>24. Mektub</th></tr></thead>
+    <tbody>
+      <tr><td class="k">San'atkâr</td><td>gayet zengin, nihayet derecede san'atkâr, çok san'atlarda mahir</td><td>gayet zengin, gayet mahir san'atkâr</td><td>san'atkâr bir zât</td><td>Cenab-ı Hak</td><td>mahir san'atkâr</td></tr>
+      <tr><td class="k">Gösterilen</td><td>âsâr-ı san'at + kıymetdar servet</td><td>güzel san'at + kıymetdar servet</td><td>hüner, meharet</td><td>san'at, muhtelif esma</td><td>san'at ve meharet</td></tr>
+      <tr><td class="k">Zaman</td><td>bir saatte</td><td>bir saatçik zamanda</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td class="k">Fiiller</td><td>işler, vaziyet verir, tebdil eder, keser, değiştirir, uzaltır, kısaltır</td><td>işler, vaziyet verir, keser, değiştirir, uzaltır, kısaltır</td><td>kısaltır, uzaltır, biçer, keser, oturtur, kaldırır</td><td>keser, biçer, tebdil eder, tağyir eder</td><td>biçer, keser, kısaltır, uzatır, oturtur, kaldırır</td></tr>
+      <tr><td class="k">Mülk delili</td><td>yok</td><td>temsilden önce</td><td>temsilden önce</td><td>temsilden sonra (Arapça)</td><td>temsilden sonra (Arapça)</td></tr>
+      <tr><td class="k">Netice</td><td>hikmet → rahmet → güzellik</td><td>hikmet → rahmet → güzellik; perde</td><td>yüz hikmet; hayat terakki</td><td>esmanın cilvesi</td><td>nakış, cilve-i esma; şükür hakkı</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>"Biçmek"</b> yalnız 12. Mektub, 2. Lem'a ve 24. Mektub'da var; 26. Söz ile 25. Lem'a'da onun yerinde <b>"işler, vaziyet verir"</b> duruyor. Biçmek, kumaşı ilk defa ölçüye göre kesmektir; işlemek, biçilmiş elbisenin üstüne nakış yapmaktır. Mahiyet makamına (24. Mektub) biçmek, hal makamına (26. Söz, 25. Lem'a) işlemek düşüyor. 12. Mektub notundaki «Biçmesi, kesmesi: Mahiyet nasılsa o mahiyete uygun şartları hazırlaması» okuması bu ayrıma uyuyor.</p>
+  <p><b>"Servet"</b> yalnız 26. Söz ile 25. Lem'a'da var. İkisi de temsili şefkat ve hastalık makamında kullanıyor; orada san'atkârın cömertliği de gösteriliyor. Diğerlerinde yalnız san'at ve meharet var.</p>
+</section>
+
+<section>
+  <h2>Notlarındaki izahlar yan yana</h2>
+  <p>Notların çoğu birbirini tamamlıyor. Dört yerde ise aynı kelimeye farklı mana verilmiş ya da notla metin arasında bir aralık kalmış.</p>
+  <ol class="karar">
+    <li><span class="etk">Model kim?</span><br>Notlarında dört cevap var: <span class="not">«mahiyet»</span> (24. ve 12. Mektub, 33. Söz), <span class="not">«ilmî vücud / a'yan-ı sabite»</span> (24. Mektub), <span class="not">«ruh»</span> (10. Söz, 20. Mektub), <span class="not">«ruhtaki istidadlar»</span> (15. Söz ve Lemeat: «Adl isminin tecellisi ile ondaki istidadları bir model yapıp ona göre bir elbise giydiriyor»). Bunlar çelişmiyor; 24. Mektub'daki zincir notun hepsini sıraya koyuyor. Aşağıdaki "Sentez" bölümü bu sırayı metinle gösteriyor.</li>
+    <li><span class="etk">26. Söz'ün modeli</span><br>24. Mektub notunda <span class="not">«26. Söz'deki misal ise ruha giydirilen ceset manasında»</span> diyorsun. Ama 26. Söz metni <span class="r">zîhayata… giydirdiği vücud gömleği</span> diyor; senin 26. Söz notların da modeli <span class="not">«ayine»</span> ve <span class="not">«miskin»</span> olarak okuyor. Ruh ile cesedin açıkça model ve elbise denildiği yer <b>30. Söz</b>. Ya not 30. Söz'e çevrilmeli ya da 26. Söz'ün neden ruh-cesed manasında olduğu bir cümleyle izah edilmeli.</li>
+    <li><span class="etk">Uzatır, kısaltır</span><br>Üç ayrı okuma var: 24. Mektub'da <span class="not">«istidatları vermesi uzatmak… musibetlerle tağyir kısaltmak»</span>, 12. Mektub'da <span class="not">«esmanın güzelliğini gösterip kaldırmak / başka esmayı göstermek»</span>, 26. Söz'de <span class="not">«süre»</span>. Her biri kendi makamına uygun: 24. Mektub mahiyet ve vücud makamı olduğu için istidad, 12. Mektub esma makamı olduğu için tecelli, 26. Söz hayat makamı olduğu için müddet. 2. Lem'a'da bu iki fiil hiç yok. Bunu tek bir notta "üç makam, üç mana" diye toplamak faydalı olur.</li>
+    <li><span class="etk">Cesed: elbise mi, hane mi?</span><br>29. Söz açıkça söylüyor: <span class="r">Belki cesed, ruhun hanesi ve yuvasıdır, libası değil. Belki ruhun libası bir derece sabit ve letafetçe ruha münasib bir gılaf-ı latifi ve bir beden-i misalîsi vardır.</span> 31. Söz notun ise <span class="not">«Cesed ruhun elbisesi…»</span> diyor. 29. Söz notun bunu makamla uzlaştırmış: <span class="not">«Elbiseye benzettiği misallerin makamı Cenab-ı Hakk'ın adaletini ve hikmetini anlatmak için.»</span> Metinden bir destek daha var: 30. Söz <b>"model gibi"</b> diyor, "model" demiyor. Teşbih kaydı 29. Söz'e saygı gösteriyor. 31. Söz notuna bu kayıt eklenebilir.</li>
+    <li><span class="etk">Ücret</span><br>26. Söz notunda ücret <span class="not">«vücud dairesine gelmek»</span>, 24. Mektub notunda <span class="not">«Peşin aldığımız…»</span>. 2. Lem'a ise dünya için <span class="r">ücret yeri değildir</span> diyor. İkisi ayrı ücret: peşin ücret (vücud; 24. Mektub'da kemal, lezzet, feyz) ile ertelenen mükâfat (12. Mektub'da <span class="r">ücret-i uhreviye</span>). 2. Lem'a'daki nefiy ikincisine bakıyor. Notlar ayrı ayrı doğru; aradaki bu ayrım hiçbir notta yazılı değil.</li>
+    <li><span class="etk">2. Lem'a vecihlerinin sırası</span><br>Bir notta <span class="not">«1. noktada esmaya âyinedarlık… 2. noktada vücud… 3. noktada hayat»</span>, hemen sonraki notta Birinci Vecih için <span class="not">«Vücud noktasında şekvaya hakkımız yok»</span> yazıyor. Metinde ise sıra: 1) san'at ve esma, 2) hayat, 3) imtihan ve ubudiyet. Notlar 26. Söz'ün Elcevab'ındaki vücud-hayat sırasıyla karışmış görünüyor.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Ruh taraması</h2>
+  <p>Külliyat'ın tamamında "ruh" ile "giydirmek, libas, cesed, model" kelimelerinin aynı cümlede geçtiği yerler. Üç ayrı giydirme çıkıyor:</p>
+  <div class="tablo"><table>
+    <thead><tr><th>Neye</th><th>Ne giydiriliyor</th><th>Netice</th><th>Yer</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Kanun-u emrî</td><td>vücud-u haricî</td><td>ruh olur</td><td><span class="r">Eğer enva'daki kanunlara kudret-i Hâlık vücud-u haricî giydirirse, herbiri bir ruh olur.</span> <span class="yer">Lemeat; S:516–517; S:686; S:76</span></td></tr>
+      <tr><td class="k">Ruh</td><td>cesed</td><td>temaşagâha gönderilir, her sene tazelenir</td><td><span class="r">herbir ruha, ona münasib… havas ile mücehhez bir cesed giydirir, bir vücud-u cismanî verir, bir defa o temaşagâha gönderir.</span> <span class="yer">17. Söz, S:202</span> · 30. Söz <span class="yer">S:551</span></td></tr>
+      <tr><td class="k">Ruh</td><td>iman</td><td>zırh olur</td><td><span class="r">Ruhunuza imanı giydirip, cehennem ateşine karşı zırhınız olduğu gibi</span> <span class="yer">20. Söz, S:261</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Bir kayıt: 29. Söz'e göre ruhun asıl libası <span class="r">beden-i misalî</span>; cesed hanedir. Demek cesede "elbise" denmesi tecdid ve değişme cihetinden, "hane" denmesi sükna ve istihdam cihetinden. 30. Söz'ün "model gibi" teşbihi birinci cihete, 29. Söz'ün nefyi ikinci cihete bakıyor.</p>
+  <p>Notlarından iki cümle bu taramayı tamamlıyor: <span class="not">«Ruhun libası imandı s. 261 · Vicdanın libası takvadır»</span> (30. Söz notu) ve <span class="not">«Zira çekirdek çıplak olmaz; o kanunlara haricte vucud verilmemiş olsa istidad olarak kalır»</span> (31. Söz notu).</p>
+</section>
+
+<section>
+  <h2>İstidad taraması</h2>
+  <p>"İstidad" kelimesinin kemal, inkişaf, musibet, mertebe kelimeleriyle geçtiği yerlerden temsille doğrudan bağı olanlar:</p>
+  <ul>
+    <li><b>İstidad, elbisenin ölçüsü.</b> <span class="r">Madem Sâni'-i Hakîm her şey için o şeye münasib bir nokta-i kemal ve ona lâyık bir mertebe-i feyz-i vücud tayin edip ve o şeye, o nokta-i kemale sa'yedip gitmek için bir istidad vererek ona sevk ediyor</span> <span class="yer">30. Söz, S:555</span>. 24. Mektub'daki <span class="r">lâyık olduğu bir ücret</span> ile <span class="r">ona lâyık bir tarzda</span> kayıtları bu "lâyık mertebe"ye bakıyor.</li>
+    <li><b>Kesip biçmek, istidadı inkişaf ettiriyor.</b> <span class="r">Halbuki serçe kuşunun istidadı, o taslit ile inkişaf eder.</span> <span class="yer">18. Söz, S:232</span> · <span class="r">dehşetli yağmurlu bir fırtına… tohumların, ağaçların istidadlarını tahrik eder, inkişaf ettirir</span> <span class="yer">19. Mektub, M:100</span> · <span class="r">Bu istidadatın inkişafatı, elbette bir hareket ister</span> <span class="yer">L:71</span>. 12. Mektub'daki <span class="r">sükûn… ademdir; hareket ve tebeddül vücuddur</span> hükmü aynı kanun.</li>
+    <li><b>Ücret, istidadın inkişafındaki kemal ve lezzet.</b> 24. Mektub'un İkinci Makamı, Birinci Makam'daki ücretin ne olduğunu söylüyor: <span class="r">mahlukatının istidadları kuvveden fiile çıkmasından ve tekemmül etmesinden neş'et eden, o mahlukatın memnuniyetlerinden ve kemallerinden gelen… hadsiz memnuniyet-i mukaddese</span> <span class="yer">M:286</span>. Bir de <span class="r">Hususî kemali, istidadlarını kuvveden fiile çıkaran ona mahsus bir vücuddur</span> <span class="yer">29. Söz, S:528</span>. 26. Söz notundaki <span class="not">«hususi kemal istidadlarımızın inkışaf etmesi… musibetler de bu cihetten birer ücret»</span> izahının metindeki dayanağı bu iki cümle.</li>
+    <li><b>İnsanın modeli en geniş.</b> <span class="r">ibadatın bütün enva'ına müstaid bir fıtratta yaratıldığı için bütün kemalâtın tohumlarına câmi' bir istidad verilmiştir</span> <span class="yer">23. Söz, S:325</span> · <span class="r">istidadat-ı beşeriye… melek gibi makamı sabit kalırdı</span> <span class="yer">12. Mektub, M:42</span>. Aynı 12. Mektub'un Birinci Sual'i istidadın inkişafını, Üçüncü Sual'i (model misali) bu inkişafın musibet tarafını anlatıyor.</li>
+    <li><b>Haşirde yeni model.</b> <span class="r">dünyada tohumcuklar hükmünde olan istidadları, enva'-ı lezaiz ve kemalât ile sünbüllenecek surette ona verileceği</span> <span class="yer">32. Söz, S:649</span>. 25. Söz notun bunu temsile bağlıyor: <span class="not">«nasıl bidayette ruhun istidadlarını model yaptı, âhirde de ruhun kabiliyetlerini model yapacak, inşa edecek.»</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sentez: model zinciri</h2>
+  <p>Altı yer ve tarama birlikte okununca, 24. Mektub notundaki zincir metinle şöyle doğrulanıyor:</p>
+  <div class="zincir">
+    <div class="halka"><span class="no">1</span><div class="ic"><b>Mahiyet (ilmî vücud) model olur, vücud-u haricî giydirilir.</b><span>İstidadlar burada kuvve halinde. Zîhayatta bu giydirilmiş kanunun adı ruh. <span class="yer">24. Mektub · Lemeat · 29. Söz</span></span></div></div>
+    <p class="ok">↓ istidad elbisenin ölçüsünü verir</p>
+    <div class="halka"><span class="no">2</span><div class="ic"><b>Ruh model olur, cesed giydirilir.</b><span>Ruh sabit, cesed her sene taze. "Gibi" kaydıyla; asıl libas beden-i misalî. <span class="yer">30. Söz · 17. Söz · 29. Söz</span></span></div></div>
+    <p class="ok">↓ kesip biçmek istidadı kabiliyete çevirir</p>
+    <div class="halka"><span class="no">3</span><div class="ic"><b>Zîhayat, insan, "sen" model olur, ahval giydirilir.</b><span>Hastalık, açlık, susuzluk; her biri bir ismin nakşı. Ücret: kemal ve lezzet peşin, mükâfat uhrevî. <span class="yer">26. Söz · 25. Lem'a · 12. Mektub · 2. Lem'a</span></span></div></div>
+    <p class="ok">↓ inkişaf etmiş kabiliyetler yeni model olur</p>
+    <div class="halka"><span class="no">4</span><div class="ic"><b>Haşirde kabiliyetler model olur, bâki beden giydirilir.</b><span>Dünyada tohum olan istidadlar orada sünbüllenir. <span class="yer">32. Söz · 25. Söz notun</span></span></div></div>
+  </div>
+  <p>Bu sıra altı makamın neden farklı konuştuğunu da gösteriyor. Şikâyet edenle konuşulan yerlerde (25. Lem'a, 12. Mektub) model "sen"dir ve mülk delili önce gelir. Şefkatle konuşulan yerde (26. Söz) "merhametsizlik" itirazı cevaplanır. Hikmetle konuşulan yerlerde (24. Mektub, 30. Söz) model mahiyete ve ruha kadar iner, itiraz "niçin daha yüksek değilim" sorusuna döner ya da hiç olmaz.</p>
+</section>
+
+<section>
+  <h2>Notlara işlenenler</h2>
+  <p>Bu altı madde 27.10.2026'da Çalışma Notları'na işlendi. Senin notlarına yapılan ekler ve yeni notlar «Ek (27.10.2026):» diye başlıyor.</p>
+  <ul>
+    <li>24. Mektub notu (26. Söz, ruh-ceset): 30. Söz'e çevrilsin ya da izah eklensin.</li>
+    <li>30. Söz, Birinci Hikmet: 24. Mektub'daki «ruhu model yapacak, ceset takacak» notuna atıf düşülsün.</li>
+    <li>"Uzatır, kısaltır" için üç makam üç mana notu yazılsın (24. Mektub: istidad · 12. Mektub: esma · 26. Söz: müddet).</li>
+    <li>31. Söz notuna 29. Söz kaydı eklensin: cesed tecdid cihetinden elbise, sükna cihetinden hane.</li>
+    <li>2. Lem'a'da vecihlerin sırası (esma, hayat, imtihan) notlarda düzeltilsin.</li>
+    <li>Peşin ücret ile uhrevî mükâfat ayrımı bir notla 2. Lem'a Üçüncü Vecih'e bağlansın.</li>
+  </ul>
+  <p class="yer" style="white-space:normal">Kaynak: Çalışma Notları asıl metni (Envar) ve oraya bağlı notların, 27.10.2026. Sayfa numaraları Envar'a göredir.</p>
+</section>
+</main>
+
+</body></html>

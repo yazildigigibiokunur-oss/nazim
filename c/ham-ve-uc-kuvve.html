@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr"><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAM ve Üç Kuvve</title>
+<meta name="claude:search" content="Haksız temellük, âyinedarlığını bilmemek ve mevhumu muhakkak bilmek (HAM) ile üç kuvvenin üç boyutlu şeması: ene çekirdeğinden çıkan şecere-i zakkum ve şecere-i tûbâ, dokuz mertebe, sırat-ı müstakim ve Nâs suresi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Alegreya+Sans:wght@500;700;800&family=Amiri:wght@400;700&display=swap">
+<style>/* sema3b ortak tarz (17.12.2026): koyu turkuaz zemin, mercan = ân/merkez, iktibas açık sarı italik */
+:root{color-scheme:dark;--ink:#eaf4f5;--sol:#a9c9cf;--an:#ff7a55;--nur:#ffd9a0;--ik:#F5DC8A;--koyu:#072a34;--orta:#0b3f4c;--acik:#12505f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#06222a;color:var(--ink);font:400 19px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,label,.san{font-family:"Alegreya Sans",system-ui,sans-serif}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+#sahne{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#14606f 0,#0b3f4c 38%,#06222a 100%)}
+#sahne::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,#333f45 0,#1d272c 42%,#0f1619 100%);opacity:calc(1 - var(--f,1))}
+#sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+canvas.ust{cursor:pointer!important}canvas.tut{cursor:grabbing!important}
+#bas{position:absolute;left:0;right:0;top:0;padding:18px 24px;pointer-events:none;transition:opacity .35s}.ac #bas{opacity:0}
+h1{font-size:clamp(27px,3.6vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}
+#bas p{font:500 17px/1.35 "Alegreya Sans",sans-serif;color:var(--sol);margin-top:6px;max-width:min(44ch,38%)}#bas b{color:var(--an);font-weight:700}
+#alt{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:8px 10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 12px;pointer-events:none}#alt>*{pointer-events:auto}
+button{font-size:17px;font-weight:700;line-height:1;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0a2f39;color:var(--ink);cursor:pointer;box-shadow:0 6px 18px #0216}
+button:hover{background:#12505f}button[aria-pressed=true]{background:var(--ink);color:#0a2f39}
+button:focus-visible,input:focus-visible{outline:3px solid var(--an);outline-offset:2px}canvas:focus-visible{outline:3px solid var(--an);outline-offset:-4px}
+#kart{position:absolute;right:24px;top:calc(50% - 30px);width:min(410px,calc(100% - 32px));transform:translate(30px,-50%);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s,visibility .35s;background:#072a34fa;border-radius:20px;padding:24px 26px 18px;box-shadow:0 24px 60px #000a;max-height:calc(100% - 136px);overflow:auto;font-size:18px;line-height:1.48}
+.ac #kart{transform:translate(0,-50%);opacity:1;visibility:visible}
+#kart .k{font:500 17px/1.3 "Alegreya Sans",sans-serif;color:var(--sol)}#kart h2{font-size:30px;line-height:1.1;font-weight:800;margin:2px 0 12px}
+.dug{display:flex;gap:8px;margin:8px 0 -18px;padding:10px 0 18px;position:sticky;bottom:-18px;background:#072a34}.dug button{box-shadow:none;background:#12505f;padding:0 16px}.dug button:hover{background:#1a6a7c}.dug button:last-child{margin-left:auto;background:none}
+@media(max-width:760px){#bas{padding:14px 16px}#bas p{font-size:15.5px;max-width:none}#alt{bottom:10px;gap:6px}#alt button{padding:0 14px;font-size:16px}.ac #alt{display:none}
+#kart{right:8px;left:8px;width:auto;top:auto;bottom:8px;transform:translate(0,30px);max-height:54%;padding:16px 18px 12px;font-size:17px}.ac #kart{transform:none}#kart h2{font-size:25px;margin-bottom:8px}.dug{margin:6px 0 -12px;padding:8px 0 12px;bottom:-12px}.dug button{padding:0 14px}}
+@media(max-height:560px) and (min-width:761px){#bas p{display:none}#kart{max-height:calc(100% - 24px);padding:16px 20px}.ac #alt{display:none}}
+/* iktibas */
+.rq,.qm,blockquote{font-style:italic;color:var(--ik)}blockquote .rq{color:inherit}.rq .ar,.rq [lang=ar],.ar{font-style:normal;font-family:Amiri,"Traditional Arabic",serif}
+cite,.src{font:500 15px/1.3 "Alegreya Sans",sans-serif;color:var(--sol);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#sahne{background:radial-gradient(60% 80% at 74% 45%,#12685f 0,transparent 100%),radial-gradient(120% 90% at 50% 45%,#0f4c58 0,#0a3642 45%,#06222a 100%)}#sahne::before{background:radial-gradient(60% 80% at 26% 45%,#5a2018 0,transparent 100%),radial-gradient(120% 90% at 50% 45%,#22282c 0,#191d21 45%,#100f12 100%)}
+.kay{display:flex;align-items:center;gap:12px;background:#0a2f39;border-radius:22px;min-height:44px;padding:0 18px;box-shadow:0 6px 18px #0216}.kay label{font-size:17px;font-weight:700;white-space:nowrap}.kay input{width:clamp(140px,18vw,260px);height:28px;accent-color:var(--an);margin:0}#durum{font-weight:800;font-size:18px;color:var(--nur);min-width:11.4em}
+#harf{display:flex;gap:8px}#harf button b{font-weight:800;font-size:20px;margin-right:7px;color:var(--an)}#harf button[aria-pressed=true] b{color:#b3371a}
+#bas{display:grid}#kart h3{font:700 16px/1.3 "Alegreya Sans",sans-serif;color:var(--nur);margin:12px 0 2px}#kart .uc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}#kart .uc div{font-size:16px;line-height:1.35}#kart .uc b{display:block;font:800 19px/1.2 "Alegreya Sans",sans-serif;color:#ffa48c}#kart .uc .v b{color:var(--nur)}
+main>section{padding:60px 20px}main>section>*{max-width:1120px;margin-inline:auto}main>section:nth-of-type(even){background:var(--orta)}main>section:nth-of-type(odd){background:#06222a}
+main h2{font:800 clamp(27px,4vw,38px)/1.12 "Alegreya Sans",sans-serif;margin-bottom:10px;text-wrap:balance}.alin>p{max-width:76ch;margin-bottom:10px}.alin{margin-bottom:30px!important}.giris{text-align:center}.giris p{max-width:66ch;margin:0 auto 16px!important}.giris .rq{font-size:24px;line-height:1.42}
+.ref{font:500 16px/1.3 "Alegreya Sans",sans-serif;color:var(--sol);white-space:nowrap}.not{color:#c3d3d7}
+.uclu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px}.uclu header{display:flex;align-items:center;gap:14px;margin-bottom:14px}.uclu header b{font:800 60px/.8 "Alegreya Sans",sans-serif;color:var(--an)}.uclu h3{font:800 23px/1.2 "Alegreya Sans",sans-serif}dl{margin:0}dt{font:700 16px/1.3 "Alegreya Sans",sans-serif;color:var(--nur);margin-top:10px}dd{margin:0}.nas{margin-top:16px}.nas strong,.nsira strong{font:800 24px/1.2 "Alegreya Sans",sans-serif;display:block}.nas .etiket,.zat .etiket{font:700 16px/1.3 "Alegreya Sans",sans-serif;color:var(--nur);display:block}.nsira strong b{color:var(--an);margin-left:10px}
+.sirat{display:grid;grid-template-columns:minmax(150px,.75fr) repeat(3,minmax(0,1fr));gap:8px 12px}.sirat .bas{font:700 18px/1.3 "Alegreya Sans",sans-serif;color:var(--sol);text-align:center;padding-bottom:4px}.sirat .bas.v{color:var(--nur)}.sat{font:800 21px/1.2 "Alegreya Sans",sans-serif;align-self:center}.sat small{display:block;font-size:16px;font-weight:500;color:var(--sol)}
+.hucre{background:#3a2320;border-radius:12px;padding:16px 18px}.hucre b{display:block;font:800 23px/1.2 "Alegreya Sans",sans-serif}.hucre em{font:700 16px/1.2 "Alegreya Sans",sans-serif;color:#ff9c80}.hucre p{font-size:17px;line-height:1.4;margin-top:4px}.hucre.vasat{background:#6a5220;box-shadow:0 0 34px -6px #ffc46a99}.hucre.vasat b{color:#ffe2a8}.hucre.vasat em{color:#ffe2a8}
+.sonuc{display:flex;gap:26px;align-items:center;margin-top:30px!important}.sayi{font:800 62px/1 "Alegreya Sans",sans-serif;white-space:nowrap}.sayi span{color:#ff8f70}.sayi i{font-style:normal;color:var(--nur)}
+.nas-ayet{font:400 clamp(28px,4.6vw,44px)/1.8 Amiri,serif;direction:rtl;text-align:center;color:var(--ik);margin-bottom:26px!important}
+.zat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}.zat p{margin-bottom:10px}.zat ul{padding-left:1.1em}.kaynak{list-style:none;padding:0}.kaynak li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:9px 0;border-top:1px solid #16505e}.kaynak .ref{color:var(--nur)}footer{margin-top:34px!important;color:var(--sol);font:500 16px/1.5 "Alegreya Sans",sans-serif}
+@media(max-width:980px){.uclu,.zat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){main>section{padding:42px 18px}.giris .rq{font-size:20px}.kay{flex-wrap:wrap;justify-content:center;gap:0 10px;padding:6px 14px;width:100%}.kay label{display:none}.kay input{flex:1 1 130px}#durum{font-size:16px;min-width:10.6em}#harf button span{display:none}#harf button b{margin:0}#harf button{min-width:64px}
+.sirat{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sirat .kose{display:none}.sat{grid-column:1/-1;margin-top:14px}.hucre{padding:12px 10px}.hucre b{font-size:18px}.hucre p{font-size:15.5px;hyphens:auto}.sonuc{flex-direction:column;align-items:flex-start;gap:10px}.kaynak li{grid-template-columns:1fr;gap:0}}
+</style></head><body>
+<section id="sahne" style="--f:.5"><canvas id="c" tabindex="0" role="img" aria-label="Ene çekirdeğinden iki ağaç çıkar: solda şecere-i zakkum, sağda şecere-i tûbâ. Ortada üç kuvve: şeheviye, akliye, gazabiye. Ok tuşlarıyla gezilir."></canvas>
+<div id="bas"><h1>HAM ve Üç Kuvve</h1><p><b>Ene</b> tek çekirdektir. Kaydırıcı hangi mana ile baktığını değiştirir. Bir harfe yahut meyveye dokunun.</p></div>
+<aside id="kart" aria-live="polite"><div class="ic"></div><div class="dug"><button id="geri">‹ Önceki</button><button id="ileri">Sonraki ›</button><button id="kapat">Hepsi</button></div></aside>
+<div id="alt"><div class="kay"><label for="vecih">Enenin bakışı</label><input id="vecih" type="range" min="0" max="100" value="50" aria-describedby="durum"><span class="san" id="durum">iki şecere</span></div><div id="harf"><button data-k="H" aria-pressed="false"><b>H</b><span>şeheviye</span></button><button data-k="A" aria-pressed="false"><b>A</b><span>akliye</span></button><button data-k="M" aria-pressed="false"><b>M</b><span>gazabiye</span></button></div></div></section>
+<main>
+<section class="giris">
+      <p><span class="rq">“Enaniyetin vücudu ise, haksız temellük ve âyinedarlığını bilmemek ve mevhumu muhakkak bilmekten ileri geldiğinden, vücud rengini ve suretini almış bir ademdir.”</span> <span class="ref">Ş:81</span></p>
+      <p>Enaniyetin bu üç kaynağı, insana verilen üç kuvvenin bozulmasına bakar. </p>
+    </section>
+<section><div class="alin"><h2 id="b1">Bir çekirdek, iki şecere</h2>
+      <p><span><span class="rq">“Evet ene, zaman-ı Âdem'den şimdiye kadar âlem-i insaniyetin etrafına dal budak salan nurani bir şecere-i tûbâ ile, müdhiş bir şecere-i zakkumun çekirdeğidir.”</span></span> <span class="ref">S:535</span> İki ağacın dalları aynı üç kuvvedir; meyveleri Otuzuncu Söz'ün kendi saydığıdır <span class="ref">S:539</span>.</p>
+    </div><div class="uclu"><article><header><b>H</b><h3>kuvve-i şeheviye</h3></header><dl><dt>Zakkum meyvesi</dt><dd>âliheler, sanemler, uluhiyet dava edenler</dd><dt>Tûbâ meyvesi</dt><dd>hüsn-ü sîret, ismetli cemal-i suret, sehavet ve kerem</dd></dl></article><article><header><b>A</b><h3>kuvve-i akliye</h3></header><dl><dt>Zakkum meyvesi</dt><dd>Dehriyyun, Maddiyyun, Tabiiyyun</dd><dt>Tûbâ meyvesi</dt><dd>enbiya ve mürselîn, evliya ve sıddıkîn</dd></dl></article><article><header><b>M</b><h3>kuvve-i gazabiye</h3></header><dl><dt>Zakkum meyvesi</dt><dd>Nemrudlar, Firavunlar, Şeddadlar</dd><dt>Tûbâ meyvesi</dt><dd>âdil hâkimler, melek gibi melikler</dd></dl></article></div></section>
+<section><div class="alin"><h2 id="b2">Hangi harf, hangi kuvve</h2>
+      <p>Kuvvelerin işi İşârât'tan <span class="ref">İ:23</span>, ağaçlar Otuzuncu Söz'den <span class="ref">S:539</span>, Nâs dağılımı kullanıcının kararıdır.</p>
+    </div><div class="uclu">
+      <article class="kart" data-k="h">
+        <header><b>H</b><h3>Haksız temellük</h3></header>
+        <dl>
+          <div><dt>Kuvve</dt><dd>kuvve-i şeheviye (cazibe)</dd></div>
+          <div><dt>İşi</dt><dd><span class="rq">“Menfaatleri celb ve cezb için”</span> <span class="ref">İ:23</span></dd></div>
+          <div><dt>Niçin bu kuvve</dt><dd>Temellük, çekip sahiplenmektir. Tûbâ dalındaki sehavet ve kerem onun tam zıddıdır: sahiplenmeyen verir.</dd></div>
+        </dl>
+        <div class="nas"><span class="etiket">Nâs</span><strong>Melik</strong><p class="not">Firavun: «mısırın mülkü ve altından akan ırmaklar benim değil mi» <span class="ref">Zuhruf 51</span></p></div>
+      </article>
+      <article class="kart" data-k="a">
+        <header><b>A</b><h3>Âyinedarlığını bilmemek</h3></header>
+        <dl>
+          <div><dt>Kuvve</dt><dd>kuvve-i akliye</dd></div>
+          <div><dt>İşi</dt><dd><span class="rq">“Nef' ve zararı, iyi ve kötüyü birbirinden temyiz için”</span> <span class="ref">İ:23</span></dd></div>
+          <div><dt>Niçin bu kuvve</dt><dd>Âyinedarlık bir bilme ve ayırma işidir. Gabavet <span class="rq">“hiç bir şeyden haberi olmaz”</span>; Dehriyyun eşyayı âyine değil asıl sanır.</dd></div>
+        </dl>
+        <div class="nas"><span class="etiket">Nâs</span><strong>İlah</strong><p class="not">Firavun: «sizin için benden başka ilah tanımıyorum» <span class="ref">Kasas 38</span></p></div>
+      </article>
+      <article class="kart" data-k="m">
+        <header><b>M</b><h3>Mevhumu muhakkak bilmek</h3></header>
+        <dl>
+          <div><dt>Kuvve</dt><dd>kuvve-i gazabiye (dafia)</dd></div>
+          <div><dt>İşi</dt><dd><span class="rq">“Zararlı şeyleri def' için”</span> <span class="ref">İ:23</span></dd></div>
+          <div><dt>Niçin bu kuvve</dt><dd>Mevhum rububiyet tahakkümdür: <span class="rq">“Bütün istibdadlar, tahakkümler, zulümler bu mertebenin mahsulüdür.”</span> <span class="ref">İ:23</span></dd></div>
+        </dl>
+        <div class="nas"><span class="etiket">Nâs</span><strong>Rab</strong><p class="not">Firavun: «sizin en yüce rabbiniz benim» <span class="ref">Nâzi'at 24</span></p></div>
+      </article>
+    </div></section>
+<section><div class="alin"><h2 id="b3">Dokuz mertebe, bir köprü</h2>
+      <p><span><span class="rq">“Sırat-ı müstakim; şecaat, iffet, hikmetin mezcinden ve hülâsasından hasıl olan adl ü adalete işarettir.”</span></span> <span class="ref">İ:23</span> Her kuvvenin tefriti ve ifratı zulümdür; ortadaki ince yol sırattır.</p>
+    </div><div class="sirat" role="table" aria-label="Üç kuvvenin dokuz mertebesi">
+      <div class="kose" role="columnheader"></div>
+      <div class="bas" role="columnheader">Tefrit</div>
+      <div class="bas v" role="columnheader">Vasat · sırat</div>
+      <div class="bas" role="columnheader">İfrat</div>
+
+      <div class="sat" data-k="h" role="rowheader">H, şeheviye<small>haksız temellük</small></div>
+      <div class="hucre" data-k="h" role="cell"><em class="zulum">zulüm</em><b>Humud</b><p><span class="rq">“ne helâle ve ne de harama şehveti, iştihası yoktur”</span></p></div>
+      <div class="hucre vasat" data-k="h" role="cell"><em class="zulum">adalet</em><b>İffet</b><p><span class="rq">“helâline şehveti var, harama yoktur”</span></p></div>
+      <div class="hucre" data-k="h" role="cell"><em class="zulum">zulüm</em><b>Fücur</b><p><span class="rq">“namusları ve ırzları payimal etmek iştihasında olur”</span></p></div>
+
+      <div class="sat" data-k="a" role="rowheader">A, akliye<small>âyinedarlığını bilmemek</small></div>
+      <div class="hucre" data-k="a" role="cell"><em class="zulum">zulüm</em><b>Gabavet</b><p><span class="rq">“hiç bir şeyden haberi olmaz”</span></p></div>
+      <div class="hucre vasat" data-k="a" role="cell"><em class="zulum">adalet</em><b>Hikmet</b><p><span class="rq">“hakkı hak bilir imtisal eder, bâtılı bâtıl bilir içtinab eder”</span></p></div>
+      <div class="hucre" data-k="a" role="cell"><em class="zulum">zulüm</em><b>Cerbeze</b><p><span class="rq">“hakkı bâtıl, bâtılı hak suretinde gösterecek kadar aldatıcı bir zekâya mâlik olur”</span></p></div>
+
+      <div class="sat" data-k="m" role="rowheader">M, gazabiye<small>mevhum rububiyet</small></div>
+      <div class="hucre" data-k="m" role="cell"><em class="zulum">zulüm</em><b>Cebanet</b><p><span class="rq">“korkulmayan şeylerden bile korkar”</span></p></div>
+      <div class="hucre vasat" data-k="m" role="cell"><em class="zulum">adalet</em><b>Şecaat</b><p><span class="rq">“hukuk-u diniye ve dünyeviyesi için canını feda eder, meşru' olmayan şeylere karışmaz”</span></p></div>
+      <div class="hucre" data-k="m" role="cell"><em class="zulum">zulüm</em><b>Tehevvür</b><p><span class="rq">“ne maddî ve ne manevî hiç bir şeyden korkmaz”</span></p></div>
+    </div>
+    <div class="sonuc">
+      <div class="sayi" aria-label="dokuzda altı zulüm, üç adalet"><span>6</span>+<i>3</i></div>
+      <p><span><span class="rq">“Hülâsa: Şu dokuz mertebenin altısı zulümdür, üçü adl ü adalettir. Sırat-ı müstakimden murad şu üç mertebedir.”</span></span> <span class="ref">İ:24</span> HAM'dan kurtulmak, üç kuvvenin bu ince çizgide durmasıdır.</p>
+    </div>
+  </section>
+<section><div class="alin"><h2 id="b4">Rab, Melik, İlah</h2>
+      <p>Kullanıcının Onüçüncü Lem'a notu Firavun'un üç iddiasını Nâs suresinin üç sıfatına bağlar. Surenin sırası Rab, Melik, İlah; harflerle okununca M, H, A olur.</p>
+    </div><p class="nas-ayet" lang="ar"><span data-k="m">بِرَبِّ النَّاسِ</span> ۝ <span data-k="h">مَلِكِ النَّاسِ</span> ۝ <span data-k="a">اِلٰهِ النَّاسِ</span></p><div class="uclu nsira">
+      <article data-k="m"><strong>Rab<b>M</b></strong><p>Mevhum rububiyet. Zakkumda Firavunlar; oruç bu damarı kırar: <span class="rq">“Nefis Rabbisini tanımak istemiyor, firavunane kendi rububiyet istiyor.”</span> <span class="ref">M:404</span></p></article>
+      <article data-k="h"><strong>Melik<b>H</b></strong><p>Haksız temellük. Mülkü kendine mal etmek; Otuzuncu Söz'de enaniyet <span class="rq">“Cenab-ı Hakk'ın mülkünü onlara ve esbaba taksim eder.”</span> <span class="ref">S:538</span></p></article>
+      <article data-k="a"><strong>İlah<b>A</b></strong><p>Âyinedarlığını bilmemek. Âyine olduğunu unutan kendini asıl sanır; ene <span class="rq">“kendine mana-yı ismiyle baksa, kendini mâlik itikad etse”</span> <span class="ref">S:537</span></p></article>
+    </div></section>
+<section><div class="alin"><h2 id="b5">Aynı zât, iki taraftan</h2>
+    </div><div class="zat">
+      <div>
+        <span class="etiket">Kuvveler tarafı · L:60</span>
+        <p>Resul-i Ekrem (A.S.M.) <span><span class="rq">“hilkaten en mutedil bir vaziyette ve en mükemmel bir surette halkedildiğinden, harekât ve sekenatı, itidal ve istikamet üzerine gitmiştir.”</span></span> <span class="ref">L:60</span></p>
+        <p>Akliyesi hikmette, gazabiyesi şecaat-ı kudsiyede, şeheviyesi iffette: üç vasat, yani sırat.</p>
+      </div>
+      <div>
+        <span class="etiket">HAM tarafı · kullanıcının İkinci Şua notu</span>
+        <p><span><span class="rq">“kendi kendine mâlik olmazsa ve ef'alinde serbest bulunmazsa ve harekâtı başka bir ihtiyara bağlı ise”</span></span> <span class="ref">Ş:6</span></p>
+        <ul>
+          <li>«Haksız temellük etmemiş»</li>
+          <li>«Ayinedarlığını kemal manada yapmış»</li>
+          <li>«Mevhum rububiyet takınmamış»</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+<section><div class="alin"><h2 id="b6">Metin ne diyor, biz ne kurduk</h2>
+      <p class="uyari">Metin HAM ile üç kuvveyi tek bir cümlede eşleştirmez. Eşleşme, Ş:81 (HAM enaniyetin kaynağı) ile S:539'un (enaniyetin zakkumunun dalları üç kuvve) birleştirilmesidir. Nâs dağılımı kullanıcının kararıdır. Zayıf halka: şeheviyenin zakkum meyvesi doğrudan temellük değil, ilah edinmedir; köprüyü kullanıcının telefon notu kurar: «Haksız temellükle, ayinedarlığını bilmemekle ve mevhum rububiyetle mukabele edip haddi fazlasıyla aşan, tabiri caizse ilahlığını ilan...»</p>
+    </div><ul class="kaynak">
+      <li><span class="ref">Ş:81</span><span>Dördüncü Şua: enaniyetin vücudu ve üç kaynağı.</span></li>
+      <li><span class="ref">S:535–539</span><span>Otuzuncu Söz, Birinci Mebhas: ene, iki şecere, zakkum ve tûbânın üç kuvve dalları.</span></li>
+      <li><span class="ref">İ:23–24</span><span>İşârât-ül İ'caz, Fatiha: üç kuvvenin tefrit, vasat ve ifrat mertebeleri; sırat-ı müstakim.</span></li>
+      <li><span class="ref">L:60</span><span>Onbirinci Lem'a, Üçüncü Mesele: Resul-i Ekrem'in (A.S.M.) üç kuvvesinde istikamet.</span></li>
+      <li><span class="ref">M:404</span><span>Yirmidokuzuncu Mektub, Ramazan Risalesi: orucun mevhum rububiyeti kırması.</span></li>
+      <li><span class="ref">Ş:6</span><span>İkinci Şua: Resul-i Ekrem'in (A.S.M.) nefsinin kendine mâlik olmaması; kullanıcının HAM notu.</span></li>
+    </ul>
+    <footer>Bütün “ ” iktibaslar Envar metniyle harf harf karşılaştırıldı. « » içindekiler kullanıcının notlarıdır. Hazırlanış: 29.09.2026.</footer>
+  </section>
+</main>
+<script src="k/three-r128.min.js"></script>
+<script>/* sema3b ortak sahne motoru (17.12.2026). three.js r128 ister. Tarz: "Aynı ân, sekiz nazar" sayfası.
+SAHNE({kok, canvas, kart, ogeler:[{ad,alt,html,kur(p,A)->upd(t,f)}], yer(dik)->[[x,y,z]..], cerceve(dik)->[w,h], az, el, olcek, ek(S,A)->upd(t,f,odak), secti(i), mercek})
+dönen: {ac(i), git(d), sec(), f(v) , A}  ·  f: 0..1 sahnenin ortak hâl değeri (kullanmayan şemada 1)  ·  WebGL yoksa null döner */
+function SAHNE(o){
+const T=window.THREE,PI=Math.PI,deg=(v,y)=>typeof v==='function'?v(y):v,N=o.ogeler.length,sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let R=null;try{if(T)R=new T.WebGLRenderer({canvas:o.canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){}
+if(!R)return null;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
+const S=new T.Scene(),K=new T.PerspectiveCamera(34,1,.1,260),kucuk=Math.min(innerWidth,innerHeight)<600;S.fog=new T.Fog(new T.Color(0x0a3642).convertSRGBToLinear(),30,90);
+R.shadowMap.enabled=!kucuk;R.shadowMap.type=T.PCFSoftShadowMap;
+const rk=c=>new T.Color(c).convertSRGBToLinear();
+{const e=new T.Scene(),k=(c,s,x,y,z,a,b)=>{const m=new T.Mesh(new T.PlaneGeometry(a,b),new T.MeshBasicMaterial({color:rk(c).multiplyScalar(s),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+e.background=rk(0x1a5a6a);k(0xe9fbff,7,0,8,3,9,3);k(0xbfeaf5,3,-8,2,5,3,8);k(0xffb39c,2.4,8,1,4,2,7);k(0x1d7c90,1.5,0,-8,0,14,14);
+const p=new T.PMREMGenerator(R);S.environment=p.fromScene(e,.03).texture;p.dispose()}
+const gok=new T.HemisphereLight(rk(0xd9f6ff),rk(0x0a3038),.55),gun=new T.DirectionalLight(rk(0xfff2e6),1.5),G=o.golge||16;S.add(gok,gun,gun.target);
+gun.position.set(-9,17,21);gun.castShadow=true;gun.shadow.mapSize.set(2048,2048);gun.shadow.bias=-.0006;gun.shadow.normalBias=.03;Object.assign(gun.shadow.camera,{left:-G,right:G,top:G,bottom:-G,near:1,far:70});
+/* --- malzeme ve yapı taşları --- */
+const mt=(c,r=.45,m=.1,x={})=>{const k=new T.MeshStandardMaterial({color:rk(c),roughness:r,metalness:m});for(const a in x)k[a]=a==='emissive'?rk(x[a]):x[a];return k};
+const ML={an:mt(0xff6a42,.3,0,{emissive:0xff4a20,emissiveIntensity:.85}),cam:mt(0x0f5c6d,.32,.25),taban:mt(0x0c4855,.3,.35),koyu:mt(0x0a3540,.5,.2),kara:mt(0x081418,.9,0),kul:mt(0x6f8388,.9,0),tas:mt(0x46565c,.95,0),buz:mt(0xbfe9f2,.25,.1,{emissive:0x5fb9cc,emissiveIntensity:.55}),piring:mt(0xe0b061,.3,.55),cicek:mt(0xfff3ee,.5,0,{emissive:0xffc9b8,emissiveIntensity:.25}),yap:mt(0x3c9459,.7,0),agac:mt(0x9a6a44,.7,0),yara:mt(0x8e2f2a,.6,.1),bez:mt(0xfbf3e4,.75,0),nur:new T.MeshBasicMaterial({color:rk(0xffd493),toneMapped:false}),isik:new T.MeshBasicMaterial({color:rk(0xe8fbff),transparent:true})};
+const cz=(c,a)=>new T.LineBasicMaterial({color:rk(c),transparent:true,opacity:a});
+const parT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);[[0,1],[.22,.5],[.55,.12],[1,0]].forEach(([a,b])=>r.addColorStop(a,'rgba(255,255,255,'+b+')'));g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+const par=(c,s,p,a=1)=>{const x=new T.Sprite(new T.SpriteMaterial({map:parT,color:rk(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:a,fog:false}));x.scale.set(s,s,1);p.add(x);return x};
+const M=(g,m,p,x=0,y=0,z=0,gol=true)=>{const k=new T.Mesh(g,m);k.position.set(x,y,z);k.castShadow=k.receiveShadow=gol;p.add(k);return k};
+const kutu=(w,h,d)=>new T.BoxGeometry(w,h,d),kure=(r,s=20)=>new T.SphereGeometry(r,s,s),silindir=(a,b,h,s=20)=>new T.CylinderGeometry(a,b,h,s);
+const yuvar=(w,h,r,p=new T.Shape(),oy=0)=>{const x=-w/2,y=-h/2+oy;p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.quadraticCurveTo(x+w,y,x+w,y+r);p.lineTo(x+w,y+h-r);p.quadraticCurveTo(x+w,y+h,x+w-r,y+h);p.lineTo(x+r,y+h);p.quadraticCurveTo(x,y+h,x,y+h-r);p.lineTo(x,y+r);p.quadraticCurveTo(x,y,x+r,y);return p};
+const kalip=(s,d,b=.04)=>{const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:10});g.translate(0,0,-d/2);return g};
+const AN=(p,x,y,z,r=.19)=>{const g=new T.Group();g.position.set(x,y,z);M(kure(r,32),ML.an,g);par(0xff6a3c,r*7,g,.75);p.add(g);return g};
+const adam=(p,m,x=0,y=0,z=0,s=1)=>{const g=new T.Group();M(silindir(.035,.1,.3,14),m,g,0,.15,0);M(kure(.075,14),m,g,0,.36,0);g.position.set(x,y,z);g.scale.setScalar(s);p.add(g);return g};
+let tohum=7;const rs=()=>(tohum=(tohum*16807)%2147483647)/2147483647;
+const yazilar=[],FN='"Alegreya Sans",sans-serif';
+const yaziT=(w,h,ciz)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;x.anisotropy=R.capabilities.getMaxAnisotropy();const y=()=>{g.clearRect(0,0,w,h);ciz(g);x.needsUpdate=true};y();yazilar.push(y);return x};
+const sigdir=(g,s,w,p,min,k)=>{for(;p>min;p-=3){g.font=k+' '+p+'px '+FN;if(g.measureText(s).width<=w)break}return p};
+const levha=(ad,alt)=>yaziT(1024,384,g=>{g.textAlign='center';g.fillStyle='#fff';
+ let p=o.adPunto||150,s=[ad];const w=ad.split(' ');for(;p>64;p-=4){g.font='800 '+p+'px '+FN;s=[ad];let en=g.measureText(ad).width;if(en>940&&p<118)for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(...l.map(q=>g.measureText(q).width));if(m<en){en=m;s=l}}if(en<=950)break}
+ const iki=s.length>1;s.forEach((q,i)=>g.fillText(q,512,iki?118+i*p*.98:178));
+ if(alt){g.fillStyle='#b9dbe1';sigdir(g,alt,960,iki?72:88,44,500);g.fillText(alt,512,iki?346:300)}});
+const tabela=(s,b=1,renk='#cfe6ea',k=700)=>{const x=yaziT(1024,160,g=>{g.textAlign='center';g.fillStyle=renk;sigdir(g,s,1000,104,50,k);g.fillText(s,512,112)}),m=new T.Sprite(new T.SpriteMaterial({map:x,transparent:true,depthWrite:false,fog:false,toneMapped:false}));m.scale.set(6.4*b,b,1);return m};
+const A={T,S,K,R,M,ML,mt,rk,cz,par,parT,kutu,kure,silindir,yuvar,kalip,AN,adam,rs,tabela,yaziT,FN,sakin,kucuk};
+/* --- haneler --- */
+const H=[],vur=[],olF=o.olcek||1;
+o.ogeler.forEach((e,i)=>{const g=new T.Group(),ic=new T.Group();g.add(ic);S.add(g);
+ if(e.ciplak){/* hane kalıbı olmadan: şekli kur çizer; kutu:[w,h,d] dokunma alanı, boy:[w,h] odak ölçüsü */const u=e.kur(ic,A)||(()=>{}),q=e.kutu||[2,1,.6],v=new T.Mesh(kutu(...q));v.visible=false;v.userData.i=i;ic.add(v);vur.push(v);g.scale.setScalar(.001);H.push({g,ic,u,p:new T.Vector3(),b:0,k:0,s:0});return}
+ const camM=ML.cam.clone(),tabM=ML.taban.clone();
+ const s=yuvar(3,4,.16);if(e.delik)s.holes.push(yuvar(2.2,2.5,.1,new T.Path(),.62));
+ M(kalip(s,.1),camM,ic,0,0,-.62);M(kalip(yuvar(3,1.18,.12),1.16),tabM,ic,0,-1.41,.02);
+ const l=new T.Mesh(new T.PlaneGeometry(2.86,1.0725),new T.MeshBasicMaterial({map:levha(e.ad,e.alt),transparent:true,toneMapped:false,fog:false}));l.position.set(0,-1.41,.655);ic.add(l);
+ const d=new T.Group();d.position.set(0,-.78,0);ic.add(d);d.userData={camM,tabM};const u=e.kur(d,A)||(()=>{}),v=new T.Mesh(kutu(3.1,4.1,1.5));v.visible=false;v.userData.i=i;ic.add(v);vur.push(v);
+ g.scale.setScalar(.001);H.push({g,ic,u,camM,tabM,p:new T.Vector3(),b:0,k:0,s:0})});
+const ekU=o.ek?o.ek(S,A):null;
+if(document.fonts)Promise.all(['800 60px ','700 60px ','500 60px '].map(f=>document.fonts.load(f+'"Alegreya Sans"','ağüşıİâ'))).then(()=>yazilar.forEach(f=>f()),()=>{});
+/* --- hâl --- */
+let az0=0,el0=.2,ol=1,W=1,Y=1,dik=false,mes=30,sec=-1,son=-1,odak=0,yaw=0,yawH=0,pit=0,pitH=0,ust=-1,bs=null,t=sakin?4:0,f=1,fH=1,on=performance.now(),gor=true,YR=[];
+const bas=on,fx={x:0,y:0},kp=new T.Vector3(0,0,60),kh=new T.Vector3(),a1=new T.Vector3(),a2=new T.Vector3(),rc=new T.Raycaster(),C=o.canvas,tanF=Math.tan(17*PI/180),sik=(v,a,b)=>Math.max(a,Math.min(b,v));
+const tel=()=>W<=760;
+const olc=()=>{const r=o.kok.getBoundingClientRect();W=Math.max(1,r.width);Y=Math.max(1,r.height);dik=W/Y<1;R.setPixelRatio(Math.min(devicePixelRatio||1,kucuk?1.75:2));R.setSize(W,Y,false);K.aspect=W/Y;const[w,h,pay=150]=o.cerceve(dik);mes=Math.max(w/2/(tanF*K.aspect),h/2/tanF*Y/Math.max(200,Y-Math.min(pay,Y*.34)));YR=o.yer(dik);az0=deg(o.az,dik)||0;el0=o.el==null?.2:deg(o.el,dik);ol=deg(olF,dik);if(sakin)requestAnimationFrame(kare)};
+const ac=i=>{sec=i<0?-1:(i+N)%N;if(sec>=0)son=sec;o.kok.classList.toggle('ac',sec>=0);yawH=pitH=0;if(o.kart&&sec>=0){o.kart.querySelector('.ic').innerHTML=o.ogeler[sec].html||'';o.kart.scrollTop=0}if(o.secti)o.secti(sec)};
+const git=d=>ac(sec<0?(d>0?0:N-1):(sec+d+N)%N);
+const nokta=e=>{const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)/W*2-1,y:1-(e.clientY-r.top)/Y*2}};
+const bul=e=>{rc.setFromCamera(nokta(e),K);const r=rc.intersectObjects(vur)[0];return r?r.object.userData.i:-1};
+C.addEventListener('pointerdown',e=>{bs={x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY,m:0};if(e.pointerType==='mouse')try{C.setPointerCapture(e.pointerId)}catch(_){}C.classList.add('tut')});
+C.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const n=nokta(e);fx.x=n.x;fx.y=n.y}if(!bs){if(e.pointerType==='mouse'){ust=bul(e);C.classList.toggle('ust',ust>=0)}return}
+ const dx=e.clientX-bs.x,dy=e.clientY-bs.y;bs.x=e.clientX;bs.y=e.clientY;bs.m=Math.max(bs.m,Math.hypot(e.clientX-bs.ox,e.clientY-bs.oy));if(bs.m<7)return;
+ const s=sec>=0?.95:(o.donme||1.1);yawH=sik(yawH-dx*.005,-s,s);if(e.pointerType==='mouse')pitH=sik(pitH+dy*.004,-.3,.6);if(o.elle)o.elle()});
+const bit=e=>{if(!bs)return;const tik=bs.m<7;bs=null;C.classList.remove('tut');if(tik&&e.type==='pointerup'){const i=bul(e);if(o.elle)o.elle();ac(i===sec?-1:i)}};
+C.addEventListener('pointerup',bit);C.addEventListener('pointercancel',bit);C.addEventListener('pointerleave',()=>ust=-1);
+C.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(o.elle)o.elle();git(e.key==='ArrowRight'?1:-1);e.preventDefault()}else if(e.key==='Escape')ac(-1)});
+new ResizeObserver(olc).observe(o.kok);new IntersectionObserver(e=>{gor=e[0].isIntersecting;on=performance.now()}).observe(o.kok);
+const soguk=rk(o.soguk||0x3a484e),sogukT=rk(0x2b383d),ilik=ML.cam.color,ilikT=ML.taban.color;
+const kare=z=>{requestAnimationFrame(kare);if(!gor||document.hidden){on=z;return}
+ const dt=Math.min(.05,Math.max(0,(z-on)/1000));on=z;if(!sakin)t+=dt;const L=k=>sakin?1:1-Math.exp(-k*dt),gec=sakin?9:(z-bas)/1000;
+ f+=(fH-f)*L(7);yaw+=(yawH-yaw)*L(6);pit+=(pitH-pit)*L(6);odak+=((sec>=0?1:0)-odak)*L(4);
+ gok.intensity=.28+.27*f;gun.intensity=.7+.8*f;R.toneMappingExposure=.8+.35*f;
+ const sal=sakin?0:Math.sin(t*.22)*.07,kb=az0+yaw*(1-odak)+sal*(1-odak);
+ H.forEach((h,i)=>{const y=YR[i];h.p.set(y[0],y[1],y[2]);h.k+=((sec>=0&&sec!==i?1:0)-h.k)*L(4);h.s+=((sec===i?1:0)-h.s)*L(4);if(o.oyna){const q=o.oyna(i,t,dik);h.p.x+=q[0]*(1-h.s);h.p.y+=q[1]*(1-h.s);h.p.z+=q[2]*(1-h.s)}
+  if(h.k>.001&&son>=0&&son!==i){const s=YR[son];a1.set(y[0]-s[0],y[1]-s[1],y[2]-s[2]);const m=a1.length()||1;h.p.addScaledVector(a1,h.k*7/m)}
+  const g=Math.min(1,Math.max(0,(gec-.35-i*(o.ara||.14))/1.25)),c=g>=1?1:1-Math.pow(1-g,3)*Math.cos(g*7);h.b+=((ust===i&&sec<0||sec===i?1:0)-h.b)*L(8);
+  h.g.position.set(0,0,0).lerp(h.p,Math.max(0,Math.min(1.06,c)));h.g.rotation.z=(y[4]||0)*(1-h.s);h.g.rotation.y=(o.doner===false?(y[3]||0)*(1-h.s)+kb*.92*h.s:kb*.92)+(g<1?(1-g)*5:0);h.g.scale.setScalar(Math.max(.001,c*ol*(y[5]||1)*(1-.45*h.k)));
+  h.ic.position.z=h.b*.3;h.ic.position.y=sakin?0:Math.sin(t*.8+i*1.7)*.04;h.ic.rotation.y=sec<0?h.b*fx.x*.12:0;if(h.camM){h.camM.color.copy(soguk).lerp(ilik,f);h.tabM.color.copy(sogukT).lerp(ilikT,f)}h.u(t+i*1.3,f)});
+ if(ekU)ekU(t,f,odak,gec);
+ const b=kb+fx.x*.05*(1-odak),s=el0+pit*(1-odak)+fx.y*-.03*(1-odak),hd=o.hedefF?o.hedefF(dik):o.hedef||[0,0,0];
+ a1.set(Math.sin(b)*Math.cos(s),Math.sin(s),Math.cos(b)*Math.cos(s)).multiplyScalar(mes).add(a2.set(hd[0],hd[1],hd[2]));kh.copy(a2);
+ if(odak>.001&&son>=0){const p=YR[son],m=tel(),by=o.ogeler[son].boy||[3.5,4.6],d=ol*(p[5]||1)*(m?Math.max((by[1]-.2)/2/tanF/.46,by[0]/2/(tanF*K.aspect)):Math.max(by[1]/2/tanF/.8,by[0]/2/(tanF*K.aspect)/Math.max(.35,1-450/W)))+1,e=kb*.92+yaw*odak+(m?0:.2)+(sakin?0:Math.sin(t*.35)*.07),q=.1+pit*odak;
+  a2.set(Math.sin(e)*Math.cos(q),Math.sin(q),Math.cos(e)*Math.cos(q)).multiplyScalar(d).add(H[son].p);const u=odak*odak*(3-2*odak);a1.lerp(a2,u);kh.lerp(H[son].p,u)}
+ kp.lerp(a1,gec<.1?1:L(7));K.position.copy(kp);K.lookAt(kh);const kk=o.kart?o.kart.offsetHeight:0;K.setViewOffset(W,Y,tel()?0:odak*217,tel()?odak*(kk-20)/2+(1-odak)*(deg(o.kay,dik)||0):(1-odak)*(deg(o.kay,dik)||0),W,Y);
+ S.fog.near=Math.max(26,kp.length()*1.05);S.fog.far=S.fog.near+60;R.render(S,K)};
+olc();requestAnimationFrame(kare);
+return{ac,git,A,sec:()=>sec,f:(v,h)=>{fH=v;if(h)f=v}};
+}
+{/* Tek çekirdek (ene), iki şecere: solda zakkum, sağda tûbâ; ortada üç kuvve (H, A, M). F: 0 zakkum .. 1 tûbâ */
+let HARF='';const sik=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ZG=f=>sik(1.75-f*1.75,.0,1),TG=f=>sik(f*1.75,.0,1);/* ortada ikisi de açık */
+const YUK=dik=>dik?[4.9,.1,-4.7]:[4.15,.75,-2.65];
+const P=dik=>{const Y=YUK(dik);return{z:Y.map(y=>dik?[-3.65,y-.9,.6]:[-7.1,y,.4]),k:Y.map(y=>dik?[0,y+1.75,1]:[0,y+.1,.9]),t:Y.map(y=>dik?[3.65,y-.9,.6]:[7.1,y,.4]),e:dik?[0,-8.3,1.2]:[0,-5.35,1]}};
+const kat=(A,T,s,w,h,px,renk)=>{/* sarılan yazı */const x=A.yaziT(1024,Math.round(1024*h/w),g=>{const H=Math.round(1024*h/w);g.textAlign='center';g.textBaseline='middle';let p=px,L;for(;p>30;p-=3){g.font='700 '+p+'px '+A.FN;L=[];let o='';for(const k of s.split(' ')){const d=o?o+' '+k:k;if(g.measureText(d).width>1000&&o){L.push(o);o=k}else o=d}L.push(o);if(L.length*p*1.08<=H&&L.every(l=>g.measureText(l).width<=1010))break}g.fillStyle=renk;g.shadowColor='#021a20';g.shadowBlur=18;L.forEach((l,i)=>g.fillText(l,512,p*.62+i*p*1.08))});return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:x,transparent:true,depthWrite:false,toneMapped:false,fog:false}))};
+/* meyveler */
+const MEYVE=(m,yon,j)=>(p,A)=>{const{M,T,mt,rk,par}=A,g=new T.Group();p.add(g);g.position.y=.35;const sol=yon<0,c=sol?0xb3261a:0xd98a12,mm=mt(c,sol?.6:.35,.05,{emissive:sol?0xff3a12:0xff8a10,emissiveIntensity:.3,envMapIntensity:.4}),yp=mt(sol?0x3a1512:0x1f9a68,.7,0,{envMapIntensity:.4}),sol0=rk(0x30383b),r0=mm.color.clone(),y0=yp.color.clone();
+ if(sol){M(new T.IcosahedronGeometry(.52,1),mm,g);const q=new T.IcosahedronGeometry(.5,1).attributes.position,v=new T.Vector3(),gr=new T.ConeGeometry(.07,.42,6),gor=new Set();for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i);const a=v.toArray().map(x=>x.toFixed(2)).join();if(gor.has(a))continue;gor.add(a);const d=M(gr,yp,g);d.position.copy(v).multiplyScalar(1.22);d.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}}
+ else{[[0,0,0,.36],[-.38,-.1,.1,.28],[.38,-.08,.05,.28],[-.16,-.36,.16,.26],[.2,-.36,.12,.26],[0,.3,-.05,.25]].forEach(([x,y,z,r])=>M(A.kure(r,24),mm,g,x,y,z));for(let i=0;i<5;i++){const l=M(A.kure(.3,14),yp,g);l.scale.set(.5,1,.14);const a=(i-2)*.55;l.position.set(Math.sin(a)*.5,.5+Math.cos(a)*.16,-.12);l.rotation.z=-a}}
+ const is=par(sol?0xff4a1c:0xffc060,3.4,g,.6),y=kat(A,T,m,4.5,1.32,104,'#ffffff');y.position.set(0,-1.08,.3);p.add(y);let v=1;
+ return(t,f)=>{const n=(sol?ZG:TG)(f)*(!HARF||HARF===j?1:.12);v+=(n-v)*(A.sakin?1:.1);mm.color.copy(sol0).lerp(r0,v);yp.color.copy(sol0).lerp(y0,v);mm.emissiveIntensity=.02+.5*v;is.material.opacity=.65*v;is.scale.setScalar(3.2+Math.sin(t*1.6+j.charCodeAt(0))*.2);g.scale.setScalar(.62+.38*v);g.rotation.y=sol?t*.25:Math.sin(t*.5)*.35;g.position.y=.35+Math.sin(t*.9)*.05;y.material.opacity=.22+.78*v}};
+/* kuvve: harf + üç mertebe (tefrit, vasat, ifrat) */
+const KUVVE=(h,ad)=>(p,A)=>{const{M,ML,T,mt,rk,par}=A;const s=A.yuvar(2.5,2.35,.3);const pn=mt(0x0f5c6d,.35,.2,{envMapIntensity:.6}),pc=pn.color.clone(),ks=rk(0x22343b);M(A.kalip(s,.16,.05),pn,p);
+ const x=A.yaziT(512,512,g=>{g.textAlign='center';g.textBaseline='middle';g.font='800 440px '+A.FN;g.fillStyle='#ffffff';g.fillText(h,256,268)}),hm=new T.MeshBasicMaterial({map:x,transparent:true,depthWrite:false,toneMapped:false,fog:false}),H=new T.Mesh(new T.PlaneGeometry(1.5,1.5),hm);H.position.set(0,.42,.16);p.add(H);
+ const y=kat(A,T,ad,2.3,.46,190,'#d7eef2');y.position.set(0,-.46,.16);p.add(y);
+ const sn=mt(0x7a2a20,.6,.05,{emissive:0xff3a12,emissiveIntensity:.25}),or=mt(0xffd27a,.3,.1,{emissive:0xffab3a,emissiveIntensity:.7});[[-.62,.15,sn],[0,.3,or],[.62,.45,sn]].forEach(([a,b,m])=>M(A.silindir(.12,.15,b,18),m,p,a,-1.08+b/2,.22));const is=par(0xffc060,1,p,.8);is.position.set(0,-.8,.35);
+ const zk=rk(0xff7a52),tb=rk(0x8ff0c4),ak=rk(0xffffff);let v=1;return(t,f)=>{v+=((!HARF||HARF===h?1:.1)-v)*(A.sakin?1:.1);pn.color.copy(ks).lerp(pc,v);hm.color.copy(ak);f<.5?hm.color.lerp(zk,1-f*2):hm.color.lerp(tb,f*2-1);hm.opacity=.25+.75*v;y.material.opacity=.25+.75*v;is.material.opacity=(.25+.65*f)*v;is.scale.setScalar(.8+.5*f+Math.sin(t*2)*.05);p.position.z=HARF===h?.35:0}};
+/* çekirdek */
+const ENE=()=>(p,A)=>{const{M,T,par}=A,g=new T.Group();p.add(g);const m=A.mt(0xc98a2c,.35,.15,{emissive:0xff8a1e,emissiveIntensity:.35,envMapIntensity:.6});const a=M(A.kure(.62,36),m,g);a.scale.set(.8,1.05,.7);[[-.22,0xb3261a,0xff3a12],[.22,0x1f9a68,0x32d08a]].forEach(([x,c,e])=>{const f=M(new T.TorusGeometry(.5,.05,10,30,1.7),A.mt(c,.4,0,{emissive:e,emissiveIntensity:.6}),g,x,.48,0);f.rotation.z=x<0?1.5:.0});
+ const i=par(0xffb040,4,p,.6),y=kat(A,T,'ENE',2.4,.8,190,'#ffffff');y.position.set(0,-1,.3);p.add(y);return(t,f)=>{g.scale.setScalar(1+.03*Math.sin(t*2));i.material.color.setHSL(.03+.1*f,1,.55);g.rotation.y=(f-.5)*.9}};
+const YER=dik=>{const q=P(dik),a=[];for(let i=0;i<3;i++){a.push([...q.k[i],0,0,dik?.86:1],[...q.z[i],0,0,dik?1.12:1.05],[...q.t[i],0,0,dik?1.12:1.05])}a.push([...q.e,0,0,dik?1:.95]);return a};
+/* iki ağaç: dik ve yatık için ayrı kurulur */
+const EK=(S,A)=>{const{T,M,mt,rk}=A,kur=dik=>{const G=new T.Group(),q=P(dik);S.add(G);const L=[];[-1,1].forEach(s=>{const sol=s<0,uc=sol?q.z:q.t,kb=mt(sol?0x4a1d18:0x8a6238,.85,0,{emissive:sol?0xff3008:0xffb04a,emissiveIntensity:.12,envMapIntensity:.4}),yp=mt(sol?0x8e2a1c:0x23b27a,.6,0,{emissive:sol?0xff3a12:0x2fe09a,emissiveIntensity:.2,envMapIntensity:.4}),g=new T.Group();G.add(g);
+  const gx=dik?1.15:3.5,alt=new T.Vector3(q.e[0]+s*.15,q.e[1]+.45,-.3),V=(x,y,z)=>new T.Vector3(x,y,z),gv=new T.CatmullRomCurve3([alt,V(s*gx*.62,alt.y+(dik?1.5:1.1),-.8),V(s*gx,uc[2][1]+.9,-1.1),V(s*gx*(sol?1.12:1.0),uc[1][1]+.6,-1.1),V(s*gx*(sol?.95:1.05),uc[0][1]+(dik?1.3:1.15),-.9)]);
+  const ince=(c,a,b,n)=>{const k=new T.TubeGeometry(c,n,1,10),o=k.attributes.position,e=new T.Vector3();for(let i=0;i<=n;i++){c.getPointAt(i/n,e);const r=a+(b-a)*(i/n)*(1);for(let j=0;j<=10;j++){const z=i*11+j,bk=sol?1+.22*Math.sin(i*1.7+j*2.1):1+.08*Math.sin(j*3+i*.4);o.setXYZ(z,e.x+(o.getX(z)-e.x)*r*bk,e.y+(o.getY(z)-e.y)*r*bk,e.z+(o.getZ(z)-e.z)*r*bk)}}k.computeVertexNormals();M(k,kb,g)};ince(gv,dik?.3:.42,dik?.03:.04,80);
+  const dl=uc.map((u,i)=>{const b=gv.getPointAt([.93,.66,.4][i]),e=V(u[0]-s*(dik?.55:.5),u[1]+(dik?.65:.45),u[2]-.35),c=new T.CatmullRomCurve3([b,b.clone().lerp(e,.5).add(V(0,sol?.35*(i%2?-1:1):.55,-.1)),e]);ince(c,dik?.12:.17,.05,30);return c});
+  const n=sol?210:430,gm=sol?new T.ConeGeometry(.055,.44,5):(()=>{const k=new T.SphereGeometry(.16,10,8);k.scale(.62,1.3,.16);return k})(),I=new T.InstancedMesh(gm,yp,n),o=new T.Object3D(),pt=V(0,0,0);let r=A.rs;for(let i=0;i<n;i++){const u=r(),c=r()<.46?gv:dl[Math.floor(r()*3)];c.getPointAt(c===gv?.35+u*.65:.12+u*.8,pt);const y=sol?.26:(dik?.42:.62);o.position.set(pt.x+(r()-.5)*y*2,pt.y+(r()-.5)*y*(sol?2:1.7),pt.z+(r()-.5)*y*1.6);if(sol){o.position.lerp(pt,.45);o.lookAt(pt);o.rotateX(-Math.PI/2)}else o.rotation.set(r()*3,r()*6,r()*3);o.scale.setScalar(.65+r()*.8);o.updateMatrix();I.setMatrixAt(i,o.matrix)}I.castShadow=!A.kucuk;I.frustumCulled=false;g.add(I);
+  const is=A.par(sol?0xff3a10:0x6ff0b4,dik?9:12,g,.2);is.position.set(s*gx*1.1,uc[1][1]+.4,-2.6);const ad=A.tabela(sol?'Şecere-i zakkum':'Şecere-i tûbâ',dik?.82:1,sol?'#ffb49c':'#b6f5d6',800);ad.position.set(...(dik?[s*3.75,uc[0][1]+2.7,.6]:[s*7.1,uc[2][1]-2.6,.6]));g.add(ad);
+  L.push({sol,kb,yp,is,ad,k0:kb.color.clone(),y0:yp.color.clone(),g,v:1})});
+ /* kuvvelerden iki yana nur çizgileri */const cz=q.k.map((k,i)=>[-1,1].map(s=>{const u=(s<0?q.z:q.t)[i],m=new T.LineDashedMaterial({color:rk(s<0?0xff6a42:0x7ff0bc),dashSize:.16,gapSize:.13,transparent:true,opacity:.5}),a=new T.Vector3(k[0]+s*(dik?1.1:1.35),k[1],k[2]-.5),b=new T.Vector3(u[0]-s*(dik?.2:.95),u[1]+(dik?1:.35),u[2]-.3),l=new T.Line(new T.BufferGeometry().setFromPoints(new T.QuadraticBezierCurve3(a,a.clone().lerp(b,.5).add(new T.Vector3(0,dik?.2:.5,0)),b).getPoints(30)),m);l.computeLineDistances();G.add(l);return[m,s,'HAM'[i]]})).flat();
+ return{G,L,cz}};const iki={};const s0=rk(0x2a3539);
+ return(t,f,od)=>{const d=A.DIK?1:0;if(!iki[d])iki[d]=kur(!!d);[0,1].forEach(k=>{if(iki[k])iki[k].G.visible=k===d});const{L,cz}=iki[d];
+  L.forEach(x=>{const n=(x.sol?ZG:TG)(f);x.v+=(n-x.v)*(A.sakin?1:.1);const v=x.v;x.kb.color.copy(s0).lerp(x.k0,v);x.yp.color.copy(s0).lerp(x.y0,v);x.kb.emissiveIntensity=.14*v;x.yp.emissiveIntensity=.28*v;x.is.material.opacity=(.26+.04*Math.sin(t))*v*(1-.6*od);x.ad.material.opacity=(.25+.75*v)*(1-od);x.g.rotation.z=A.sakin?0:Math.sin(t*.5+(x.sol?0:1))*.004});
+  cz.forEach(([m,s,h])=>m.opacity=.75*(s<0?ZG:TG)(f)*(!HARF||HARF===h?1:.15)*(1-od))}};
+const $=i=>document.getElementById(i),K=[{"h": "H", "ad": "kuvve-i şeheviye", "z": "âliheler, sanemler, uluhiyet dava edenler", "t": "hüsn-ü sîret, ismetli cemal-i suret, sehavet ve kerem", "kuvve": "<p class=\"k\">kuvve-i şeheviye (cazibe)</p><h2>H: Haksız temellük</h2><h3>İşi</h3><p><span class=\"rq\">“Menfaatleri celb ve cezb için”</span> <span class=\"ref\">İ:23</span></p><h3>Niçin bu kuvve</h3><p>Temellük, çekip sahiplenmektir. Tûbâ dalındaki sehavet ve kerem onun tam zıddıdır: sahiplenmeyen verir.</p><h3>Üç mertebesi (İ:23)</h3><div class=\"uc\"><div class=\"\"><b>Humud</b>tefrit, zulüm</div><div class=\"v\"><b>İffet</b>vasat, adalet</div><div class=\"\"><b>Fücur</b>ifrat, zulüm</div></div><h3>Nâs</h3><p><b>Melik</b></p>", "zh": "<p class=\"k\">Şecere-i zakkum, kuvve-i şeheviye; ene mana-yı ismiyle</p><h2>Âliheler, sanemler, uluhiyet dava edenler</h2><p>H, haksız temellük. Bu dalın zakkum meyvesidir. <span class=\"ref\">S:539</span></p><h3>Nâs</h3><p><b>Melik</b></p><p class=\"not\">Firavun: «mısırın mülkü ve altından akan ırmaklar benim değil mi» <span class=\"ref\">Zuhruf 51</span></p>", "th": "<p class=\"k\">Şecere-i tûbâ, kuvve-i şeheviye; ene mana-yı harfiyle</p><h2>Hüsn-ü sîret, ismetli cemal-i suret, sehavet ve kerem</h2><p>Aynı dalın tûbâ meyvesidir. <span class=\"ref\">S:539</span></p><h3>Vasatı</h3><p><b>İffet</b>; sırat-ı müstakimin bir parçası. <span class=\"ref\">İ:23</span></p>"}, {"h": "A", "ad": "kuvve-i akliye", "z": "Dehriyyun, Maddiyyun, Tabiiyyun", "t": "enbiya ve mürselîn, evliya ve sıddıkîn", "kuvve": "<p class=\"k\">kuvve-i akliye (temyiz)</p><h2>A: Âyinedarlığını bilmemek</h2><h3>İşi</h3><p><span class=\"rq\">“Nef' ve zararı, iyi ve kötüyü birbirinden temyiz için”</span> <span class=\"ref\">İ:23</span></p><h3>Niçin bu kuvve</h3><p>Âyinedarlık bir bilme ve ayırma işidir. Gabavet <span class=\"rq\">“hiç bir şeyden haberi olmaz”</span>; Dehriyyun eşyayı âyine değil asıl sanır.</p><h3>Üç mertebesi (İ:23)</h3><div class=\"uc\"><div class=\"\"><b>Gabavet</b>tefrit, zulüm</div><div class=\"v\"><b>Hikmet</b>vasat, adalet</div><div class=\"\"><b>Cerbeze</b>ifrat, zulüm</div></div><h3>Nâs</h3><p><b>İlah</b></p>", "zh": "<p class=\"k\">Şecere-i zakkum, kuvve-i akliye; ene mana-yı ismiyle</p><h2>Dehriyyun, Maddiyyun, Tabiiyyun</h2><p>A, âyinedarlığını bilmemek. Bu dalın zakkum meyvesidir. <span class=\"ref\">S:539</span></p><h3>Nâs</h3><p><b>İlah</b></p><p class=\"not\">Firavun: «sizin için benden başka ilah tanımıyorum» <span class=\"ref\">Kasas 38</span></p>", "th": "<p class=\"k\">Şecere-i tûbâ, kuvve-i akliye; ene mana-yı harfiyle</p><h2>Enbiya ve mürselîn, evliya ve sıddıkîn</h2><p>Aynı dalın tûbâ meyvesidir. <span class=\"ref\">S:539</span></p><h3>Vasatı</h3><p><b>Hikmet</b>; sırat-ı müstakimin bir parçası. <span class=\"ref\">İ:23</span></p>"}, {"h": "M", "ad": "kuvve-i gazabiye", "z": "Nemrudlar, Firavunlar, Şeddadlar", "t": "âdil hâkimler, melek gibi melikler", "kuvve": "<p class=\"k\">kuvve-i gazabiye (dafia)</p><h2>M: Mevhumu muhakkak bilmek</h2><h3>İşi</h3><p><span class=\"rq\">“Zararlı şeyleri def' için”</span> <span class=\"ref\">İ:23</span></p><h3>Niçin bu kuvve</h3><p>Mevhum rububiyet tahakkümdür: <span class=\"rq\">“Bütün istibdadlar, tahakkümler, zulümler bu mertebenin mahsulüdür.”</span> <span class=\"ref\">İ:23</span></p><h3>Üç mertebesi (İ:23)</h3><div class=\"uc\"><div class=\"\"><b>Cebanet</b>tefrit, zulüm</div><div class=\"v\"><b>Şecaat</b>vasat, adalet</div><div class=\"\"><b>Tehevvür</b>ifrat, zulüm</div></div><h3>Nâs</h3><p><b>Rab</b></p>", "zh": "<p class=\"k\">Şecere-i zakkum, kuvve-i gazabiye; ene mana-yı ismiyle</p><h2>Nemrudlar, Firavunlar, Şeddadlar</h2><p>M, mevhumu muhakkak bilmek. Bu dalın zakkum meyvesidir. <span class=\"ref\">S:539</span></p><h3>Nâs</h3><p><b>Rab</b></p><p class=\"not\">Firavun: «sizin en yüce rabbiniz benim» <span class=\"ref\">Nâzi'at 24</span></p>", "th": "<p class=\"k\">Şecere-i tûbâ, kuvve-i gazabiye; ene mana-yı harfiyle</p><h2>Âdil hâkimler, melek gibi melikler</h2><p>Aynı dalın tûbâ meyvesidir. <span class=\"ref\">S:539</span></p><h3>Vasatı</h3><p><b>Şecaat</b>; sırat-ı müstakimin bir parçası. <span class=\"ref\">İ:23</span></p>"}];
+const ogeler=[];K.forEach(k=>ogeler.push({ad:k.h,ciplak:1,html:k.kuvve,kur:KUVVE(k.h,k.ad),kutu:[2.6,2.5,.6],boy:[3.2,3.4]},{ad:k.z,ciplak:1,html:k.zh,kur:MEYVE(k.z,-1,k.h),kutu:[3.4,2.6,.8],boy:[4.8,3.8]},{ad:k.t,ciplak:1,html:k.th,kur:MEYVE(k.t,1,k.h),kutu:[3.4,2.6,.8],boy:[4.8,3.8]}));
+ogeler.push({ad:'ENE',ciplak:1,html:"<p class=\"k\">Otuzuncu Söz</p><h2>Ene</h2><p>İki cihetli çekirdek. Kendine mana-yı ismiyle bakarsa zakkum, mana-yı harfiyle bakarsa tûbâ biter.</p><p style=\"margin-top:10px\"><span><span class=\"rq\">“Evet ene, zaman-ı Âdem'den şimdiye kadar âlem-i insaniyetin etrafına dal budak salan nurani bir şecere-i tûbâ ile, müdhiş bir şecere-i zakkumun çekirdeğidir.”</span></span> <span class=\"ref\">S:535</span></p>",kur:ENE(),kutu:[1.6,2,1],boy:[3,3.6]});
+const X=SAHNE({kok:$('sahne'),canvas:$('c'),kart:$('kart'),ara:.12,doner:false,donme:.55,az:0,el:d=>d?.02:.06,golge:13,soguk:0x3a484e,hedefF:d=>d?[0,-.35,0]:[0,-.15,0],kay:d=>d?-8:8,ogeler,yer:YER,cerceve:d=>d?[12.6,20.9,190]:[21.4,13.6,120],
+ ek:(S,A)=>{const r=$('sahne');A.DIK=r.clientWidth/r.clientHeight<1;const u=EK(S,A);return(...a)=>{A.DIK=r.clientWidth/r.clientHeight<1;u(...a)}}});
+const deger=(v,h)=>{$('vecih').value=v;$('durum').textContent=v<34?'mana-yı ismiyle: zakkum':v>66?'mana-yı harfiyle: tûbâ':'iki şecere';$('sahne').style.setProperty('--f',(v/100).toFixed(3));if(X)X.f(v/100,h)};
+$('vecih').addEventListener('input',e=>deger(+e.target.value));
+document.querySelectorAll('#harf button').forEach(b=>b.onclick=()=>{HARF=HARF===b.dataset.k?'':b.dataset.k;if(X)X.ac(-1);document.querySelectorAll('#harf button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===HARF))});
+$('geri').onclick=()=>X.git(-1);$('ileri').onclick=()=>X.git(1);$('kapat').onclick=()=>X.ac(-1);deger(50,1);
+if(!X){$('sahne').style.height='auto';$('sahne').style.minHeight='0';$('c').remove();$('kart').remove();$('alt').remove();$('bas').style.position='static'}
+window.__h={X,deger,dur:()=>{}};
+}</script></body></html>

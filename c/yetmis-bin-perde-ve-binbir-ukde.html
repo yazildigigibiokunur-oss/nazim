@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr"><head><style>a[href="onceki.html"]{display:none!important}</style><script>/* gömülü çalışma: nazıma ve öbür çalışmalara giden bağlar sayfanın içinde açılır */
+(function(){ var N=["QXs4nc4hVC2G9LRnmpmP77", "be915b29-b747-481f-a0ae-851c08470b0a"];
+ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  var m=/claude\.ai\/(?:code\/)?artifact\/([\w-]+)(#[^"]*)?/.exec(a.href); if(!m) return;
+  if(window.parent!==window){ e.preventDefault(); e.stopPropagation(); window.parent.postMessage({cg:1,id:m[1],h:m[2]||''},'*'); }
+  else if(N.indexOf(m[1])>=0){ e.preventDefault(); e.stopPropagation(); location.href='../'+(m[2]||''); }
+ },true);
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&window.parent!==window&&!e.defaultPrevented) window.parent.postMessage({cg:1,esc:1},'*'); });
+})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yetmiş Bin Perde ve Binbir Ukde</title>
+<meta name="claude:search" content="Cevşen&#x27;in ukdeleri Mi&#x27;racta geçilen perdelerin çekirdeği gibi okunabilir mi? Perdelerin dört katı (tabakat-ı mevcudat, tecelli-i ef&#x27;al, tecelli-i sıfât, berzah-ı esma) ve onlara bakan ukdeler üç boyutlu şemada.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Alegreya+Sans:wght@500;700;800&family=Amiri:wght@400;700&display=swap">
+<style>/* sema3b ortak tarz (17.12.2026): koyu turkuaz zemin, mercan = ân/merkez, iktibas açık sarı italik */
+:root{color-scheme:dark;--ink:#eaf4f5;--sol:#a9c9cf;--an:#ff7a55;--nur:#ffd9a0;--ik:#F5DC8A;--koyu:#072a34;--orta:#0b3f4c;--acik:#12505f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#06222a;color:var(--ink);font:400 19px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,label,.san{font-family:"Alegreya Sans",system-ui,sans-serif}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+#sahne{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#14606f 0,#0b3f4c 38%,#06222a 100%)}
+#sahne::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,#333f45 0,#1d272c 42%,#0f1619 100%);opacity:calc(1 - var(--f,1))}
+#sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+canvas.ust{cursor:pointer!important}canvas.tut{cursor:grabbing!important}
+#bas{position:absolute;left:0;right:0;top:0;padding:18px 24px;pointer-events:none;transition:opacity .35s}.ac #bas{opacity:0}
+h1{font-size:clamp(27px,3.6vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}
+#bas p{font:500 17px/1.35 "Alegreya Sans",sans-serif;color:var(--sol);margin-top:6px;max-width:min(44ch,38%)}#bas b{color:var(--an);font-weight:700}
+#alt{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:8px 10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 12px;pointer-events:none}#alt>*{pointer-events:auto}
+button{font-size:17px;font-weight:700;line-height:1;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0a2f39;color:var(--ink);cursor:pointer;box-shadow:0 6px 18px #0216}
+button:hover{background:#12505f}button[aria-pressed=true]{background:var(--ink);color:#0a2f39}
+button:focus-visible,input:focus-visible{outline:3px solid var(--an);outline-offset:2px}canvas:focus-visible{outline:3px solid var(--an);outline-offset:-4px}
+#kart{position:absolute;right:24px;top:calc(50% - 30px);width:min(410px,calc(100% - 32px));transform:translate(30px,-50%);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s,visibility .35s;background:#072a34fa;border-radius:20px;padding:24px 26px 18px;box-shadow:0 24px 60px #000a;max-height:calc(100% - 136px);overflow:auto;font-size:18px;line-height:1.48}
+.ac #kart{transform:translate(0,-50%);opacity:1;visibility:visible}
+#kart .k{font:500 17px/1.3 "Alegreya Sans",sans-serif;color:var(--sol)}#kart h2{font-size:30px;line-height:1.1;font-weight:800;margin:2px 0 12px}
+.dug{display:flex;gap:8px;margin:8px 0 -18px;padding:10px 0 18px;position:sticky;bottom:-18px;background:#072a34}.dug button{box-shadow:none;background:#12505f;padding:0 16px}.dug button:hover{background:#1a6a7c}.dug button:last-child{margin-left:auto;background:none}
+@media(max-width:760px){#bas{padding:14px 16px}#bas p{font-size:15.5px;max-width:none}#alt{bottom:10px;gap:6px}#alt button{padding:0 14px;font-size:16px}.ac #alt{display:none}
+#kart{right:8px;left:8px;width:auto;top:auto;bottom:8px;transform:translate(0,30px);max-height:54%;padding:16px 18px 12px;font-size:17px}.ac #kart{transform:none}#kart h2{font-size:25px;margin-bottom:8px}.dug{margin:6px 0 -12px;padding:8px 0 12px;bottom:-12px}.dug button{padding:0 14px}}
+@media(max-height:560px) and (min-width:761px){#bas p{display:none}#kart{max-height:calc(100% - 24px);padding:16px 20px}.ac #alt{display:none}}
+/* iktibas */
+.rq,.qm,blockquote{font-style:italic;color:var(--ik)}blockquote .rq{color:inherit}.rq .ar,.rq [lang=ar],.ar{font-style:normal;font-family:Amiri,"Traditional Arabic",serif}
+cite,.src{font:500 15px/1.3 "Alegreya Sans",sans-serif;color:var(--sol);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.yz *{box-sizing:border-box}
+.yz{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--serif)}
+.yz .wrap{max-width:900px;margin:0 auto;padding:40px 16px 80px}
+.yz .eyebrow{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.yz h1{font:600 clamp(30px,5vw,44px)/1.15 var(--serif);margin:8px 0 12px;letter-spacing:-.01em}
+.yz .dek{color:var(--ink2);font-size:18px;max-width:68ch}
+.yz h2{font:600 24px/1.25 var(--serif);margin:52px 0 12px;display:flex;gap:12px;align-items:baseline}
+.yz h2 .no{font:600 13px var(--sans);color:var(--gold);letter-spacing:.08em}
+.yz h3{font:600 15px var(--sans);color:var(--accent);margin:28px 0 8px;letter-spacing:.02em}
+.yz p{margin:10px 0;max-width:72ch}
+.yz .q{font-style:italic}
+.yz .ref{font:500 13px var(--sans);color:var(--muted);white-space:nowrap}
+.yz .ar{font-family:var(--ar);font-style:normal;font-size:1.35em;direction:rtl;line-height:1.9}
+.yz .arblock{font-family:var(--ar);font-size:24px;line-height:2;direction:rtl;text-align:right;margin:10px 0}
+.yz .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+.yz .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.yz .tile b{display:block;font:600 13px var(--sans);color:var(--ink2);margin-bottom:6px}
+.yz .tile .v{font:600 15px var(--sans);color:var(--accent)}
+.yz .tile .v.okuma{color:var(--gold)}
+.yz .tile p{font-size:14.5px;margin:6px 0 0;color:var(--ink2)}
+.yz table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+.yz th{font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:10px 12px;background:var(--accent-soft)}
+.yz td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.yz td .ar{font-size:20px}
+.yz .tbl{overflow-x:auto}
+.yz .note{background:var(--gold-soft);border-radius:10px;padding:12px 16px;font-size:15px;color:var(--ink2);margin:16px 0}
+.yz .chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;font:500 14px var(--sans)}
+.yz .chain span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.yz .chain span.h{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.yz .chain i{color:var(--muted);font-style:normal}
+.yz svg.dia{width:100%;height:auto;display:block;margin:16px 0}
+.yz .kulli{background:var(--accent-soft);border-radius:14px;padding:18px 20px;margin:24px 0}
+.yz .kulli .lbl{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.yz footer{margin-top:56px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:560px){.yz{font-size:16px}
+.yz .arblock{font-size:20px}
+.yz td,.yz th{padding:8px}}.yz .q{font-style:italic;color:var(--rn-kirmizi)}
+.yz .q .ar,.yz .q [lang="ar"],.yz .q .arabic{font-style:normal}
+.yz{--paper:#06222a;--bg:#06222a;--surface:#0b3a46;--card:#0b3a46;--yuzey:#0b3a46;--sheet:#0b3a46;--surface2:#0f4956;--line:#17505e;--cizgi:#17505e;--line2:#2b6a79;
+--ink:#eaf4f5;--fg:#eaf4f5;--ink2:#d3e4e7;--muted:#a9c9cf;--soluk:#a9c9cf;--accent:#8fdccf;--vurgu:#8fdccf;--accent-soft:#0f4956;--vurgu-zemin:#0f4956;
+--gold:#ffd9a0;--isaret:#ffd9a0;--gold-soft:#3d3a2b;--rust:#ff9a7d;--rust-soft:#47302b;--risale:#F5DC8A;--rn-kirmizi:#F5DC8A;--note:#d9c6ee;--note-soft:#2b3550;
+--serif:Alegreya,Georgia,serif;--govde:Alegreya,Georgia,serif;--sc:"Alegreya Sans",sans-serif;--sans:"Alegreya Sans",system-ui,sans-serif;--etiket:"Alegreya Sans",system-ui,sans-serif;--ar:Amiri,serif;--arap:Amiri,serif;--shadow:0 10px 30px #0006;background:#06222a;color:var(--ink);font:400 19px/1.58 Alegreya,Georgia,serif;padding:44px max(18px,env(safe-area-inset-left,0px)) 80px}
+.yz .wrap,.yz>main{padding-top:0}
+.yz .q,.yz .r{font-style:italic;color:var(--ik)}.yz .q .ar,.yz .q [lang=ar],.yz .r .ar,.yz .ar{font-style:normal}
+.yz .sema{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:18px 0 24px;max-width:72ch}.yz .sema button{flex:none}.yz .sema span{flex:1 1 260px;font-size:17px;line-height:1.45;color:var(--sol)}
+.yz button{background:#12505f;box-shadow:none}.yz button:hover{background:#1a6a7c}
+#kart p{margin:0 0 12px}#kart ul{margin:0 0 12px 1.1em}#kart li{margin-bottom:6px}#kart b{font-weight:700}#kart .chip{display:inline-block;font:700 15px/1 "Alegreya Sans",sans-serif;background:#12505f;border-radius:12px;padding:5px 10px}#kart .ref,#kart .yer{font:500 15px/1.3 "Alegreya Sans",sans-serif;color:var(--sol);white-space:nowrap}
+#kart .q,#kart .r{font-style:italic;color:var(--ik)}#kart .ar{display:inline-block;font:400 23px/1.7 Amiri,serif;direction:rtl}
+.kay{display:flex;align-items:center;gap:12px;background:#0a2f39;border-radius:22px;min-height:44px;padding:0 18px;box-shadow:0 6px 18px #0216}.kay label{font-size:17px;font-weight:700;white-space:nowrap}.kay input{width:clamp(130px,20vw,280px);height:28px;accent-color:var(--an);margin:0}#durum{font:800 18px "Alegreya Sans",sans-serif;color:var(--nur);min-width:5em}
+@media(min-width:761px){.yz{zoom:1.1}}.yz .tw,.yz .tbl,.yz .tabkap{max-width:100%;overflow-x:auto}.yz p,.yz li,.yz td,.yz th{overflow-wrap:anywhere}
+@media(max-width:760px){.yz .ref,.yz .yer{white-space:normal}.yz{font-size:18px;padding-top:32px}.kay{flex-wrap:wrap;justify-content:center;gap:0 10px;padding:4px 14px;width:100%}.kay label{font-size:16px}.kay input{flex:1 1 130px}#durum{font-size:16px;min-width:4em}}
+</style></head><body>
+<section id="sahne"><canvas id="c" tabindex="0" role="img" aria-label="Arka arkaya yükselen dört perde: tabakat-ı mevcudat, tecelli-i ef&#x27;al, tecelli-i sıfât, berzah-ı esma. Pencerelerinden bir nur ipi geçer, yanlarında Cevşen ukdeleri asılıdır. Ok tuşlarıyla gezilir."></canvas>
+<div id="bas"><h1>Yetmiş Bin Perde ve Binbir Ukde</h1><p>Perdelerin dört katı <b>pencereleriyle birbirine açılır</b>; her katın yanında ona bakan Cevşen ukdesi asılıdır. Bir perdeye dokunun.</p></div>
+<aside id="kart" aria-live="polite"><div class="ic"></div><div class="dug"><button id="geri">‹ Önceki</button><button id="ileri">Sonraki ›</button><button id="kapat">Hepsi</button></div></aside>
+<div id="alt"><button id="tur" aria-pressed="false">Turu başlat</button></div></section>
+<div class="yz"><div class="wrap">
+
+<div class="eyebrow">Tahkik · Yirmidördüncü Söz Birinci Dal merkezli</div>
+<p class="dek">Cevşen'in ukdeleri Mi'racta geçilen perdelerin çekirdeği ve mebdei gibi okunabilir mi? Üçüncü Şua'nın Hz. Ali'den alınan dersi bu okumaya ne katar? Yedinci Şua'ya bir mi'rac olarak bakılabilir mi? Hayy ism-i a'zamı ve hayat sıfatı bu zincirin neresinde durur?</p>
+
+<div class="tiles">
+  <div class="tile"><b>Ukdeler, perdelerin çekirdeği mi?</b><span class="v okuma">Kuvvetli bir okuma</span><p>"Çekirdek" tabiri Envar'da yok. Ama dil birebir örtüşüyor: Cevşen bir âyetin "nurani perdelerinden bir perde-i tevhidiye"dir; binbir hakikatinin her biri "tevhidin bir penceresi"dir. Perdelerin pencereleri de Birinci Dal'ın dilidir.</p></div>
+  <div class="tile"><b>Üçüncü Şua ve Hz. Ali</b><span class="v">Açık</span><p>Münacat'ın kaynakları âyetler, Cevşen ukdeleri ve Hz. Ali'nin hitabesidir (L:442). Zincir: âyet → Cevşen → Hz. Ali → Üstad.</p></div>
+  <div class="tile"><b>Yedinci Şua bir mi'rac mı?</b><span class="v">Üstad'ın kendi tabiri</span><p>Metin kendini "mi'rac-ı imanî" diye anar (Ş:144). Adını Hz. Ali vermiştir (Ş:728). Âyeti İsra 44'tür; adı Necm 18'in "âyât-ı kübrâ"sıdır.</p></div>
+  <div class="tile"><b>Hayy ism-i a'zamı</b><span class="v">Açık + okuma</span><p>Hayat sıfatı "bütün sıfatların esası", ism-i a'zamın masdarıdır (Ş:147). Zîhayat esmayı birden gösterir; Mi'racın sırrı da esmanın birden tecellisidir.</p></div>
+</div>
+
+<h2><span class="no">01</span>Merkez: Birinci Dal'ın perdeleri ve pencereleri</h2>
+<p>Yirmidördüncü Söz'ün Birinci Dal'ı kâinatı esma daireleri olarak anlatır. Her dairede bir isim hâkimdir: <span class="q">“O isim o dairede hâkimdir. Başka isimler orada ona tabidirler, belki onun zımnında bulunurlar.”</span> <span class="ref">(S:333)</span></p>
+<p>Perdeler de buradadır: <span class="q">“Hem bununla beraber Hâlık-ı Zülcelal, herşeye yakın olduğu halde, yetmiş bine yakın nuranî perdeleri vardır.”</span> <span class="ref">(S:333)</span> Bir isim cüz'î mertebesinden ünvan-ı a'zamına kadar perde perde yükselir: <span class="q">“Demek bütün kâinatı arkada bırakmak şartıyla mahlukıyetin kapısından Hâlık isminin müntehasına yetişirsin, daire-i sıfâta yanaşırsın.”</span> <span class="ref">(S:333)</span></p>
+<p>Perdeler kapalı değildir: <span class="q">“Madem, perdelerin birbirine temaşa eder pencereleri var. Ve isimler birbiri içinde görünüyor.”</span> <span class="ref">(S:333)</span> Ve Dal, bir dua ile kapanır: <span class="q">“Nasılki nev-i insanın medar-ı fahri ve elhak en hakikî insan-ı kâmil olan Muhammed-i Arabî Aleyhissalâtü Vesselâm, Cevşen-ül Kebir namındaki münacatında binbir ismiyle dua ediyor; ateşten istiaze ediyor.”</span> <span class="ref">(S:335)</span></p>
+<p>Demek ki Birinci Dal üç şey söyler: isimlerin daireleri, dairelerin perdeleri, perdelerin pencereleri. Sonra bunların hepsini Cevşen'e bağlar.</p>
+
+<h2><span class="no">02</span>Mi'rac: perdelerin geçildiği yol</h2>
+<p>Otuzbirinci Söz "yetmiş bin perde" tabir olunan şeyi tarif eder: Mi'rac sahibi <span class="q">“berzah-ı esma ve tecelli-i sıfât ve ef'al”</span> ve tabakat-ı mevcudatın arkasına kadar mertebeleri kat'eder; <span class="q">“İşte Mi'rac budur.”</span> <span class="ref">(S:568)</span> Perdelerin dört katı vardır: tabakat-ı mevcudat, tecelli-i ef'al, tecelli-i sıfât ve berzah-ı esma.</p>
+<p>Bu perdeler mesafe perdesi değildir: <span class="q">“Cenab-ı Hak herşeye, herşeyden daha yakındır. Fakat herşey, ondan nihayetsiz uzaktır.”</span> <span class="ref">(S:568)</span></p>
+<p>Mi'racın sırrı esmanın birden tecellisidir. İnsan şecere-i kâinatın en münevver meyvesidir ve <span class="q">“bütün kâinatta cilveleri tezahür eden esma-i hüsnayı, birden âyine-i ruhunda gösterebilmesi cihetiyle”</span> <span class="ref">(S:562)</span> en a'zam ferdine tecelli-i a'zam olur. Mi'rac aşağıdan yukarıya bir bağdır: <span class="q">“aşağıdaki meyve makamından, tâ çekirdek-i aslî makamına kadar, nurani bir hayt-ı münasebet var. İşte Mi'rac, o hayt-ı münasebetin gılafı ve suretidir”</span> <span class="ref">(S:579)</span></p>
+<p>Bu yolun neticesi bir münacattır. Mi'rac risalesinin ilk suali şudur: velayet-i Ahmediye niçin <span class="q">“Mi'rac gibi uzun bir seyahatın neticesinden sonra, her velinin kendi kalbinde muvaffak olduğu münacata muvaffak oluyor?”</span> <span class="ref">(S:561)</span> Yani Mi'rac münacatla taçlanır; Cevşen de Resul-i Ekrem'in (A.S.M.) binbir isimli münacatıdır.</p>
+
+<div class="sema"><button data-git="0">Şemada gör</button><span>Yetmiş bin perde (S:568): dört kat perde, pencerelerinden geçen nurani hayt ve her katın yanında kendi ukdesi.</span></div>
+
+<h2><span class="no">03</span>Ukdeler perdelerin karşısında</h2>
+<p>Ukde numaraları Hulusi-i Sânî Sabri'nin mealli Cevşen'ine göredir. Mealler o tercümedendir, Envar metni değildir.</p>
+<div class="tbl"><table>
+<tr><th>Perde katı</th><th>Ukde</th><th>Ne söylüyor</th></tr>
+<tr><td>Tabakat-ı mevcudat</td><td>57<br><span class="ar">يَا مَنْ هُوَ فِى السَّمَاءِ عَظَمَتُهُ</span></td><td>Semâ, arz, her şey, denizler, dağlar: kâinatın katları sırayla sayılır. Üçüncü Şua'nın mukaddemesinin örnek gösterdiği ukde budur.</td></tr>
+<tr><td>Tecelli-i ef'al, âhiret menzilleri</td><td>42<br><span class="ar">يَا مَنْ هُوَ فِى الْقُبُورِ عِزَّتُهُ</span></td><td>Kara ve deniz, âfâk, âyetler, memat, kabirler, kıyamet, hesap, mîzan, cennet, nar. Dünyadan cennete giden on menzil; Mi'racta gösterilen âlemlerin sırası gibi.</td></tr>
+<tr><td>Nurani perdeler</td><td>47<br><span class="ar">يَا نُورًا فَوْقَ كُلِّ نُورٍ</span></td><td>Nurun nuru, nuru tasvir eden, nuru tedbir eden; her nurdan önce, sonra ve üstündeki Nur. Birinci Dal'ın "nuranî perdeleri"ne en doğrudan bakan ukde.</td></tr>
+<tr><td>Kurb ve bu'd</td><td>35, 44, 46, 81<br><span class="ar">يَا مَنْ دَنَا فِى عُلُوِّهِ يَا مَنْ عَلَا فِى دُنُوِّهِ</span></td><td>Yüceliğinde yakın, yakınlığında yüce; her yakından daha yakın; uzak olmayan yakın. Mi'racın "herşeye yakın, herşey ondan uzak" sırrının dua dili.</td></tr>
+<tr><td>Berzah-ı esma, pencereler</td><td>35<br><span class="ar">يَا مَنْ هُوَ فِى عُلُوِّهِ قَرِيبٌ</span></td><td>Zincirleme ukde: vefî → vefâ, kavî → kuvvet, aliy → uluvv, karîb → kurb, latîf → lütuf, şerîf → şeref, azîz → izzet, azîm → azamet, mecîd → mecd. Her ismin sonu sonrakinin kapısıdır: "isimler birbiri içinde görünüyor" (S:333).</td></tr>
+<tr><td>Mi'rac sûresinin kelimeleri</td><td>55 ve 40<br><span class="ar">يَا مَنْ لَهُ الْاٰيَاتُ الْكُبْرٰى</span></td><td>55. ukdede Necm Sûresi'nin üç ibaresi: "el-âhiretü ve'l-ûlâ" (Necm 25), "cennetü'l-me'vâ" (Necm 15), "el-âyâtü'l-kübrâ" (Necm 18). Aynı ukdede "lehü'l-arşu ve's-serâ" ve "es-semâvâtü'l-ulâ". 40. ukdede Necm 43–44: "edhake ve ebkâ, emâte ve ahyâ".</td></tr>
+</table></div>
+<p>Necm Sûresi Mi'racın sûresidir: Sidretü'l-Müntehâ, onun yanındaki Cennetü'l-Me'vâ ve <span class="ar">لَقَدْ رَاٰى مِنْ اٰيَاتِ رَبِّهِ الْكُبْرٰى</span> âyeti oradadır. Cevşen'in 55. ukdesi o sûrenin kelimeleriyle Rabbe yönelir. Bu, "ukdeler Mi'rac perdelerinin çekirdeği" okumasına metnin kendisinden gelen en güçlü destektir.</p>
+
+<h2><span class="no">04</span>Üçüncü Şua: aynı âyetin dört perdesi</h2>
+<p>Üçüncü Şua bir âyetin tefsiridir: <span class="q">“Üçüncü Şua olan bu Münacat Risalesi, mezkûr âyetin bir nevi tefsiridir.”</span> <span class="ref">(Ş:43)</span> O âyet Bakara 164'tür: göklerin ve yerin yaratılışı, gece ve gündüz, denizde akan gemiler, gökle yer arasında musahhar bulutlar.</p>
+<p>Münacat'ın kaynakları üç katlıdır: <span class="q">“evvelâ başta hilkat-ı âlem hakkında âyât-ı adîdeden ve âyet-i celileden; sâniyen, Cevşen-ül Kebir'in binbir esmasından hilkat-ı mevcudatla münasebetdar birkaç ukdelerinden; sâlisen, "ilim şehrinin kapısı" tabir-i senaiye-i Nebeviyesine bihakkın mazhar İmam-ı Ali Kerremallahü Vechehü Radıyallahü Anh'ın ecram-ı semaviye ve mevcudat-ı arziye ile vücub-u vücud, Vâhid-i Ehad'i isbat ettiği muhteşem bir hitabeyi mukteda-bih ittihaz ederek”</span> <span class="ref">(L:442)</span></p>
+<p>Senin gönderdiğin eski tab' mukaddemesi zinciri açıkça kurar. Resul-i Ekrem (A.S.M.) «bu âyet-i azîmenin müteaddit nurani perdelerinden bir perde-i tevhidiyeyi» Cevşen'deki doksandokuz ukdede açmıştır; Cevşen'in binbir hakikatinin «her birisi bir silsile-i efkârın neticesi ve tevhidin bir penceresi»dir. Hz. Ali «Üstadının münacatvari tefsirine münacatlı bir tefsir yapıp» âyetin bir yüzünü daha açmıştır. Üstad da kendini «İmam-ı Ali'nin bir âciz şakirdi» sayar ve üstadının münacatını bir münacatla tefsir eder <span class="ref">(3. Şua mukaddemesi, eski tab', s. 115–116)</span>.</p>
+<div class="chain"><span class="h">Âyet · Bakara 164</span><i>→</i><span>Cevşen · 57. ukde</span><i>→</i><span>Hz. Ali'nin münacatı</span><i>→</i><span>3. Şua · Münacat</span></div>
+<p>Dört halkanın sırası da aynıdır. Cevşen'in 57. ukdesi: semâ, arz, her şey, denizler, dağlar. Hz. Ali'nin münacatı: <span class="ar">لَيْسَ فِى السَّمٰوَاتِ دَوَرَاتٌ وَلَا فِى الْاَرْضِ غَمَرَاتٌ وَلَا فِى الْبِحَارِ قَطَرَاتٌ وَلَا فِى الْجِبَالِ مَدَرَاتٌ</span>, sonra kalpler, ağaçlar, cisimler. Üstad'ın Münacatı da semavatla açılır: <span class="q">“Semavatta hiçbir deveran ve hareket yoktur ki; böyle intizamıyla senin mevcudiyetine işaret ve delalet etmesin.”</span> <span class="ref">(Ş:43)</span></p>
+<p>Perde diliyle: bir âyetin perdelerini önce Resul-i Ekrem (A.S.M.) Cevşen'de, sonra Hz. Ali münacatında, sonra Üstad Risale-i Nur'da açar. Cevşen ukdesi bu açılışların mebdeidir.</p>
+<p>Hz. Ali bağı Üçüncü Şua'nın öncesinde de vardır: Üstad bir risalenin âhirinde <span class="q">“İmam-ı Ali Radıyallahü Anh'ın en mühim bir münacatını iki derece tevsi' ederek onun ulvî lisanıyla ve dilimizi onun bir dili hesabıyla istimal edip”</span> <span class="ref">(Ş:41)</span> münacatı dergâha takdim eder.</p>
+
+<h2><span class="no">05</span>Yedinci Şua: mi'rac-ı imanî</h2>
+<p>Yedinci Şua'ya "mi'rac" demek bir yorum değil, metnin kendi tabiridir. Birinci Bab'ın sonunda yolcu için şöyle denir: <span class="q">“onsekiz aded mertebelerden çıkan ve arş-ı hakikate yetişen bir mi'rac-ı imanî ile gaibane marifetten hazırane ve muhatabane bir makama terakki eden meraklı ve müştak yolcu adam”</span> <span class="ref">(Ş:144)</span></p>
+<p>Adını Hz. Ali vermiştir: <span class="q">“İmam-ı Ali'nin (Radıyallahü Anh) Âyet-ül Kübra namını verdiği Yedinci Şua risalesini yazmakta çok zahmet çektiğime bir mükâfat-ı âcile”</span> <span class="ref">(Ş:727)</span> Risalenin kendisi bir âyetin tefsiridir: <span class="q">“El-Âyet-ül Kübra'nın tefsir-i ekberi olan Yedinci Şua'ı yazmakta çok zahmet çektiğimden”</span> <span class="ref">(M:467)</span>. O âyet İsra 44'tür: <span class="ar">تُسَبِّحُ لَهُ السَّمٰوَاتُ السَّبْعُ وَالْاَرْضُ وَمَنْ فِيهِنَّ</span> İsra, Mi'racın sûresidir.</p>
+<p>Risalenin onaltıncı mertebesi Mi'rac'ın bir müşkiline cevap olarak Mektubat'a ilhak edilmiştir: <span class="q">“Mi'rac Risalesinin Üçüncü Esasının nihayetindeki üç mühim müşkilden birinci müşkile ait "Şu mi'rac-ı azîm, niçin Muhammed-i Arabî Aleyhissalâtü Vesselâm'a mahsustur?" sualine muhtasar bir fihriste suretinde verilen cevabdır.”</span> <span class="ref">(M:496)</span></p>
+<div class="tbl"><table>
+<tr><th></th><th>Mi'rac-ı Ahmedî</th><th>Yedinci Şua'nın yolcusu</th></tr>
+<tr><td>Âyet</td><td>İsra 1 · Necm 18 "âyât-ı kübrâ"</td><td>İsra 44 · adı "Âyet-ül Kübra"</td></tr>
+<tr><td>Katlar</td><td>Semavat tabakaları, yetmiş bin perde</td><td>Semâ, cevv, arz, deniz, dağ, ağaç, hayvan… on sekiz mertebe</td></tr>
+<tr><td>Enbiya</td><td>Her semada peygamberlerle görüşme</td><td>"başta enbiyalar olarak onu içeriye davet ettiler" (Ş:118)</td></tr>
+<tr><td>Son</td><td>Kab-ı Kavseyn'de münacat</td><td>Gaibane marifetten muhatabane makama; Fatiha'nın "iyyâke" hitabı (Ş:144)</td></tr>
+<tr><td>Dönüş</td><td>Ümmete namaz hediyesi</td><td>Otuzüç mertebe, tesbihatın adedi (Ş:166–167)</td></tr>
+</table></div>
+<p>Dolayısıyla Yedinci Şua'yı "Üstad'ın mi'racı" diye okumak metinden uzak değildir; yalnız Üstad'ın kendi ifadesi "mi'rac-ı imanî"dir. Evliyanın yolu da <span class="q">“Mi'rac-ı Ahmedînin (A.S.M.) gölgesinde”</span> <span class="ref">(Ş:120)</span> bir yoldur. En doğru söyleyiş: Yedinci Şua, Mi'rac-ı Ahmedî'nin gölgesinde bir mi'rac-ı imanîdir.</p>
+
+<h2><span class="no">06</span>Hayy ism-i a'zamı ve hayat sıfatı</h2>
+<p>Otuzuncu Lem'a'nın Beşinci Nüktesi İsm-i Hayy'ı ism-i a'zamla anar: <span class="q">“İsm-i A'zam veyahud İsm-i A'zam'ın iki ziyasından bir ziyası veya altı nurundan bir nuru olan İsm-i Hayy'ın bir cilvesi”</span> <span class="ref">(L:329)</span>. Nükte, Cevşen'in Hayy ukdesiyle kapanır; Üstad onu <span class="q">“hem teberrük, hem şahid, hem delil, hem kudsî bir hüccet, hem kendimize bir dua, hem bu risaleye bir hüsn-ü hâtime olarak”</span> <span class="ref">(L:339)</span> zikreder.</p>
+<p>Yedinci Şua'nın içinde hayat sıfatı bütün sıfatların kaynağıdır: <span class="q">“hayat sıfatının yedi defa kâinat kadar delilleri ve kendi vücudunu ve mevsufun vücudunu bildiren bürhanları vardır ki, bütün sıfatların esası ve menbaı ve ism-i a'zamın masdarı ve medarı olmuştur.”</span> <span class="ref">(Ş:147)</span></p>
+<p>Hayat ile Mi'rac'ı bağlayan nokta "birden"dir. Zîhayat için: <span class="q">“Zira bir zîhayat ekser kâinatta cilveleri görünen esmayı birden kendi âyinesinde gösteriyor. Âdeta bir nokta-i mihrakıye hükmünde, Hayy-ı Kayyum'un tecelli-i ism-i a'zamını gösteriyor.”</span> <span class="ref">(S:298)</span> Mi'rac için: esma-i hüsnayı <span class="q">“birden âyine-i ruhunda gösterebilmesi cihetiyle”</span> <span class="ref">(S:562)</span>. Her zîhayat küçük bir odak noktasıdır; Mi'rac o odağın en büyük, en külli hâlidir.</p>
+<h3>Hayy ukdesi ile Nur ukdesi aynı kalıpta</h3>
+<div class="tbl"><table>
+<tr><th>69. ukde · Hayy</th><th>47. ukde · Nur</th></tr>
+<tr><td><span class="ar">يَا حَىُّ قَبْلَ كُلِّ حَىٍّ</span></td><td><span class="ar">يَا نُورًا قَبْلَ كُلِّ نُورٍ</span></td></tr>
+<tr><td><span class="ar">يَا حَىُّ بَعْدَ كُلِّ حَىٍّ</span></td><td><span class="ar">يَا نُورًا بَعْدَ كُلِّ نُورٍ</span></td></tr>
+<tr><td><span class="ar">يَا حَىُّ الَّذِى لَيْسَ كَمِثْلِهِ حَىٌّ</span></td><td><span class="ar">يَا نُورًا لَيْسَ كَمِثْلِهِ نُورٌ</span></td></tr>
+<tr><td><span class="ar">يَا حَىُّ الَّذِى يُحْيِى الْمَوْتٰى</span></td><td><span class="ar">يَا مُنَوِّرَ النُّورِ</span></td></tr>
+</table></div>
+<p>Önce, sonra, benzersiz: iki ukde aynı üç kayıtla kurulur. Birinci Dal'ın perdeleri "nuranî"dir; Otuzuncu Lem'a da Hayy'ı "nur-u a'zam" diye anar <span class="ref">(L:329)</span>. Okuma: nurani perdeler aynı zamanda hayat perdeleridir. Mi'racın yükselişi her perdede hem nura hem hayata doğru bir yükseliştir. Ruh da bu zincirin halkasıdır: ruhun mahiyeti <span class="q">“zîşuur bir âyine-i İsm-i Hayy”</span> <span class="ref">(B:258)</span>.</p>
+
+<h2><span class="no">07</span>Külli nazar</h2>
+<div class="kulli">
+<div class="lbl">Zamansız bakınca</div>
+<p>Külli bakınca tek bir mi'rac vardır: Mi'rac-ı Ahmedî. Her mü'minin namazı onun bir gölgesidir; Yedinci Şua bir mi'rac-ı imanîdir; Cevşen, Mi'racın neticesi olan münacatın binbir dilli suretidir.</p>
+<p>Üstad Cevşen'i okurken bunu yapar: <span class="q">“Biz de hayalen o zamana gidip, Resul-i Ekrem Aleyhissalâtü Vesselâm'ın dediğine "Âmîn!" diyerek, aynı münacatı kendimiz de söylüyor gibi, sadâ-yı Muhammedî Aleyhissalâtü Vesselâm ile deriz”</span> <span class="ref">(L:339)</span>. Zamanın kaydından sıyrılınca Cevşen okuyan, o münacatın içinde durur.</p>
+<p>Çekirdek ile meyve de zamansız bakışta birdir. Mi'rac meyve makamından çekirdek-i aslî makamına uzanan nurani hayttır <span class="ref">(S:579)</span>. Zaman ipinde önce çekirdek, sonra ağaç, sonra meyve görünür; Hak canibinden bakınca hepsi birden bilinir. Ukdeler de böyledir: Cevşen'i okuyan, perdeleri tek tek geçmeden önce onların hepsini binbir isimde birden anar.</p>
+<p>Âyetten Cevşen'e, Hz. Ali'ye ve Üstad'a uzanan zincir de zamansız bakınca tek bir tefsirdir: aynı âyetin perdeleri, asırlar boyunca aynı münacat diliyle açılır.</p>
+</div>
+
+<h2><span class="no">08</span>Sınırlar</h2>
+<p>"Ukdeler perdelerin çekirdeğidir" cümlesi Envar'da yok; bu raporda metinden kurulan bir okuma olarak duruyor. Destekleri: "perde-i tevhidiye" ve "tevhidin penceresi" ifadeleri, Necm Sûresi ibareleri ve 35. ukdenin zincir yapısı.</p>
+<p>Mealler Hulusi-i Sânî Sabri'nindir. Meselâ 48. ukdenin mealindeki "manevî mi'rac" ifadesi mütercimindir, Cevşen metninde yoktur; bu yüzden delil olarak kullanılmadı.</p>
+<p>Ukde numaraları bu mealli nüshaya göredir. Üstad Ş:104'te "seksenaltıncı ukde" der; o numaralama bu nüshanınkiyle örtüşmeyebilir.</p>
+<p>Üçüncü Şua'nın eski tab' mukaddemesi Envar nüshasında farklı bir metinle durur (Ş:42); bu yüzden o kısım « » içinde verildi ve otomatik doğrulamaya girmedi.</p>
+
+<footer>Kaynaklar: Sözler (S:333–335, S:298, S:561–579), Mektubat (M:467, M:496), Lem'alar (L:329–339, L:442), Şualar (Ş:41–43, Ş:118–147, Ş:727), Barla Lâhikası (B:258); Mealli Cevşen, Hulusi-i Sânî Sabri; Üçüncü Şua mukaddemesi, eski tab'. Envar iktibasları “ ” içindedir.</footer>
+</div></div>
+<script src="k/three-r128.min.js"></script>
+<script>/* sema3b ortak sahne motoru (17.12.2026). three.js r128 ister. Tarz: "Aynı ân, sekiz nazar" sayfası.
+SAHNE({kok, canvas, kart, ogeler:[{ad,alt,html,kur(p,A)->upd(t,f)}], yer(dik)->[[x,y,z]..], cerceve(dik)->[w,h], az, el, olcek, ek(S,A)->upd(t,f,odak), secti(i), mercek})
+dönen: {ac(i), git(d), sec(), f(v) , A}  ·  f: 0..1 sahnenin ortak hâl değeri (kullanmayan şemada 1)  ·  WebGL yoksa null döner */
+function SAHNE(o){
+const T=window.THREE,PI=Math.PI,deg=(v,y)=>typeof v==='function'?v(y):v,N=o.ogeler.length,sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let R=null;try{if(T)R=new T.WebGLRenderer({canvas:o.canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){}
+if(!R)return null;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
+const S=new T.Scene(),K=new T.PerspectiveCamera(34,1,.1,260),kucuk=Math.min(innerWidth,innerHeight)<600;S.fog=new T.Fog(new T.Color(0x0a3642).convertSRGBToLinear(),30,90);
+R.shadowMap.enabled=!kucuk;R.shadowMap.type=T.PCFSoftShadowMap;
+const rk=c=>new T.Color(c).convertSRGBToLinear();
+{const e=new T.Scene(),k=(c,s,x,y,z,a,b)=>{const m=new T.Mesh(new T.PlaneGeometry(a,b),new T.MeshBasicMaterial({color:rk(c).multiplyScalar(s),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+e.background=rk(0x1a5a6a);k(0xe9fbff,7,0,8,3,9,3);k(0xbfeaf5,3,-8,2,5,3,8);k(0xffb39c,2.4,8,1,4,2,7);k(0x1d7c90,1.5,0,-8,0,14,14);
+const p=new T.PMREMGenerator(R);S.environment=p.fromScene(e,.03).texture;p.dispose()}
+const gok=new T.HemisphereLight(rk(0xd9f6ff),rk(0x0a3038),.55),gun=new T.DirectionalLight(rk(0xfff2e6),1.5),G=o.golge||16;S.add(gok,gun,gun.target);
+gun.position.set(-9,17,21);gun.castShadow=true;gun.shadow.mapSize.set(2048,2048);gun.shadow.bias=-.0006;gun.shadow.normalBias=.03;Object.assign(gun.shadow.camera,{left:-G,right:G,top:G,bottom:-G,near:1,far:70});
+/* --- malzeme ve yapı taşları --- */
+const mt=(c,r=.45,m=.1,x={})=>{const k=new T.MeshStandardMaterial({color:rk(c),roughness:r,metalness:m});for(const a in x)k[a]=a==='emissive'?rk(x[a]):x[a];return k};
+const ML={an:mt(0xff6a42,.3,0,{emissive:0xff4a20,emissiveIntensity:.85}),cam:mt(0x0f5c6d,.32,.25),taban:mt(0x0c4855,.3,.35),koyu:mt(0x0a3540,.5,.2),kara:mt(0x081418,.9,0),kul:mt(0x6f8388,.9,0),tas:mt(0x46565c,.95,0),buz:mt(0xbfe9f2,.25,.1,{emissive:0x5fb9cc,emissiveIntensity:.55}),piring:mt(0xe0b061,.3,.55),cicek:mt(0xfff3ee,.5,0,{emissive:0xffc9b8,emissiveIntensity:.25}),yap:mt(0x3c9459,.7,0),agac:mt(0x9a6a44,.7,0),yara:mt(0x8e2f2a,.6,.1),bez:mt(0xfbf3e4,.75,0),nur:new T.MeshBasicMaterial({color:rk(0xffd493),toneMapped:false}),isik:new T.MeshBasicMaterial({color:rk(0xe8fbff),transparent:true})};
+const cz=(c,a)=>new T.LineBasicMaterial({color:rk(c),transparent:true,opacity:a});
+const parT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);[[0,1],[.22,.5],[.55,.12],[1,0]].forEach(([a,b])=>r.addColorStop(a,'rgba(255,255,255,'+b+')'));g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+const par=(c,s,p,a=1)=>{const x=new T.Sprite(new T.SpriteMaterial({map:parT,color:rk(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:a,fog:false}));x.scale.set(s,s,1);p.add(x);return x};
+const M=(g,m,p,x=0,y=0,z=0,gol=true)=>{const k=new T.Mesh(g,m);k.position.set(x,y,z);k.castShadow=k.receiveShadow=gol;p.add(k);return k};
+const kutu=(w,h,d)=>new T.BoxGeometry(w,h,d),kure=(r,s=20)=>new T.SphereGeometry(r,s,s),silindir=(a,b,h,s=20)=>new T.CylinderGeometry(a,b,h,s);
+const yuvar=(w,h,r,p=new T.Shape(),oy=0)=>{const x=-w/2,y=-h/2+oy;p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.quadraticCurveTo(x+w,y,x+w,y+r);p.lineTo(x+w,y+h-r);p.quadraticCurveTo(x+w,y+h,x+w-r,y+h);p.lineTo(x+r,y+h);p.quadraticCurveTo(x,y+h,x,y+h-r);p.lineTo(x,y+r);p.quadraticCurveTo(x,y,x+r,y);return p};
+const kalip=(s,d,b=.04)=>{const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:10});g.translate(0,0,-d/2);return g};
+const AN=(p,x,y,z,r=.19)=>{const g=new T.Group();g.position.set(x,y,z);M(kure(r,32),ML.an,g);par(0xff6a3c,r*7,g,.75);p.add(g);return g};
+const adam=(p,m,x=0,y=0,z=0,s=1)=>{const g=new T.Group();M(silindir(.035,.1,.3,14),m,g,0,.15,0);M(kure(.075,14),m,g,0,.36,0);g.position.set(x,y,z);g.scale.setScalar(s);p.add(g);return g};
+let tohum=7;const rs=()=>(tohum=(tohum*16807)%2147483647)/2147483647;
+const yazilar=[],FN='"Alegreya Sans",sans-serif';
+const yaziT=(w,h,ciz)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;x.anisotropy=R.capabilities.getMaxAnisotropy();const y=()=>{g.clearRect(0,0,w,h);ciz(g);x.needsUpdate=true};y();yazilar.push(y);return x};
+const sigdir=(g,s,w,p,min,k)=>{for(;p>min;p-=3){g.font=k+' '+p+'px '+FN;if(g.measureText(s).width<=w)break}return p};
+const levha=(ad,alt)=>yaziT(1024,384,g=>{g.textAlign='center';g.fillStyle='#fff';
+ let p=o.adPunto||150,s=[ad];const w=ad.split(' ');for(;p>64;p-=4){g.font='800 '+p+'px '+FN;s=[ad];let en=g.measureText(ad).width;if(en>940&&p<118)for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(...l.map(q=>g.measureText(q).width));if(m<en){en=m;s=l}}if(en<=950)break}
+ const iki=s.length>1;s.forEach((q,i)=>g.fillText(q,512,iki?118+i*p*.98:178));
+ if(alt){g.fillStyle='#b9dbe1';sigdir(g,alt,960,iki?72:88,44,500);g.fillText(alt,512,iki?346:300)}});
+const tabela=(s,b=1,renk='#cfe6ea',k=700)=>{const x=yaziT(1024,160,g=>{g.textAlign='center';g.fillStyle=renk;sigdir(g,s,1000,104,50,k);g.fillText(s,512,112)}),m=new T.Sprite(new T.SpriteMaterial({map:x,transparent:true,depthWrite:false,fog:false,toneMapped:false}));m.scale.set(6.4*b,b,1);return m};
+const A={T,S,K,R,M,ML,mt,rk,cz,par,parT,kutu,kure,silindir,yuvar,kalip,AN,adam,rs,tabela,yaziT,FN,sakin,kucuk};
+/* --- haneler --- */
+const H=[],vur=[],olF=o.olcek||1;
+o.ogeler.forEach((e,i)=>{const g=new T.Group(),ic=new T.Group();g.add(ic);S.add(g);
+ if(e.ciplak){/* hane kalıbı olmadan: şekli kur çizer; kutu:[w,h,d] dokunma alanı, boy:[w,h] odak ölçüsü */const u=e.kur(ic,A)||(()=>{}),q=e.kutu||[2,1,.6],v=new T.Mesh(kutu(...q));v.visible=false;v.userData.i=i;ic.add(v);vur.push(v);g.scale.setScalar(.001);H.push({g,ic,u,p:new T.Vector3(),b:0,k:0,s:0});return}
+ const camM=ML.cam.clone(),tabM=ML.taban.clone();
+ const s=yuvar(3,4,.16);if(e.delik)s.holes.push(yuvar(2.2,2.5,.1,new T.Path(),.62));
+ M(kalip(s,.1),camM,ic,0,0,-.62);M(kalip(yuvar(3,1.18,.12),1.16),tabM,ic,0,-1.41,.02);
+ const l=new T.Mesh(new T.PlaneGeometry(2.86,1.0725),new T.MeshBasicMaterial({map:levha(e.ad,e.alt),transparent:true,toneMapped:false,fog:false}));l.position.set(0,-1.41,.655);ic.add(l);
+ const d=new T.Group();d.position.set(0,-.78,0);ic.add(d);d.userData={camM,tabM};const u=e.kur(d,A)||(()=>{}),v=new T.Mesh(kutu(3.1,4.1,1.5));v.visible=false;v.userData.i=i;ic.add(v);vur.push(v);
+ g.scale.setScalar(.001);H.push({g,ic,u,camM,tabM,p:new T.Vector3(),b:0,k:0,s:0})});
+const ekU=o.ek?o.ek(S,A):null;
+if(document.fonts)Promise.all(['800 60px ','700 60px ','500 60px '].map(f=>document.fonts.load(f+'"Alegreya Sans"','ağüşıİâ'))).then(()=>yazilar.forEach(f=>f()),()=>{});
+/* --- hâl --- */
+let ekE=0,ekEH=0,az0=0,el0=.2,ol=1,W=1,Y=1,dik=false,mes=30,sec=-1,son=-1,odak=0,yaw=0,yawH=0,pit=0,pitH=0,ust=-1,bs=null,t=sakin?4:0,f=1,fH=1,on=performance.now(),gor=true,YR=[];
+const bas=on,fx={x:0,y:0},kp=new T.Vector3(0,0,60),kh=new T.Vector3(),a1=new T.Vector3(),a2=new T.Vector3(),rc=new T.Raycaster(),C=o.canvas,tanF=Math.tan(17*PI/180),sik=(v,a,b)=>Math.max(a,Math.min(b,v));
+const tel=()=>W<=760;
+const olc=()=>{const r=o.kok.getBoundingClientRect();W=Math.max(1,r.width);Y=Math.max(1,r.height);dik=W/Y<1;R.setPixelRatio(Math.min(devicePixelRatio||1,kucuk?1.75:2));R.setSize(W,Y,false);K.aspect=W/Y;const[w,h,pay=150]=o.cerceve(dik);mes=Math.max(w/2/(tanF*K.aspect),h/2/tanF*Y/Math.max(200,Y-Math.min(pay,Y*.34)));YR=o.yer(dik);az0=deg(o.az,dik)||0;el0=o.el==null?.2:deg(o.el,dik);ol=deg(olF,dik);if(sakin)requestAnimationFrame(kare)};
+const ac=i=>{sec=i<0?-1:(i+N)%N;if(sec>=0)son=sec;o.kok.classList.toggle('ac',sec>=0);yawH=pitH=0;if(o.kart&&sec>=0){o.kart.querySelector('.ic').innerHTML=o.ogeler[sec].html||'';o.kart.scrollTop=0}if(o.secti)o.secti(sec)};
+const git=d=>ac(sec<0?(d>0?0:N-1):(sec+d+N)%N);
+const nokta=e=>{const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)/W*2-1,y:1-(e.clientY-r.top)/Y*2}};
+const bul=e=>{rc.setFromCamera(nokta(e),K);const r=rc.intersectObjects(vur)[0];return r?r.object.userData.i:-1};
+C.addEventListener('pointerdown',e=>{bs={x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY,m:0};if(e.pointerType==='mouse')try{C.setPointerCapture(e.pointerId)}catch(_){}C.classList.add('tut')});
+C.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const n=nokta(e);fx.x=n.x;fx.y=n.y}if(!bs){if(e.pointerType==='mouse'){ust=bul(e);C.classList.toggle('ust',ust>=0)}return}
+ const dx=e.clientX-bs.x,dy=e.clientY-bs.y;bs.x=e.clientX;bs.y=e.clientY;bs.m=Math.max(bs.m,Math.hypot(e.clientX-bs.ox,e.clientY-bs.oy));if(bs.m<7)return;
+ const s=sec>=0?.95:(o.donme||1.1);yawH=sik(yawH-dx*.005,-s,s);if(e.pointerType==='mouse')pitH=sik(pitH+dy*.004,-.3,.6);if(o.elle)o.elle()});
+const bit=e=>{if(!bs)return;const tik=bs.m<7;bs=null;C.classList.remove('tut');if(tik&&e.type==='pointerup'){const i=bul(e);if(o.elle)o.elle();ac(i===sec?-1:i)}};
+C.addEventListener('pointerup',bit);C.addEventListener('pointercancel',bit);C.addEventListener('pointerleave',()=>ust=-1);
+C.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(o.elle)o.elle();git(e.key==='ArrowRight'?1:-1);e.preventDefault()}else if(e.key==='Escape')ac(-1)});
+new ResizeObserver(olc).observe(o.kok);new IntersectionObserver(e=>{gor=e[0].isIntersecting;on=performance.now()}).observe(o.kok);
+const soguk=rk(o.soguk||0x3a484e),sogukT=rk(0x2b383d),ilik=ML.cam.color,ilikT=ML.taban.color;
+const kare=z=>{requestAnimationFrame(kare);if(!gor||document.hidden){on=z;return}
+ const dt=Math.min(.05,Math.max(0,(z-on)/1000));on=z;if(!sakin)t+=dt;const L=k=>sakin?1:1-Math.exp(-k*dt),gec=sakin?9:(z-bas)/1000;
+ f+=(fH-f)*L(7);yaw+=(yawH-yaw)*L(6);pit+=(pitH-pit)*L(6);odak+=((sec>=0?1:0)-odak)*L(4);ekE+=(ekEH-ekE)*L(2.5);
+ gok.intensity=.28+.27*f;gun.intensity=.7+.8*f;R.toneMappingExposure=.8+.35*f;
+ const sal=sakin?0:Math.sin(t*.22)*.07,kb=az0+yaw*(1-odak)+sal*(1-odak);
+ H.forEach((h,i)=>{const y=YR[i];h.p.set(y[0],y[1],y[2]);h.k+=((sec>=0&&sec!==i&&!(o.es&&o.es(i,sec))?1:0)-h.k)*L(4);h.s+=((sec===i?1:0)-h.s)*L(4);if(o.oyna){const q=o.oyna(i,t,dik);h.p.x+=q[0]*(1-h.s);h.p.y+=q[1]*(1-h.s);h.p.z+=q[2]*(1-h.s)}
+  if(h.k>.001&&son>=0&&son!==i){const s=YR[son];a1.set(y[0]-s[0],y[1]-s[1],y[2]-s[2]);const m=a1.length()||1;h.p.addScaledVector(a1,h.k*(o.itme??7)/m)}
+  const g=Math.min(1,Math.max(0,(gec-.35-i*(o.ara||.14))/1.25)),c=g>=1?1:1-Math.pow(1-g,3)*Math.cos(g*7);h.b+=((ust===i&&sec<0||sec===i?1:0)-h.b)*L(8);
+  h.g.position.set(0,0,0).lerp(h.p,Math.max(0,Math.min(1.06,c)));h.g.rotation.z=(y[4]||0)*(1-h.s);h.g.rotation.y=(o.doner===false?(y[3]||0)*(1-h.s)+kb*.92*h.s:kb*.92)+(g<1?(1-g)*5:0);h.g.scale.setScalar(Math.max(.001,c*ol*(y[5]||1)*(1-(o.kucul??.45)*h.k)));
+  h.ic.position.z=h.b*.3;h.ic.position.y=sakin?0:Math.sin(t*.8+i*1.7)*.04;h.ic.rotation.y=sec<0?h.b*fx.x*.12:0;if(h.camM){h.camM.color.copy(soguk).lerp(ilik,f);h.tabM.color.copy(sogukT).lerp(ilikT,f)}h.u(t+i*1.3,f)});
+ if(ekU)ekU(t,f,odak,gec);
+ const b=kb+fx.x*.05*(1-odak),s=el0+ekE*(1-odak)+pit*(1-odak)+fx.y*-.03*(1-odak),hd=o.hedefF?o.hedefF(dik):o.hedef||[0,0,0];
+ a1.set(Math.sin(b)*Math.cos(s),Math.sin(s),Math.cos(b)*Math.cos(s)).multiplyScalar(mes).add(a2.set(hd[0],hd[1],hd[2]));kh.copy(a2);
+ if(odak>.001&&son>=0){const p=YR[son],m=tel(),by=o.ogeler[son].boy||[3.5,4.6],d=ol*(p[5]||1)*(m?Math.max((by[1]-.2)/2/tanF/.46,by[0]/2/(tanF*K.aspect)):Math.max(by[1]/2/tanF/.8,by[0]/2/(tanF*K.aspect)/Math.max(.35,1-450/W)))+1,e=kb*.92+yaw*odak+(m?0:.2)+(sakin?0:Math.sin(t*.35)*.07),q=(o.ogeler[son].egim??.1)+pit*odak,ok=o.ogeler[son].ote?new T.Vector3(...o.ogeler[son].ote(dik)).add(H[son].p):H[son].p;/* ote: odak merkezini öğeden kaydırır; egim: odakta bakış yüksekliği */
+  a2.set(Math.sin(e)*Math.cos(q),Math.sin(q),Math.cos(e)*Math.cos(q)).multiplyScalar(d).add(ok);const u=odak*odak*(3-2*odak);a1.lerp(a2,u);kh.lerp(ok,u)}
+ kp.lerp(a1,gec<.1?1:L(7));K.position.copy(kp);K.lookAt(kh);const kk=o.kart?o.kart.offsetHeight:0;K.setViewOffset(W,Y,tel()||!o.kart?0:odak*217,tel()?odak*(kk-20)/2+(1-odak)*(deg(o.kay,dik)||0):(1-odak)*(deg(o.kay,dik)||0),W,Y);
+ S.fog.near=Math.max(26,kp.length()*1.05);S.fog.far=S.fog.near+60;R.render(S,K)};
+olc();requestAnimationFrame(kare);
+return{ac,git,A,egim:v=>ekEH=v,sec:()=>sec,ust:()=>ust,f:(v,h)=>{fH=v;if(h)f=v}};
+}
+{
+/* Yetmiş bin perde: dört kat perde arka arkaya yükselir; her perdede arkasını gösteren bir pencere; pencerelerden geçen nurani hayt; her katın yanında kendi ukdesi asılı. */
+const PB=[[7.4,4.2],[6.4,3.9],[5.5,3.6],[4.7,3.4]],PR=[0x13708a,0x1f8f80,0x4aa79c,0xd99a3c];
+const perde=(g,A,w,h,renk,ek)=>{/* dar kıvrımlardan perde; ortasında kemerli pencere */const{T,ML,M,kutu,kalip}=A,n=Math.round(w/.17),geo=new T.CylinderGeometry(.5,.5,1,10,1,false),m=A.mt(renk,.45,.05,{transparent:true,opacity:.82,emissive:renk,emissiveIntensity:.14,side:2}),pw=1.15,py=.35,ph=1.15,D=[];
+ for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n;if(Math.abs(x)<pw){const ust=py+ph*.35+Math.sqrt(Math.max(0,pw*pw-x*x))*.8,alt=py-ph;D.push([x,(h/2+ust)/2,h/2-ust],[x,(-h/2+alt)/2,alt+h/2])}else D.push([x,0,h])}
+ const k=new T.InstancedMesh(geo,m,D.length),o=new T.Object3D();k.frustumCulled=false;g.add(k);M(A.silindir(.06,.06,w+.5,14),ML.piring,g,0,h/2+.06,0).rotation.z=Math.PI/2;[-1,1].forEach(s=>M(A.kure(.12),ML.piring,g,s*(w/2+.28),h/2+.06,0));
+ const c=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;c.push(new T.Vector3(Math.cos(a)*pw,py+ph*.35+Math.sin(a)*pw*.8,.02))}c.push(new T.Vector3(-pw,py-ph,.02),new T.Vector3(pw,py-ph,.02));const ck=new T.CatmullRomCurve3(c,true,'catmullrom',.05);M(new T.TubeGeometry(ck,90,.045,8,true),ML.piring,g);
+ return t=>{D.forEach(([x,y,b],i)=>{o.position.set(x,y,Math.sin(x*3.1+t*.7)*.11+Math.sin(x*1.3-t*.4)*.07);o.scale.set(w/n*1.25,b,.16);o.updateMatrix();k.setMatrixAt(i,o.matrix)});k.instanceMatrix.needsUpdate=true}};
+const ukde=(g,A,no,x,y,b=.78)=>{/* ip ve düğüm */const{T,M,ML,cz}=A,u=new T.Group();g.add(u);u.position.set(x,y,.35);M(A.silindir(.018,.018,1.5,8),ML.piring,u,0,.75,0);const d=M(new T.TorusKnotGeometry(.2,.065,90,10,2,3),ML.an,u,0,-.12,0);A.par(0xff6a3c,1.5,u,.55).position.set(0,-.12,0);const l=A.tabela(no,b,'#ffd9c8',800);l.position.set(0,-.75,0);u.add(l);return t=>{u.rotation.z=Math.sin(t*.8+x)*.05;d.rotation.y=t*.6}};
+const ADI=(g,A,ad,y)=>{const l=A.tabela(ad,.98,'#ffffff',800);l.position.set(0,y,.2);l.material.depthTest=false;l.renderOrder=4;g.add(l)};
+const KUR={
+mevcudat(p,A){const{M,ML,kure,T,mt,silindir}=A,[w,h]=PB[0],P=perde(p,A,w,h,PR[0]),U=ukde(p,A,'57. ukde',w/2+1.35,.3);ADI(p,A,'tabakat-ı mevcudat',h/2+.62);
+ const g=new T.Group();g.position.set(0,-.62,.45);p.add(g);const dg=[[-.62,.75,0x3c9459],[-.1,1,0x2f7d4d],[.5,.7,0x4fa566]].map(([x,b,c])=>M(new T.ConeGeometry(b*.42,b,7),mt(c,.8,0),g,x,b/2-.2,0));const s=M(silindir(1.05,1.05,.1,40),mt(0x1f8aa3,.15,.3),g,0,-.22,0);s.scale.z=.5;const y=[];for(let i=0;i<5;i++)y.push(M(kure(.06+i%2*.03,12),i%2?ML.piring:ML.buz,g));return t=>{P(t);U(t);y.forEach((m,i)=>{const a=t*.4+i*1.26;m.position.set(Math.cos(a)*.95,1.3+Math.sin(a)*.22,Math.sin(a)*.35)})}},
+efal(p,A){const{M,ML,kure,T,silindir}=A,[w,h]=PB[1],P=perde(p,A,w,h,PR[1]),U=ukde(p,A,'42. ukde',w/2+1.3,.2);ADI(p,A,"tecelli-i ef'al",h/2+.62);
+ /* fiil: durmadan açılan, kapanan ve yine açılan çiçek */const g=new T.Group();g.position.set(0,-.55,.4);p.add(g);M(silindir(.03,.04,1,10),ML.yap,g,0,.15,0);const Y=[];for(let i=0;i<9;i++){const b=new T.Group();b.position.y=.65;b.rotation.y=i/9*6.283;g.add(b);const c=new T.Group();b.add(c);const m=M(kure(.2,16),ML.cicek,c,0,.28,0);m.scale.set(.6,1.5,.22);Y.push(c)}M(kure(.13),ML.an,g,0,.72,0);return t=>{P(t);U(t);const a=.35+.75*(.5+.5*Math.sin(t*.8));Y.forEach(c=>c.rotation.x=a)}},
+sifat(p,A){const{M,ML,kure,T,par}=A,[w,h]=PB[2],P=perde(p,A,w,h,PR[2]),U=ukde(p,A,'47. ve 69. ukde',w/2+1.4,.1,.58);ADI(p,A,'tecelli-i sıfât',h/2+.62);
+ /* yedi sıfat: yedi ziya */const g=new T.Group();g.position.set(0,.4,.4);p.add(g);const R=[0xff6b57,0xff9d4a,0xffd95c,0x7fdc8a,0x58c7ef,0x7b8cf2,0xb28cf2],K=R.map(c=>{const m=M(kure(.13,18),A.mt(c,.3,0,{emissive:c,emissiveIntensity:.5}),g);par(c,.9,m,.4);return m});M(kure(.24,28),ML.nur,g,0,0,0,false);return t=>{P(t);U(t);K.forEach((m,i)=>{const a=t*.35+i/7*6.283;m.position.set(Math.cos(a)*.68,Math.sin(a)*.68,.05)})}},
+esma(p,A){const{M,ML,kure,T,par}=A,[w,h]=PB[3],P=perde(p,A,w,h,PR[3]),U=ukde(p,A,'35. ukde',w/2+1.25,0);ADI(p,A,'berzah-ı esma',h/2+.62);
+ /* isimler birbiri içinde: iç içe halkalar */const g=new T.Group();g.position.set(0,.4,.35);p.add(g);const H=[];for(let i=0;i<5;i++)H.push(M(new T.TorusGeometry(.26+i*.14,.028,10,64),i%2?ML.piring:ML.nur,g,0,0,0,false));par(0xffa94d,4,g,.8);return t=>{P(t);U(t);H.forEach((m,i)=>m.rotation.set(t*(.2+i*.05)+i,t*(.3-i*.04)+i*.6,0))}}};
+const EK=(S,A)=>{/* nurani hayt ve arkadaki sayısız perde */const{T,M,ML,par,cz}=A;let eski='';const g=new T.Group();S.add(g);let cv=null,N=[],tup=null;const F=[];
+ const n=46,fm=new T.MeshBasicMaterial({map:A.parT,color:A.rk(0x8fdccf),transparent:true,opacity:.05,depthWrite:false,side:2,fog:false,blending:T.AdditiveBlending});for(let i=0;i<n;i++){const m=new T.Mesh(new T.PlaneGeometry(1,1),fm);S.add(m);F.push(m)}
+ for(let i=0;i<9;i++)N.push(par(0xffd493,.75,g,.95));const sn=par(0xffc27a,9,S,.75);
+ return(t,f,o,gec)=>{const Y=A.yer;if(!Y)return;const k=JSON.stringify(Y);if(k!==eski){eski=k;const p=Y.map(y=>new T.Vector3(y[0],y[1]+.5*y[5],y[2])),s=p[3].clone().add(new T.Vector3(0,A.dik?3.2:2.6,-9));p.unshift(p[0].clone().add(new T.Vector3(0,-1.5,5)));p.push(s);cv=new T.CatmullRomCurve3(p);if(tup){g.remove(tup);tup.geometry.dispose()}tup=M(new T.TubeGeometry(cv,120,.035,8),new T.MeshBasicMaterial({color:A.rk(0xffe2b0),transparent:true,opacity:.75}),g,0,0,0,false);sn.position.copy(s);
+   F.forEach((m,i)=>{const u=(i+1)/n,a=p[4],w=4.4*(1-u*.55)*Y[3][5];m.position.set(a.x+(s.x-a.x)*u,a.y-.4+(s.y-a.y)*u,a.z+(s.z-a.z)*u);m.scale.set(w*1.5,w*1.1,1)})}
+  const v=(1-o)*Math.min(1,Math.max(0,gec-1.6));g.visible=v>.02;tup.material.opacity=.7*v;N.forEach((m,i)=>{const u=(t*.06+i/9)%1;cv.getPointAt(u,m.position);m.material.opacity=v*Math.min(1,u*8)*(1-u*.5)});fm.opacity=.07*v;sn.material.opacity=.75*v}};
+
+/* ortak düğmeler: tur, önceki/sonraki, metindeki «Şemada gör», isteğe bağlı kaydırıcı. KURAN({…SAHNE ayarları, kay:{ad:[durum yazıları], ilk, sure, hedef}}) */
+const $=i=>document.getElementById(i);
+function KURAN(o){let tur=0,ac=0,ilk=0;const sk=matchMedia('(prefers-reduced-motion:reduce)').matches,kd=o.kaydir;
+ const X=SAHNE(Object.assign({kok:$('sahne'),canvas:$('c'),kart:$('kart'),elle:()=>turA(0)},o));
+ const deger=(v,h)=>{if(!kd)return;$('kay').value=v;const n=kd.ad.length;$('durum').textContent=kd.ad[Math.min(n-1,Math.floor(v/100*n*.999))];if(X)X.f(v/100,h)};
+ const yurut=(hd,sr)=>{cancelAnimationFrame(ac);const b=performance.now(),a=+$('kay').value;if(sk){deger(hd,1);return}const ad=z=>{const k=Math.min(1,(z-b)/sr),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;deger(a+(hd-a)*e);if(k<1)ac=requestAnimationFrame(ad)};ac=requestAnimationFrame(ad)};
+ function turA(v){clearInterval(tur);tur=0;$('tur').setAttribute('aria-pressed',!!v);$('tur').textContent=v?'Turu durdur':'Turu başlat';if(v&&X){X.git(1);tur=setInterval(()=>X.git(1),9000)}}
+ $('tur').onclick=()=>turA(!tur);$('geri').onclick=()=>{turA(0);X.git(-1)};$('ileri').onclick=()=>{turA(0);X.git(1)};$('kapat').onclick=()=>{turA(0);X.ac(-1)};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-git]');if(!b)return;turA(0);$('sahne').scrollIntoView({behavior:sk?'auto':'smooth'});if(X)X.ac(+b.dataset.git)});
+ if(kd){$('kay').addEventListener('input',e=>{cancelAnimationFrame(ac);clearTimeout(ilk);deger(+e.target.value)});deger(kd.ilk||0,1);if(X&&kd.hedef!=null)ilk=setTimeout(()=>yurut(kd.hedef,kd.sure||4200),3400);if($('yur'))$('yur').onclick=()=>{clearTimeout(ilk);yurut(+$('kay').value>95?0:100,3200)}}
+ if(!X){$('sahne').style.cssText='height:auto;min-height:0';['c','kart','alt'].forEach(i=>$(i).remove());$('bas').style.position='static';document.querySelectorAll('[data-git]').forEach(b=>b.remove())}
+ window.__h={X,deger,dur:()=>{clearTimeout(ilk);cancelAnimationFrame(ac)}};return X}
+{const O=[{ad:"tabakat-ı mevcudat",alt:"57. ukde",kur:KUR.mevcudat,html:"<p class=\"k\">birinci kat · 57. ukde: semâ, arz, her şey, denizler, dağlar</p><h2>Tabakat-ı mevcudat</h2><p><b>Tabakat-ı mevcudat · 57. ukde</b><br><span class=\"ar\">يَا مَنْ هُوَ فِى السَّمَاءِ عَظَمَتُهُ</span><br>Semâ, arz, her şey, denizler, dağlar: kâinatın katları sırayla sayılır. Üçüncü Şua'nın mukaddemesinin örnek gösterdiği ukde budur.</p><p><span class=\"q\">“Demek bütün kâinatı arkada bırakmak şartıyla mahlukıyetin kapısından Hâlık isminin müntehasına yetişirsin, daire-i sıfâta yanaşırsın.”</span> <span class=\"ref\">(S:333)</span></p>"},{ad:"tecelli-i ef'al",alt:"42. ukde",kur:KUR.efal,html:"<p class=\"k\">ikinci kat · 42. ukde: berr-bahr → kabir → kıyamet → mîzan → cennet</p><h2>Tecelli-i ef'al</h2><p><b>Tecelli-i ef'al, âhiret menzilleri · 42. ukde</b><br><span class=\"ar\">يَا مَنْ هُوَ فِى الْقُبُورِ عِزَّتُهُ</span><br>Kara ve deniz, âfâk, âyetler, memat, kabirler, kıyamet, hesap, mîzan, cennet, nar. Dünyadan cennete giden on menzil; Mi'racta gösterilen âlemlerin sırası gibi.</p>"},{ad:"tecelli-i sıfât",alt:"47. ukde, 69. ukde",kur:KUR.sifat,html:"<p class=\"k\">üçüncü kat · 47. ukde: nur · 69. ukde: Hayy</p><h2>Tecelli-i sıfât</h2><p><b>Nurani perdeler · 47. ukde</b><br><span class=\"ar\">يَا نُورًا فَوْقَ كُلِّ نُورٍ</span><br>Nurun nuru, nuru tasvir eden, nuru tedbir eden; her nurdan önce, sonra ve üstündeki Nur. Birinci Dal'ın \"nuranî perdeleri\"ne en doğrudan bakan ukde.</p><p><span class=\"q\">“hayat sıfatının yedi defa kâinat kadar delilleri ve kendi vücudunu ve mevsufun vücudunu bildiren bürhanları vardır ki, bütün sıfatların esası ve menbaı ve ism-i a'zamın masdarı ve medarı olmuştur.”</span> <span class=\"ref\">(Ş:147)</span></p>"},{ad:"berzah-ı esma",alt:"35. ukde",kur:KUR.esma,html:"<p class=\"k\">dördüncü kat · 35. ukde: isim isme kapı açar</p><h2>Berzah-ı esma</h2><p><b>Berzah-ı esma, pencereler · 35. ukde</b><br><span class=\"ar\">يَا مَنْ هُوَ فِى عُلُوِّهِ قَرِيبٌ</span><br>Zincirleme ukde: vefî → vefâ, kavî → kuvvet, aliy → uluvv, karîb → kurb, latîf → lütuf, şerîf → şeref, azîz → izzet, azîm → azamet, mecîd → mecd. Her ismin sonu sonrakinin kapısıdır: \"isimler birbiri içinde görünüyor\" (S:333).</p><p><span class=\"q\">“Madem, perdelerin birbirine temaşa eder pencereleri var. Ve isimler birbiri içinde görünüyor.”</span> <span class=\"ref\">(S:333)</span></p>"}];let Y=null;O.forEach((e,i)=>{e.ciplak=1;e.kutu=[PB[i][0]+2.6,PB[i][1],1];e.boy=[PB[i][0]+3.4,PB[i][1]+1.6];e.ote=()=>[.8,0,0]});
+KURAN({ogeler:O,az:d=>d?-.12:-.3,el:d=>d?.16:.14,ara:.22,golge:14,itme:9,kucul:.25,
+ yer:d=>Y=[0,1,2,3].map(i=>d?[-.35,-5.6+i*3.75,1-i*2.4,0,0,.82]:[-5.4+i*3.6,-3.3+i*2.15,3.5-i*3.2,0,0,1]),
+ cerceve:d=>d?[9.6,18.6,200]:[24,14.4,130],kay:d=>d?-34:-8,hedefF:d=>d?[.1,0,-2]:[.6,.2,-1],ek:(S,A)=>{const u=EK(S,A);return(...a)=>{A.yer=Y;A.dik=Y&&Y[0][5]<1;u(...a)}}})}
+}</script>
+</body></html>
